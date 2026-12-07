@@ -1,6 +1,6 @@
 # Status
 
-**Updated 2026-11-27.** What is in progress, what comes next, and where help is welcome. Kept current at the end
+**Updated 2026-12-06.** What is in progress, what comes next, and where help is welcome. Kept current at the end
 of every task (see [AGENTS.md](../AGENTS.md#keeping-docsstatusmd-current)); GitHub is the source of truth.
 
 ## Current version: [0.13.0](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.13.0) (2026-11-27)
@@ -56,6 +56,10 @@ Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies
   `bash engine-mac/tools/bench.sh` there, gives a report to paste in
   [Discussion #43](https://github.com/GabrieleLozupone/kokon/discussions/43) (M1, M3, M4 and M5 Macs are the most
   useful; see [engine-mac/README.md](../engine-mac/README.md#testing-on-your-mac-bench)).
+- Prompt+ on a 6 GB card, and a 6 GB RTX 2060 at all. The 8 GB preset ran every mode on a real
+  RTX 3050 6 GB (Windows, 2026-11-17) with no out-of-memory, and emulated on a 24 GB card before
+  that (`--max-vram 4.5`, [engineering notes](engineering-notes.md#testing-smaller-cards-on-a-bigger-one)).
+  Settings → Performance → Diagnostics from a 2060, or from a 3050 running Prompt+, settles the rest.
 - Mac engine optimizations for your own Mac (the chip you develop on, nothing changed on the others): rules,
   measuring and the pull request report in [engine-mac/AGENTS.md](../engine-mac/AGENTS.md).
 - Model proposals that meet the switch rule: [Discussion #35](https://github.com/GabrieleLozupone/kokon/discussions/35).
