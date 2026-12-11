@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dictionaries, fill, LANGUAGES, message, systemLang } from "./i18n";
+import { dictionaries, fill, LANGUAGES, lang, langChoice, message, setLangChoice, systemLang, t } from "./i18n";
 import { renderTags } from "../components/Trans";
 
 const en = dictionaries.en;
@@ -19,6 +19,41 @@ describe("i18n", () => {
   it("fills variables and keeps unknown ones visible", () => {
     expect(fill("{n} of {total}", { n: 2, total: 5 })).toBe("2 of 5");
     expect(fill("{n} left", {})).toBe("{n} left");
+  });
+
+  it("matches Chinese scripts and regions in preference order", () => {
+    expect(systemLang(["zh"])).toBe("zh-Hans");
+    expect(systemLang(["zh-CN"])).toBe("zh-Hans");
+    expect(systemLang(["zh_SG"])).toBe("zh-Hans");
+    expect(systemLang(["zh-Hans-HK"])).toBe("zh-Hans");
+    expect(systemLang(["zh-Hant-CN", "fr"])).toBe("zh-Hant");
+    expect(systemLang(["zh-TW"])).toBe("zh-Hant");
+    expect(systemLang(["zh_hk", "zh-CN"])).toBe("zh-Hant");
+    expect(systemLang(["zh-MO"])).toBe("zh-Hant");
+    expect(systemLang(["fr", "zh-TW"])).toBe("fr");
+  });
+
+  it("persists each Chinese selection and updates the page language", () => {
+    const previous = langChoice();
+    try {
+      for (const [code, label] of [["zh-Hans", "语言"], ["zh-Hant", "語言"]] as const) {
+        setLangChoice(code);
+        expect(langChoice()).toBe(code);
+        expect(lang()).toBe(code);
+        expect(document.documentElement.lang).toBe(code);
+        expect(t("settings.language")).toBe(label);
+      }
+    } finally {
+      setLangChoice(previous);
+    }
+  });
+
+  it("uses one plural form in both Chinese locales", () => {
+    const key = "layerDoc.layersCount";
+    for (const count of [0, 1, 2]) {
+      expect(fill(message(key, { count }, "zh-Hans"), { count })).toBe(`${count} 个图层`);
+      expect(fill(message(key, { count }, "zh-Hant"), { count })).toBe(`${count} 個圖層`);
+    }
   });
 
   it("falls back to English, then to the key", () => {
