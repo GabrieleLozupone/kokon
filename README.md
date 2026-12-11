@@ -150,7 +150,7 @@ of the model's license.
       “Remove all the people from the beach.” “Make it golden hour.” Kokon picks the mode, the
       resolution and the memory settings for you. There are no sliders to learn. Only have a short
       idea? Prompt+ writes the detailed prompt for you, in any language. The app itself is in
-      English, Italian, Spanish and French.
+      English, Italian, Spanish, French, Simplified Chinese and Traditional Chinese.
     </td>
     <td width="33%" valign="top">
       <h3>🔒 Private by design</h3>

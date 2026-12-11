@@ -1,6 +1,6 @@
 # Status
 
-**Updated 2026-11-27.** What is in progress, what comes next, and where help is welcome. Kept current at the end
+**Updated 2026-12-11.** What is in progress, what comes next, and where help is welcome. Kept current at the end
 of every task (see [AGENTS.md](../AGENTS.md#keeping-docsstatusmd-current)); GitHub is the source of truth.
 
 ## Current version: [0.13.0](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.13.0) (2026-11-27)
@@ -11,6 +11,10 @@ and on PCs with two graphics cards the chosen card is kept by name, so it no lon
 cards in another order ([#61](https://github.com/GabrieleLozupone/kokon/issues/61)).
 
 Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies update from the app.
+
+## Unreleased
+
+- Simplified and Traditional Chinese are available in Settings → General → Language. Kokon follows the system language by default.
 
 ## Next
 
@@ -44,8 +48,8 @@ Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies
 
 ## Help wanted
 
-- Native speakers of Italian, Spanish or French: corrections to `src/locales/<lang>.json` (glossary in
-  `src/locales/<lang>.notes.md`). Every text change must be made in all languages (see AGENTS.md).
+- Native speakers of Italian, Spanish, French, Simplified Chinese or Traditional Chinese: corrections to
+  `src/locales/<lang>.json` (glossary in `src/locales/<lang>.notes.md`). Every text change must be made in all languages (see AGENTS.md).
 - Good first issues: [#2](https://github.com/GabrieleLozupone/kokon/issues/2) gallery keyboard,
   [#3](https://github.com/GabrieleLozupone/kokon/issues/3) site slider keyboard,
   [#4](https://github.com/GabrieleLozupone/kokon/issues/4) reduced-motion video.
