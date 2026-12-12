@@ -3,24 +3,20 @@
 **Updated 2026-12-12.** What is in progress, what comes next, and where help is welcome. Kept current at the end
 of every task (see [AGENTS.md](../AGENTS.md#keeping-docsstatusmd-current)); GitHub is the source of truth.
 
-## Current version: [0.13.0](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.13.0) (2026-11-27)
+## Current version: [0.13.1](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.13.1) (2026-12-12)
 
-The app in English, Italian, Spanish and French (Settings → General → Language, following the system language by
-default; [#60](https://github.com/GabrieleLozupone/kokon/issues/60), [#34](https://github.com/GabrieleLozupone/kokon/issues/34)),
-and on PCs with two graphics cards the chosen card is kept by name, so it no longer moves when the engine lists the
-cards in another order ([#61](https://github.com/GabrieleLozupone/kokon/issues/61)).
+NVIDIA cards with 6 GB on the lightest preset, with smaller decode tiles below 7 GB (beta; an RTX 3050 6 GB ran every
+mode, [#66](https://github.com/GabrieleLozupone/kokon/pull/66)); one percentage per image on the card and the strip
+([#65](https://github.com/GabrieleLozupone/kokon/pull/65)); the Spanish text reviewed by a native speaker
+([#63](https://github.com/GabrieleLozupone/kokon/pull/63)). 0.13.0 (2026-11-27) put the app in English, Italian,
+Spanish and French and kept the chosen graphics card by name ([#61](https://github.com/GabrieleLozupone/kokon/issues/61)).
 
 Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies update from the app.
 
-## Done on master, not released yet (0.13.1)
+## Waiting
 
-- Spanish reviewed by a native speaker, with Latin American wording where Spain and Latin America differ
-  ([#63](https://github.com/GabrieleLozupone/kokon/pull/63), by @acalexanderac).
-- 6 GB cards: the 8 GB preset, now with 384 px decode tiles below 7 GiB so the decode no longer fails first and
-  retries; ran every mode on an RTX 3050 6 GB ([#66](https://github.com/GabrieleLozupone/kokon/pull/66), by
-  @almirjakubaitis). The preset stays in beta.
-- One clock per job: the card and the timeline strip show the same percentage for the same job
-  ([#65](https://github.com/GabrieleLozupone/kokon/pull/65), by @iamskeole).
+- Simplified and Traditional Chinese ([#68](https://github.com/GabrieleLozupone/kokon/pull/68)): ready, waiting for
+  the contributor's CLA; planned for the next release.
 
 ## Next
 
