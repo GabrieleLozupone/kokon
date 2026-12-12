@@ -704,7 +704,7 @@ pub const PRESETS: &[Preset] = &[
         text_encoder: TEXT_ENCODER_Q4_K_M,
         text_encoder_placement: TextEncoderPlacement::Ram,
         vram_reserve_gib: 1.5,
-        verified: true,
+        verified: false,
         summary: "4-bit model; text encoder in system RAM; images of about 1 megapixel",
     },
     Preset {
