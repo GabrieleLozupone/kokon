@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { jobPercent, type JobClock } from "../lib/logic";
 import type { GenerationRequest, JobView } from "../lib/types";
 import { reducedMotion } from "./Cocoon";
+import { inBrowser } from "../lib/platform";
 
 /** This machine's pace for the phases the plan cannot estimate (model load, prompt enhancer),
  * remembered between jobs; a per-viewer convenience, so defaults when storage is unavailable. */
@@ -76,19 +77,11 @@ export function forgetCard(id: string) {
   cards.delete(id);
 }
 
-/** One tick of a job's clock: sets the memory's timestamps and returns the live `JobClock`
- * that `jobPercent` reads. The clock's start is anchored on the server's own `started_at`
- * (the instant the job left the queue): the first observer to tick gets that instant, not
- * the moment they looked, so a card the viewer only opened mid-job counts the queue and the
- * load, and a page reopened mid-job does the same. A job still queued (no `started_at` yet)
- * starts its clock at the first non-queued observation, as before. `now` is `performance.now()`;
- * `learn` (the main card only) remembers how long the load and the enhancer took on this machine.
-
 /** Live percentage of a whole job (`jobPercent`), computed a few times a second, only ever going
  * up, and eased so it counts up smoothly. Every consumer (the main card, the timeline strip
  * frame, the lab's rings) reads the one shared `cardMemory` per job, so they all show the same
  * number for the same job whenever they look; the main card (`learn`) alone remembers this
- * machine's pace and clears the memory when the job ends. */
+ * machine's pace. */
 export function useJobPercent(job: JobView, request: GenerationRequest | null | undefined, learn = false): { pct: number; clock: JobClock } {
   const enhance = !!request?.enhance && ENHANCED_MODES.has(job.plan?.mode ?? request?.mode ?? "");
   const [card] = useState(() => cardMemory(job.id));
@@ -108,9 +101,20 @@ export function useJobPercent(job: JobView, request: GenerationRequest | null | 
   return shown;
 }
 
-export function tickJobClock(card: CardMemory, job: JobView, now: number, learn: boolean, enhance: boolean, mem: ProgressMemory): JobClock {
+/** One tick of a job's clock: sets the memory's timestamps and returns the live `JobClock`
+ * that `jobPercent` reads. The clock's start is anchored on the server's own `started_at`
+ * (the instant the job left the queue): the first observer to tick gets that instant, not
+ * the moment they looked, so a card the viewer only opened mid-job counts the queue and the
+ * load, and a page reopened mid-job does the same. A job still queued (no `started_at` yet)
+ * starts its clock at the first non-queued observation, as before. `now` is `performance.now()`;
+ * `learn` (the main card only) remembers how long the load and the enhancer took on this machine.
+ *
+ * `serverClock`: trust `started_at` only in the desktop app, where the service runs on the same
+ * machine. A phone or another browser has its own clock, which can be off by minutes and would
+ * make the percentage jump; there the clock starts at the first observation, as before. */
+export function tickJobClock(card: CardMemory, job: JobView, now: number, learn: boolean, enhance: boolean, mem: ProgressMemory, serverClock = !inBrowser): JobClock {
   if (card.startedAt === null) {
-    if (job.started_at) {
+    if (serverClock && job.started_at) {
       const s = Date.parse(job.started_at);
       if (!Number.isNaN(s)) card.startedAt = now - Math.max(0, Date.now() - s);
     }
@@ -129,7 +133,9 @@ export function tickJobClock(card: CardMemory, job: JobView, now: number, learn:
     }
     card.phase = { key, at: now };
   }
-  if (learn && (job.status === "done" || job.status === "failed" || job.status === "cancelled")) forgetCard(job.id);
+  // Any consumer clears the shared entry when the job ends (each hook keeps its own reference),
+  // so a job only ever seen in the strip or the lab leaves nothing behind.
+  if (job.status === "done" || job.status === "failed" || job.status === "cancelled") forgetCard(job.id);
   const stepKey = job.step ? `${job.stage}|${job.step[0]}/${job.step[1]}` : "";
   if (stepKey !== card.step.key) card.step = { key: stepKey, at: now };
   const clock: JobClock = {
