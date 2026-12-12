@@ -8,8 +8,8 @@ import { reducedMotion } from "./Cocoon";
 
 /** This machine's pace for the phases the plan cannot estimate (model load, prompt enhancer),
  * remembered between jobs; a per-viewer convenience, so defaults when storage is unavailable. */
+export interface ProgressMemory { loadSeconds: number; enhancerSecondsPerWord: number }
 const PROGRESS_KEY = "kokon.progress";
-interface ProgressMemory { loadSeconds: number; enhancerSecondsPerWord: number }
 function progressMemory(): ProgressMemory {
   const d: ProgressMemory = { loadSeconds: 20, enhancerSecondsPerWord: 0.015 };
   try {
@@ -76,56 +76,74 @@ export function forgetCard(id: string) {
   cards.delete(id);
 }
 
+/** One tick of a job's clock: sets the memory's timestamps and returns the live `JobClock`
+ * that `jobPercent` reads. The clock's start is anchored on the server's own `started_at`
+ * (the instant the job left the queue): the first observer to tick gets that instant, not
+ * the moment they looked, so a card the viewer only opened mid-job counts the queue and the
+ * load, and a page reopened mid-job does the same. A job still queued (no `started_at` yet)
+ * starts its clock at the first non-queued observation, as before. `now` is `performance.now()`;
+ * `learn` (the main card only) remembers how long the load and the enhancer took on this machine.
+
 /** Live percentage of a whole job (`jobPercent`), computed a few times a second, only ever going
- * up, and eased so it counts up smoothly. Tracks when the job and each phase started; `learn`
- * (the main card only) remembers how long the model load and the prompt enhancer took, and keeps
- * the card's clock and percentage in `cardMemory` so they continue after the card comes back. */
+ * up, and eased so it counts up smoothly. Every consumer (the main card, the timeline strip
+ * frame, the lab's rings) reads the one shared `cardMemory` per job, so they all show the same
+ * number for the same job whenever they look; the main card (`learn`) alone remembers this
+ * machine's pace and clears the memory when the job ends. */
 export function useJobPercent(job: JobView, request: GenerationRequest | null | undefined, learn = false): { pct: number; clock: JobClock } {
   const enhance = !!request?.enhance && ENHANCED_MODES.has(job.plan?.mode ?? request?.mode ?? "");
-  const [card] = useState(() => (learn ? cardMemory(job.id) : newCardMemory()));
+  const [card] = useState(() => cardMemory(job.id));
   const [shown, setShown] = useState<{ pct: number; clock: JobClock }>(() => ({ pct: card.value, clock: { elapsed: 0, inPhase: 0, inRunning: 0, sinceStep: 0, enhance, ...progressMemory() } }));
   const live = useRef({ job, enhance });
   live.current = { job, enhance };
   useEffect(() => {
     const mem = progressMemory();
-    const c = card;
     const id = window.setInterval(() => {
       const { job: j, enhance: e } = live.current;
-      const now = performance.now();
-      if (c.startedAt === null && j.status !== "queued") c.startedAt = now;
-      if (c.runningAt === null && j.status === "running") c.runningAt = now;
-      const key = `${j.status}|${j.stage ?? ""}`;
-      if (key !== c.phase.key) {
-        // Learn the phases the plan does not estimate, when they end.
-        const took = (now - c.phase.at) / 1000;
-        const was = c.phase.key.split("|")[0];
-        if (learn && was === "starting_backend" && took > 1) rememberProgress({ loadSeconds: took });
-        if (learn && was === "enhancing_prompt" && j.enhanced_prompt) {
-          const words = j.enhanced_prompt.split(/\s+/).filter(Boolean).length;
-          if (words >= 5) rememberProgress({ enhancerSecondsPerWord: took / words });
-        }
-        c.phase = { key, at: now };
-      }
-      if (learn && (j.status === "done" || j.status === "failed" || j.status === "cancelled")) forgetCard(j.id);
-      const stepKey = j.step ? `${j.stage}|${j.step[0]}/${j.step[1]}` : "";
-      if (stepKey !== c.step.key) c.step = { key: stepKey, at: now };
-      const clock: JobClock = {
-        elapsed: c.startedAt === null ? 0 : (now - c.startedAt) / 1000,
-        inPhase: (now - c.phase.at) / 1000,
-        inRunning: c.runningAt === null ? 0 : (now - c.runningAt) / 1000,
-        sinceStep: (now - c.step.at) / 1000,
-        enhance: e,
-        ...mem,
-      };
-      c.target = Math.max(c.target, jobPercent(j, clock));
-      c.value += (c.target - c.value) * (reducedMotion() ? 1 : 0.18);
-      if (c.target - c.value < 0.05) c.value = c.target;
-      setShown({ pct: c.value, clock });
+      const clock = tickJobClock(card, j, performance.now(), learn, e, mem);
+      setShown({ pct: card.value, clock });
     }, 60);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return shown;
+}
+
+export function tickJobClock(card: CardMemory, job: JobView, now: number, learn: boolean, enhance: boolean, mem: ProgressMemory): JobClock {
+  if (card.startedAt === null) {
+    if (job.started_at) {
+      const s = Date.parse(job.started_at);
+      if (!Number.isNaN(s)) card.startedAt = now - Math.max(0, Date.now() - s);
+    }
+    if (card.startedAt === null && job.status !== "queued") card.startedAt = now;
+  }
+  if (card.runningAt === null && job.status === "running") card.runningAt = now;
+  const key = `${job.status}|${job.stage ?? ""}`;
+  if (key !== card.phase.key) {
+    // Learn the phases the plan does not estimate, when they end.
+    const took = (now - card.phase.at) / 1000;
+    const was = card.phase.key.split("|")[0];
+    if (learn && was === "starting_backend" && took > 1) rememberProgress({ loadSeconds: took });
+    if (learn && was === "enhancing_prompt" && job.enhanced_prompt) {
+      const words = job.enhanced_prompt.split(/\s+/).filter(Boolean).length;
+      if (words >= 5) rememberProgress({ enhancerSecondsPerWord: took / words });
+    }
+    card.phase = { key, at: now };
+  }
+  if (learn && (job.status === "done" || job.status === "failed" || job.status === "cancelled")) forgetCard(job.id);
+  const stepKey = job.step ? `${job.stage}|${job.step[0]}/${job.step[1]}` : "";
+  if (stepKey !== card.step.key) card.step = { key: stepKey, at: now };
+  const clock: JobClock = {
+    elapsed: card.startedAt === null ? 0 : (now - card.startedAt) / 1000,
+    inPhase: (now - card.phase.at) / 1000,
+    inRunning: card.runningAt === null ? 0 : (now - card.runningAt) / 1000,
+    sinceStep: (now - card.step.at) / 1000,
+    enhance,
+    ...mem,
+  };
+  card.target = Math.max(card.target, jobPercent(job, clock));
+  card.value += (card.target - card.value) * (reducedMotion() ? 1 : 0.18);
+  if (card.target - card.value < 0.05) card.value = card.target;
+  return clock;
 }
 
 /** How long the finished prompt stays on screen before the percentage takes over (ms). */
