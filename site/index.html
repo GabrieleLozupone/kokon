@@ -44,6 +44,7 @@
       "downloadUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
       "installUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
       "softwareVersion": "0.13.2",
+      "inLanguage": ["en", "it", "es", "fr", "zh-Hans", "zh-Hant"],
       "releaseNotes": "https://github.com/GabrieleLozupone/kokon/releases/latest",
       "softwareHelp": { "@type": "CreativeWork", "url": "https://kokon.app/prompt-guide/", "name": "Prompt guide for Qwen-Image 2.1" },
       "applicationCategory": "MultimediaApplication",
@@ -57,7 +58,7 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "screenshot": "https://kokon.app/assets/kokon-poster.jpg?v=3",
       "image": "https://kokon.app/assets/og.png",
-      "featureList": ["Edit photos with a sentence", "Create images from text", "Prompt+: a few words become a detailed prompt, written by the model already loaded", "Your own Qwen-Image 2.1 LoRAs (beta)", "Paint an area to change only that area (inpainting)", "Remove, replace and add objects", "Expand images beyond their borders (outpainting)", "Split an image into layers: each object cut out, the background filled in behind it (Layers lab, experimental)", "Export layers as a PSD for Photoshop, GIMP or Photopea", "Paint with colours: one colour per thing, say what goes there", "AI marking in every image: IPTC metadata and an invisible watermark", "Before/after comparison and version history", "Use it from a phone, tablet or laptop in the browser, behind a password", "Docker image for NVIDIA GPUs", "Private mode", "MCP server and local HTTP API for AI agents", "Runs offline on NVIDIA, AMD, Intel and Apple Silicon"],
+      "featureList": ["Edit photos with a sentence", "Create images from text", "Prompt+: a few words become a detailed prompt, written by the model already loaded", "Your own Qwen-Image 2.1 LoRAs (beta)", "Paint an area to change only that area (inpainting)", "Remove, replace and add objects", "Expand images beyond their borders (outpainting)", "Split an image into layers: each object cut out, the background filled in behind it (Layers lab, experimental)", "Export layers as a PSD for Photoshop, GIMP or Photopea", "Paint with colours: one colour per thing, say what goes there", "AI marking in every image: IPTC metadata and an invisible watermark", "Before/after comparison and version history", "Use it from a phone, tablet or laptop in the browser, behind a password", "Docker image for NVIDIA GPUs", "Private mode", "MCP server and local HTTP API for AI agents", "Runs offline on NVIDIA, AMD, Intel and Apple Silicon", "Interface in English, Italian, Spanish, French, Simplified Chinese and Traditional Chinese"],
       "author": { "@id": "https://gabrielelozupone.github.io/#me" },
       "sameAs": ["https://github.com/GabrieleLozupone/kokon", "https://www.npmjs.com/package/kokon-mcp", "https://www.youtube.com/@glozupone", "https://www.youtube.com/watch?v=y2NAJkZ4vH0"]
     },
@@ -241,6 +242,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Yes, in beta: your own LoRA files made for Qwen-Image 2.1 (.safetensors). Load them in Settings, LoRA and turn them on for each project with the LoRA button next to the prompt, up to 3 at a time. LoRAs for older Qwen-Image versions don't work with 2.1. Tested on Windows so far; there is no LoRA catalog yet, because the popular LoRAs we tested didn't improve on what Turbo does with a good prompt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages is Kokon in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kokon's interface is in English, Italian, Spanish, French, Simplified Chinese and Traditional Chinese. It follows your computer's language; to change it, open Settings, General, Language. Prompts can be written in any language: Prompt+ turns them into a detailed English prompt."
    }
   },
   {
@@ -550,7 +559,7 @@
         <article class="card b-mid rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
           <h3>Prompt+ writes the prompt.</h3>
-          <p>Type a few words, in any language. Prompt+ turns them into a detailed prompt, looking at your photo for edits, then makes the image. It uses Qwen3-VL, which Qwen-Image 2.1 already loads: no second model to download.</p>
+          <p>Type a few words, in any language. Prompt+ turns them into a detailed prompt, looking at your photo for edits, then makes the image. It uses Qwen3-VL, which Qwen-Image 2.1 already loads: no second model to download. The app itself is in English, Italian, Spanish, French and Chinese (Simplified and Traditional).</p>
           <div class="vis tools" style="margin-top:auto"><code>sunny italian street, café, red scooter</code><code>A 35mm photograph of a sunny cobblestone street in a small Italian coastal town…</code></div>
         </article>
         <article class="card b-mid rv d1">
@@ -701,6 +710,7 @@
         <details><summary>What is Prompt+?</summary><p>An optional helper next to the prompt box. Write a short idea in any language and Prompt+ writes a detailed English prompt from it (looking at your photo for edits), then makes the image; the result keeps both prompts. It runs on Qwen3-VL, the text encoder Qwen-Image 2.1 already loads, inside Kokon&#x27;s own build of stable-diffusion.cpp, so there is no second model to download. It adds about 2 seconds per image on an RTX 5070 Ti.</p></details>
         <details><summary>Can I use LoRAs?</summary><p>Yes, in beta: your own LoRA files made for Qwen-Image 2.1 (.safetensors). Load them in Settings &rarr; LoRA and turn them on for each project with the LoRA button next to the prompt, up to 3 at a time. LoRAs for older Qwen-Image versions don&#x27;t work with 2.1. Tested on Windows so far; there is no LoRA catalog yet, because the popular LoRAs we tested didn&#x27;t improve on what Turbo does with a good prompt.</p></details>
         <details><summary>Does it work offline?</summary><p>Yes. After setup has downloaded the models, everything runs offline.</p></details>
+        <details><summary>Which languages is Kokon in?</summary><p>Kokon's interface is in English, Italian, Spanish, French, Simplified Chinese and Traditional Chinese. It follows your computer's language; to change it, open Settings &rarr; General &rarr; Language. Prompts can be written in any language: Prompt+ turns them into a detailed English prompt.</p></details>
         <details><summary>Can I use Kokon from my phone?</summary><p>Yes, since 0.11. On the computer with the graphics card, open Settings &rarr; Other devices, set a password and scan the QR code with your phone. The phone uses Kokon in its browser (or from an icon on the home screen); the computer makes the images and keeps them in its gallery. Away from home, use Tailscale or another VPN. Step by step: <a href="self-hosted/" style="text-decoration:underline">use Kokon from your phone, or run it as a server</a>.</p></details>
       </div>
     </div>
