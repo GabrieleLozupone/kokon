@@ -1,6 +1,6 @@
 # Status
 
-**Updated 2026-12-12.** What is in progress, what comes next, and where help is welcome. Kept current at the end
+**Updated 2026-12-14.** What is in progress, what comes next, and where help is welcome. Kept current at the end
 of every task (see [AGENTS.md](../AGENTS.md#keeping-docsstatusmd-current)); GitHub is the source of truth.
 
 ## Current version: [0.13.1](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.13.1) (2026-12-12)
@@ -13,10 +13,10 @@ Spanish and French and kept the chosen graphics card by name ([#61](https://gith
 
 Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies update from the app.
 
-## Waiting
+## Done on master, not released yet
 
-- Simplified and Traditional Chinese ([#68](https://github.com/GabrieleLozupone/kokon/pull/68)): ready, waiting for
-  the contributor's CLA; planned for the next release.
+- 0.13.2: the app in Simplified and Traditional Chinese
+  ([#68](https://github.com/GabrieleLozupone/kokon/pull/68)), with the system language detected by script and region.
 
 ## Next
 
