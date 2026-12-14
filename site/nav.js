@@ -4,6 +4,7 @@
   const nav = document.getElementById("nav");
   if (!nav) return;
   const burger = nav.querySelector(".burger");
+  const menuLabel = burger.querySelector(".lbl").textContent;
   const groups = [...nav.querySelectorAll(".dd")];
   const wide = matchMedia("(min-width: 900px)");
 
@@ -27,8 +28,9 @@
     nav.classList.toggle("menu-open", open);
     document.documentElement.classList.toggle("menu-lock", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    burger.querySelector(".lbl").textContent = open ? "Close" : "Menu";
+    const t = burger.dataset; // translated homes set these
+    burger.setAttribute("aria-label", open ? t.tClose || "Close menu" : t.tOpen || "Open menu");
+    burger.querySelector(".lbl").textContent = open ? t.tCloseLabel || "Close" : menuLabel;
   };
   burger.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
   wide.addEventListener("change", () => { setMenu(false); closeGroups(); });
@@ -43,6 +45,10 @@
     setMenu(false);
     (open ? open.querySelector("button") : burger).focus();
   });
+
+  // The language switcher (home pages): go to the chosen language's page.
+  document.querySelectorAll("select[data-lang-switch]").forEach((s) =>
+    s.addEventListener("change", () => { location.href = s.value; }));
 
   // Mark the page we're on.
   const here = location.pathname.replace(/index\.html$/, "");

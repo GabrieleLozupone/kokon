@@ -499,3 +499,20 @@ footer a:hover { color: var(--text); }
 .layers-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
 @media (max-width: 819px) { .layers-demo { grid-template-columns: 1fr; } .ld-panel { overflow: visible; } .ld-rows { flex-direction: row; flex-wrap: wrap; } .ld-row { padding: 4px 6px; } .ld-row img { width: 28px; height: 28px; } }
 @media (prefers-reduced-motion: reduce) { .ld-scene, .ld-layer { transition: none; } .ld-flash.on { animation: none; } }
+
+/* Language switcher (home pages): a select in the bar on wide screens, links in the phone menu and the footer. */
+.lang-pick { display: none; position: relative; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 999px; color: var(--text-2); font-size: 14px; cursor: pointer; }
+.lang-pick:hover, .lang-pick:focus-within { color: var(--text); background: var(--card-hi); }
+.lang-pick svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; flex: none; }
+.lang-pick select { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.lang-pick select:focus-visible { outline: none; }
+.lang-pick:focus-within { box-shadow: inset 0 0 0 1px var(--line-hi); }
+.lang-pick option { background: #121212; color: var(--text); }
+@media (min-width: 900px) { .lang-pick { display: inline-flex; } }
+.nav-langs { display: none; }
+@media (max-width: 899px) {
+  .nav-langs { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 4px 0; font-size: 15px; color: var(--text-2); }
+  .nav-langs a[aria-current] { color: var(--text); font-weight: 600; }
+}
+footer .langs { display: flex; flex-wrap: wrap; gap: 8px 18px; width: 100%; }
+footer .langs a[aria-current] { color: var(--text); }

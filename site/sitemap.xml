@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kokon.app/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokon.app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kokon.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokon.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kokon.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokon.app/"/>
     <video:video>
       <video:thumbnail_loc>https://kokon.app/assets/kokon-poster.jpg?v=3</video:thumbnail_loc>
       <video:title>Kokon: edit photos by describing the change, on your own GPU</video:title>
@@ -18,6 +25,61 @@
       <video:player_loc>https://www.youtube.com/embed/WDbHxkbpU4s</video:player_loc>
       <video:duration>85</video:duration>
     </video:video>
+  </url>
+  <url>
+    <loc>https://kokon.app/it/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokon.app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kokon.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokon.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kokon.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokon.app/"/>
+  </url>
+  <url>
+    <loc>https://kokon.app/es/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokon.app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kokon.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokon.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kokon.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokon.app/"/>
+  </url>
+  <url>
+    <loc>https://kokon.app/fr/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokon.app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kokon.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokon.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kokon.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokon.app/"/>
+  </url>
+  <url>
+    <loc>https://kokon.app/zh-hans/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokon.app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kokon.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokon.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kokon.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokon.app/"/>
+  </url>
+  <url>
+    <loc>https://kokon.app/zh-hant/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokon.app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kokon.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokon.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kokon.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kokon.app/"/>
   </url>
   <url>
     <loc>https://kokon.app/image-to-layers/</loc>

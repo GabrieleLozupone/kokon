@@ -74,6 +74,13 @@ all three from the same code.
    build `cd mcp && npm ci && npm run build`, CMD `mcp-proxy -- node ./mcp/build/kokon-mcp.cjs`;
    no Kokon app needed to list the tools), and on the passed test **Create Release** with the
    new version. The release is what Glama grades the tools on.
+9. **Translated homes** (kokon.app/it/, /es/, /fr/, /zh-hans/, /zh-hant/): when the English home
+   (`site/index.html`) changes (version, requirements, features, FAQ), update the five translated homes in
+   the same commit. They are built from the English page: run `node scripts/site-i18n/build.mjs`; it stops
+   and lists every changed text without a translation. Add those to `scripts/site-i18n/<lang>.json` (see
+   `<lang>.notes.md`; after a new or reworded text, `node scripts/site-i18n/build.mjs extract` refreshes
+   `en.json`), build again, and commit the English page, the JSON files and `site/<folder>/index.html`
+   together. The other pages of the site are English only.
 
 ## Testing an update
 

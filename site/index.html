@@ -17,11 +17,24 @@
 <meta property="og:image:alt" content="Kokon logo and tagline">
 <meta property="og:url" content="https://kokon.app/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:video" content="https://kokon.app/assets/kokon.mp4?v=3">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <link rel="canonical" href="https://kokon.app/">
+<link rel="alternate" hreflang="en" href="https://kokon.app/">
+<link rel="alternate" hreflang="it" href="https://kokon.app/it/">
+<link rel="alternate" hreflang="es" href="https://kokon.app/es/">
+<link rel="alternate" hreflang="fr" href="https://kokon.app/fr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://kokon.app/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -100,6 +113,15 @@
       "embedUrl": "https://www.youtube.com/embed/eGr9yYe7NVc"
     },
     {
+      "@type": "WebPage",
+      "@id": "https://kokon.app/#webpage",
+      "url": "https://kokon.app/",
+      "name": "Kokon: Free Offline AI Photo Editor for Windows, Mac & Linux (Qwen-Image 2.1)",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://kokon.app/#site" },
+      "about": { "@id": "https://kokon.app/#app" }
+    },
+    {
       "@type": "WebSite",
       "@id": "https://kokon.app/#site",
       "name": "Kokon",
@@ -112,12 +134,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 <link rel="stylesheet" href="assets/devices.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "FAQPage",
+ "inLanguage": "en",
  "mainEntity": [
   {
    "@type": "Question",
@@ -327,14 +350,16 @@
           </ul></div></li>
         <li><a class="top" href="#faq">FAQ</a></li>
       </ul>
+      <nav class="nav-langs" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
       <p class="nav-more"><a href="https://github.com/GabrieleLozupone/kokon" rel="noopener">GitHub</a><a href="/press/">Press kit</a></p>
       <a class="btn kofi-btn" href="https://ko-fi.com/gabrielelozupone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.2 8.3 3.2 4.5 6.8 4.5c2.1 0 3.5 1.1 4.3 2.5h1.8c.8-1.4 2.2-2.5 4.3-2.5 3.6 0 5.6 3.8 4.1 7.1-2 4.5-9.3 8.9-9.3 8.9z"/></svg>Support Kokon on Ko-fi</a>
     </nav>
     <span class="spacer"></span>
+    <label class="lang-pick" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select data-lang-switch aria-label="Language"><option value="/" lang="en" selected>English</option><option value="/it/" lang="it">Italiano</option><option value="/es/" lang="es">Español</option><option value="/fr/" lang="fr">Français</option><option value="/zh-hans/" lang="zh-Hans">简体中文</option><option value="/zh-hant/" lang="zh-Hant">繁體中文</option></select></label>
     <a class="gh" href="https://github.com/GabrieleLozupone/kokon" rel="noopener"><svg width="18" height="18" fill="currentColor"><use href="#github"/></svg>GitHub</a>
     <a class="kofi" href="https://ko-fi.com/gabrielelozupone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.2 8.3 3.2 4.5 6.8 4.5c2.1 0 3.5 1.1 4.3 2.5h1.8c.8-1.4 2.2-2.5 4.3-2.5 3.6 0 5.6 3.8 4.1 7.1-2 4.5-9.3 8.9-9.3 8.9z"/></svg>Support</a>
     <a class="btn primary small" href="#top" data-dl-auto>Download</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="bars"><span></span><span></span></span><span class="lbl">Menu</span></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-t-open="Open menu" data-t-close="Close menu" data-t-close-label="Close"><span class="bars"><span></span><span></span></span><span class="lbl">Menu</span></button>
   </div>
 </header>
 
@@ -379,7 +404,7 @@
       <p class="kicker rv">New in 0.12 · Layers lab</p>
       <h2 class="rv d1" style="margin-left:auto;margin-right:auto">Any image, split into layers.</h2>
       <p class="sec-lede rv d2" style="margin-left:auto;margin-right:auto">Click the things you want. Each gets its own layer, with the background painted in behind.</p>
-      <div class="layers-demo rv" data-layers-demo></div>
+      <div class="layers-demo rv" data-layers-demo data-t-scene="A Halloween poster that can be split into layers" data-t-photo="A Halloween poster: a girl with a pumpkin, ghosts, bats, a spider and the words Happy Halloween" data-t-split="Split into layers" data-t-layers="Layers" data-t-experimental="Experimental" data-t-empty="One image. Press Split into layers." data-t-export-title="Export to PSD" data-t-export-text="Every layer in a PSD for Photoshop, GIMP or Photopea." data-t-export="Export PSD" data-t-psd-hint="In Kokon this saves a PSD with these six layers" data-t-split-hint="Each object on its own layer, the background painted in behind" data-t-drag-hint="Drag anything: the background behind it is already painted in" data-t-background="Background" data-t-reset="Back to the photo" data-t-hide="Hide {name}" data-t-show="Show {name}" data-t-names="Text, Bats, Ghosts, Spider, Girl"></div>
       <div class="layers-ctas rv">
         <a class="btn yt" href="https://youtu.be/eGr9yYe7NVc" rel="noopener"><svg><use href="#youtube"/></svg>Watch the 0.12 video</a>
         <a class="btn ghost" href="image-to-layers/">How to split an image into layers</a>
@@ -757,6 +782,7 @@
       <a href="https://github.com/GabrieleLozupone/kokon/blob/master/LICENSE" rel="noopener">License</a>
       <a href="https://github.com/GabrieleLozupone/kokon/discussions" rel="noopener">Discussions</a>
     </nav>
+    <nav class="langs" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
     <p class="legal">Qwen-Image is a model by the Qwen team at Alibaba. Kokon is an independent project and is not affiliated with Alibaba, NVIDIA, AMD, Intel, Apple or Microsoft; their names and logos only indicate compatibility.</p>
   </div>
 </footer>
@@ -935,8 +961,8 @@
     </form>
   </div>
 </dialog>
-<script src="/assets/layers-demo.js?v=1" defer></script>
+<script src="/assets/layers-demo.js?v=2" defer></script>
 <script src="/download.js" defer></script>
-<script src="/nav.js" defer></script>
+<script src="/nav.js?v=2" defer></script>
 </body>
 </html>

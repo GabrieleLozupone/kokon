@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokon：免費離線 AI 修圖軟體，支援 Windows、Mac 與 Linux（Qwen-Image 2.1 本機執行）</title>
+<meta name="description" content="用一句話描述修改，就能在自己的電腦上修圖。免費、開源的本機 AI 修圖軟體，可取代 Nano Banana 和 ChatGPT 的影像編輯：照片留在你的電腦裡，也沒有每日次數限制。Windows、Mac、Linux 一個安裝程式，就會為你的顯示卡裝好最合適的開放模型。">
+<meta name="keywords" content="離線 AI 修圖, 本機 AI 修圖, AI 修圖軟體 免費, 離線 AI 影像編輯, AI 修圖 不用上傳, Nano Banana 替代方案, Photoshop 生成填色 替代, Qwen-Image 2.1 本機執行, Qwen Image Edit, ComfyUI 替代方案, AI 局部重繪, 照片移除物件, 顯示卡 AI 修圖, MCP 影像生成, Kokon, Qwen-Image 2.1, stable-diffusion.cpp">
+<meta name="author" content="Gabriele Lozupone">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<meta property="og:site_name" content="Kokon">
+<meta property="og:title" content="Kokon — 用一句話修圖，在你自己的顯示卡上執行">
+<meta property="og:description" content="免費的本機 AI 修圖軟體，Nano Banana 與 Generative Fill 的替代方案。塗抹一個區域、輸入想要的修改，由你自己的顯示卡完成編輯。Windows、Mac、Linux 一個安裝程式就搞定。">
+<meta property="og:image" content="https://kokon.app/assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Kokon 標誌與標語">
+<meta property="og:url" content="https://kokon.app/zh-hant/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:video" content="https://kokon.app/assets/kokon.mp4?v=3">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<link rel="canonical" href="https://kokon.app/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://kokon.app/">
+<link rel="alternate" hreflang="it" href="https://kokon.app/it/">
+<link rel="alternate" hreflang="es" href="https://kokon.app/es/">
+<link rel="alternate" hreflang="fr" href="https://kokon.app/fr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://kokon.app/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://kokon.app/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://kokon.app/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kokon — 在自己的電腦上 AI 修圖。免費、隱私、沒有限制。">
+<meta name="twitter:description" content="用一句話描述修改，就在你自己的顯示卡上修圖。免費、開源，支援 Windows、Mac 與 Linux。">
+<meta name="twitter:image" content="https://kokon.app/assets/og.png">
+<link rel="preload" as="image" href="/assets/kokon-poster.jpg?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://kokon.app/#app",
+   "name": "Kokon",
+   "alternateName": "Kokon AI 修圖軟體",
+   "description": "免費、開源的桌面應用程式，在你自己的顯示卡上用 Qwen-Image 2.1 編輯和產生照片。塗抹一個區域就只改那裡、比較不同版本，還能透過內建的 MCP 伺服器讓 AI 代理使用。不用 Python，不經雲端。",
+   "url": "https://kokon.app/",
+   "downloadUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
+   "installUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
+   "softwareVersion": "0.13.2",
+   "inLanguage": [
+    "en",
+    "it",
+    "es",
+    "fr",
+    "zh-Hans",
+    "zh-Hant"
+   ],
+   "releaseNotes": "https://github.com/GabrieleLozupone/kokon/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://kokon.app/prompt-guide/",
+    "name": "Prompt guide for Qwen-Image 2.1"
+   },
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "AI image editor",
+   "operatingSystem": "Windows 10, Windows 11, macOS 15, Linux",
+   "processorRequirements": "NVIDIA, AMD or Intel GPU with 12 GB of VRAM (NVIDIA 6–8 GB in beta), or Apple Silicon",
+   "storageRequirements": "15 GB",
+   "fileSize": "136 MB",
+   "isAccessibleForFree": true,
+   "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "screenshot": "https://kokon.app/assets/kokon-poster.jpg?v=3",
+   "image": "https://kokon.app/assets/og.png",
+   "featureList": [
+    "一句話修圖",
+    "用文字產生影像",
+    "Prompt+：幾個字變成詳細的提示詞，由已載入的模型撰寫",
+    "自己的 Qwen-Image 2.1 LoRA（Beta）",
+    "塗抹區域，只修改那個區域（局部重繪）",
+    "移除、替換和新增物件",
+    "將影像延伸到邊界之外（擴圖）",
+    "將影像拆分為圖層：每個物件去背，後方背景自動補上（圖層實驗室，實驗性功能）",
+    "將圖層匯出為 PSD，可用 Photoshop、GIMP 或 Photopea 開啟",
+    "用顏色作畫：每樣東西一個顏色，說明那裡要放什麼",
+    "每張影像都有 AI 標記：IPTC 中繼資料與隱形浮水印",
+    "修改前後比較與版本紀錄",
+    "從手機、平板或筆電的瀏覽器使用，受密碼保護",
+    "NVIDIA 顯示卡專用的 Docker 映像檔",
+    "隱私模式",
+    "給 AI 代理的 MCP 伺服器與本機 HTTP API",
+    "在 NVIDIA、AMD、Intel 和 Apple Silicon 上離線執行",
+    "介面提供英文、義大利文、西班牙文、法文、簡體中文和繁體中文"
+   ],
+   "author": {
+    "@id": "https://gabrielelozupone.github.io/#me"
+   },
+   "sameAs": [
+    "https://github.com/GabrieleLozupone/kokon",
+    "https://www.npmjs.com/package/kokon-mcp",
+    "https://www.youtube.com/@glozupone",
+    "https://www.youtube.com/watch?v=y2NAJkZ4vH0"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gabrielelozupone.github.io/#me",
+   "name": "Gabriele Lozupone",
+   "url": "https://gabrielelozupone.github.io/",
+   "jobTitle": "Postdoctoral Research Fellow in AI",
+   "sameAs": [
+    "https://github.com/GabrieleLozupone"
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Kokon: edit photos by describing the change, on your own GPU",
+   "description": "Kokon in use: Prompt+ writing a prompt from a few words, painting an area to remove a scooter, and five more edits made with Qwen-Image 2.1 on a local GPU.",
+   "thumbnailUrl": "https://kokon.app/assets/kokon-poster.jpg?v=3",
+   "contentUrl": "https://kokon.app/assets/kokon.mp4?v=3",
+   "uploadDate": "2026-10-20",
+   "duration": "PT1M25S",
+   "embedUrl": "https://www.youtube.com/embed/y2NAJkZ4vH0"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Free AI photo editor on your PC: remove people, restore old photos, change colors",
+   "description": "What Kokon can do, in examples made with it: remove photobombers, fix closed eyes, restore and colorize an old photo, add someone who is missing, try a haircut or a jacket, repaint a wall, turn a selfie into a headshot, put text on an invite.",
+   "thumbnailUrl": "https://kokon.app/assets/img/videos/usecases.webp",
+   "contentUrl": "https://kokon.app/assets/usecases.mp4?v=1",
+   "uploadDate": "2026-11-04",
+   "duration": "PT1M25S",
+   "embedUrl": "https://www.youtube.com/embed/WDbHxkbpU4s"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Kokon 0.12: split any image into layers, move objects, export to PSD",
+   "description": "The Layers lab: click each object, Kokon cuts it out onto its own layer and paints the background behind it; move, hide or edit each layer, blend it into the scene, export a PSD. Also painting with colours and Kokon's own Mac engine.",
+   "thumbnailUrl": "https://kokon.app/assets/img/videos/update-0.12.webp",
+   "uploadDate": "2026-11-04",
+   "duration": "PT2M21S",
+   "embedUrl": "https://www.youtube.com/embed/eGr9yYe7NVc"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://kokon.app/zh-hant/#webpage",
+   "url": "https://kokon.app/zh-hant/",
+   "name": "Kokon：免費離線 AI 修圖軟體，支援 Windows、Mac 與 Linux（Qwen-Image 2.1 本機執行）",
+   "inLanguage": "zh-Hant",
+   "isPartOf": {
+    "@id": "https://kokon.app/#site"
+   },
+   "about": {
+    "@id": "https://kokon.app/#app"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://kokon.app/#site",
+   "name": "Kokon",
+   "url": "https://kokon.app/",
+   "publisher": {
+    "@id": "https://gabrielelozupone.github.io/#me"
+   }
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=15">
+<link rel="stylesheet" href="/assets/devices.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "zh-Hant",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "真的免費嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "是的。Kokon 以 GNU AGPL-3.0 授權開源。不需要帳號、沒有點數、沒有訂閱、沒有每日限制。它用的是你自己的顯示卡，所以沒有任何需要付費的地方。由於模型的授權條款，產生的影像僅限非商業用途。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kokon 是 Nano Banana 或 ChatGPT 影像編輯的本機替代方案嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "就用一句話修圖來說，是的。Kokon 在你自己的顯示卡上執行，所以照片永遠不會被上傳，也沒有限制或訂閱。雲端模型在資料中心的 GPU 上執行，某些編輯可能更快或更強；Kokon 使用在開放權重影像編輯排行榜上領先的 Qwen-Image 2.1。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以選擇其他模型嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kokon 刻意替你做了這個選擇：我們測試各種開放影像模型，把最好的那個設為預設，並依你的顯示卡調校。目前是 Qwen-Image 2.1 Turbo。當更好的開放模型通過我們的測試，更新就會帶來它。如果你已經有相同的模型檔案，設定時可以直接沿用，你也可以加入自己的 LoRA。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "不用 ComfyUI，要怎麼在本機執行 Qwen-Image 2.1？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "安裝 Kokon，讓它的設定程序下載模型。Kokon 透過原生引擎 stable-diffusion.cpp 執行 Qwen-Image 2.1，所以不用 Python、不用 ComfyUI，也不必搭建工作流程。逐步教學請見 kokon.app/qwen-image-2-1-local。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "它使用哪個模型？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Qwen-Image 2.1 Turbo，Qwen 影像模型的官方 8 步版本，可以生成也能編輯影像，在開放權重影像編輯排行榜上領先。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "AMD 或 Intel 顯示卡可以用嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，目前為 Beta，在 Windows 上透過 Vulkan 引擎執行，需要 12 GB 以上顯示記憶體。NVIDIA 使用 CUDA；Apple Silicon Mac 使用 Metal。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的顯示卡只有 8 GB，能用嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，目前為 Beta。在 8 GB 的顯示卡上，Kokon 會產生約 1 百萬像素的影像；使用者回報在 RTX 3060 Ti 和 RTX 5050 Laptop 上都能執行（每次編輯 1 到 2 分鐘）。建議系統記憶體 16 GB。Mac 上 16 GB 統一記憶體可以執行但較慢，建議 32 GB。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Claude Code 或 Cursor 能用它產生影像嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。Kokon 內建 MCP 伺服器：註冊一次後，任何 MCP 用戶端都能在你的顯示卡上建立、編輯、局部重繪、擴圖及放大影像，免費且不需要 API 金鑰。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kokon 能把影像拆分成圖層或做成 PSD 嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，從 0.12 版起，在圖層實驗室（實驗性功能）中使用。點選每個想放在獨立圖層的物件，Kokon 會把它去背，並補畫它後方的背景，所以移動後不會留下空洞。接著可以移動、縮放、隱藏或編輯每個圖層，再儲存成一張影像，或是給 Photoshop、GIMP、Photopea 使用的分層 PSD。畫面中的文字會變成影像圖層，而不是可編輯的文字。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "它可以取代 Photoshop 生成填色嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "對許多編輯來說可以：塗抹一個區域並描述那裡該有什麼，或移除、替換、新增物件。它離線執行，完全免費。從 0.12 版起也能把影像拆分成圖層並匯出 PSD，但它是 AI 修圖工具，不是像 Photoshop 那樣完整的圖層式編輯軟體。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "產生的影像可以商用嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "使用預設模型時不行。App 本身是開源的（AGPL-3.0），但 Qwen-Image 2.1 採用 Qwen Research License 發布：僅限研究與評估用途，未取得 Qwen 團隊授權不得商用。預設的放大模型（Superscale-SP）允許商用；選用的 UltraSharp 放大模型則為非商業授權（CC BY-NC-SA 4.0）。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Windows 說這個 App 無法辨識，安全嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Beta 版安裝程式還沒有程式碼簽章，所以 SmartScreen 會跳出警告。請按「其他資訊」，再按「仍要執行」。原始碼是公開的，App 的每一次下載都會用固定的雜湊值驗證。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以在 Linux 上執行嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，目前為 Beta，支援 x86-64：從 GitHub 最新版本下載適用 Ubuntu、Debian 和 Mint 的 .deb，或適用 Fedora 的 .rpm。NVIDIA 顯示卡需要專有驅動程式；AMD 和 Intel 顯示卡使用 Vulkan。從 0.11 版起，它也能以無介面伺服器的方式執行，在瀏覽器中操作介面，還有 NVIDIA 顯示卡專用的 Docker 映像檔（kokon.app/self-hosted）。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "macOS 說無法打開 Kokon，該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Beta 版還沒有經過 Apple 公證，所以 macOS 第一次會阻擋它。先嘗試打開一次，然後前往「系統設定」的「隱私權與安全性」，向下捲動並按一下「強制打開」。這只需要做一次；App 內更新不會再觸發。如果 macOS 只說無法打開這個 App，只有一個「好」按鈕，設定中也沒有「強制打開」，請在終端機執行 xattr -dr com.apple.quarantine /Applications/Kokon.app，再打開 Kokon。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Prompt+ 是什麼？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "提示詞輸入框旁的選用小幫手。用任何語言寫下簡短的想法，Prompt+ 就會據此寫出詳細的英文提示詞（編輯時會先看過你的照片），再產生影像；結果會同時保留兩段提示詞。它使用 Qwen3-VL，也就是 Qwen-Image 2.1 本來就會載入的文字編碼器，在 Kokon 自己編譯的 stable-diffusion.cpp 裡執行，所以不必再下載第二個模型。在 RTX 5070 Ti 上，每張影像大約多花 2 秒。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以使用 LoRA 嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，目前為 Beta：使用你自己為 Qwen-Image 2.1 製作的 LoRA 檔案（.safetensors）。在「設定」的「LoRA」中載入，再用提示詞旁的 LoRA 按鈕為每個專案開啟，一次最多 3 個。舊版 Qwen-Image 的 LoRA 無法用於 2.1。目前已在 Windows 上測試；還沒有 LoRA 目錄，因為我們測試過的熱門 LoRA，都沒有比 Turbo 搭配好提示詞的效果更好。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kokon 提供哪些語言？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kokon 的介面提供英文、義大利文、西班牙文、法文、簡體中文和繁體中文。它會跟隨電腦的語言；要變更，請開啟「設定」、「一般」、「語言」。提示詞可以用任何語言撰寫：Prompt+ 會把它變成詳細的英文提示詞。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以離線使用嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。設定程序下載完模型後，一切都能離線執行。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以從手機使用 Kokon 嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，從 0.11 版起。在裝有顯示卡的電腦上開啟「設定」的「其他裝置」，設定密碼，再用手機掃描 QR 碼。手機會在瀏覽器中使用 Kokon；影像由電腦產生並保存在它的圖庫中。離開家時，請使用 Tailscale 或其他 VPN。教學：kokon.app/self-hosted。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "怎麼為 Qwen-Image 2.1 寫出好的提示詞？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "描述整個場景，而不只是主體：誰、在做什麼、在哪裡、什麼光線。千萬不要寫「沒有 X」（反而會加上 X），要出現的文字請加上引號，編輯時要明確指出要改的東西。kokon.app/prompt-guide 的提示詞指南把每條規則都用模糊和清楚的提示詞並排示範。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 1024 1024"><path d="M0.00 242.81 C0.00 112.17 70.23 25.08 175.59 25.08 C280.94 25.08 351.17 112.17 351.17 242.81 L351.17 781.19 C351.17 911.83 280.94 998.92 175.59 998.92 C70.23 998.92 0.00 911.83 0.00 781.19 Z M389.53 548.95 C389.53 250.35 662.35 25.08 1024.00 25.08 C1024.00 323.68 751.18 548.95 389.53 548.95 Z M389.53 587.31 C389.53 821.93 618.71 998.92 922.49 998.92 C922.49 764.30 693.31 587.31 389.53 587.31 Z" fill="currentColor"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path d="M0 0h11.3v11.3H0zM12.7 0H24v11.3H12.7zM0 12.7h11.3V24H0zM12.7 12.7H24V24H12.7z"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="nvidia" viewBox="0 0 24 24"><path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></symbol>
+    <symbol id="amd" viewBox="0 0 24 24"><path d="M18.324 9.137l1.559 1.56h2.556v2.557L24 14.814V9.137zM2 9.52l-2 4.96h1.309l.37-.982H3.9l.408.982h1.338L3.432 9.52zm4.209 0v4.955h1.238v-3.092l1.338 1.562h.188l1.338-1.556v3.091h1.238V9.52H10.47l-1.592 1.845L7.287 9.52zm6.283 0v4.96h2.057c1.979 0 2.88-1.046 2.88-2.472 0-1.36-.937-2.488-2.747-2.488zm1.237.91h.792c1.17 0 1.63.711 1.63 1.57 0 .728-.372 1.572-1.616 1.572h-.806zm-10.985.273l.791 1.932H2.008zm17.137.307l-1.604 1.603v2.25h2.246l1.604-1.607h-2.246z"/></symbol>
+    <symbol id="intel" viewBox="0 0 24 24"><path d="M20.42 7.345v9.18h1.651v-9.18zM0 7.475v1.737h1.737V7.474zm9.78.352v6.053c0 .513.044.945.13 1.292.087.34.235.618.44.828.203.21.475.359.803.451.334.093.754.136 1.255.136h.216v-1.533c-.24 0-.445-.012-.593-.037a.672.672 0 0 1-.37-.173.693.693 0 0 1-.173-.377 4.002 4.002 0 0 1-.037-.606v-2.182h1.173v-1.47h-1.173V7.827zm-3.505 2.312c-.396 0-.76.08-1.082.241-.327.161-.6.384-.822.668l-.087.117v-.902H2.658v6.256h1.639v-3.214c.018-.588.16-1.02.433-1.299.29-.297.642-.445 1.044-.445.476 0 .841.149 1.082.433.235.284.359.686.359 1.2v3.324h1.663V12.97c.006-.89-.229-1.595-.686-2.09-.458-.495-1.1-.742-1.917-.742zm10.065.006a3.252 3.252 0 0 0-2.306.946c-.29.29-.525.637-.692 1.033a3.145 3.145 0 0 0-.254 1.268c0 .452.08.878.241 1.274.161.395.39.742.674 1.032.284.29.637.526 1.045.693.408.173.86.26 1.342.26 1.397 0 2.262-.637 2.782-1.23l-1.187-.904c-.248.297-.841.699-1.583.699-.464 0-.847-.105-1.138-.321a1.588 1.588 0 0 1-.593-.872l-.019-.056h4.915v-.587c0-.451-.08-.872-.235-1.267a3.393 3.393 0 0 0-.661-1.033 3.013 3.013 0 0 0-1.02-.692 3.345 3.345 0 0 0-1.311-.247zm-16.297.17v6.256h1.651v-6.256zm16.278 1.239c1.132 0 1.664.797 1.664 1.255l-3.32.006c0-.458.525-1.255 1.656-1.261zm7.073 3.814a.606.606 0 0 0-.606.606.606.606 0 0 0 .606.606.606.606 0 0 0 .606-.606.606.606 0 0 0-.606-.606zm-.008.105a.5.5 0 0 1 .002 0 .5.5 0 0 1 .5.501.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .498-.5zm-.233.155v.699h.13v-.285h.093l.173.285h.136l-.18-.297a.191.191 0 0 0 .118-.056c.03-.03.05-.074.05-.136 0-.068-.02-.117-.063-.154-.037-.038-.105-.056-.185-.056zm.13.099h.154c.019 0 .037.006.056.012a.064.064 0 0 1 .037.031c.013.013.012.031.012.056a.124.124 0 0 1-.012.055.164.164 0 0 1-.037.031c-.019.006-.037.013-.056.013h-.154Z"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kokon 首頁"><svg><use href="#mark"/></svg>Kokon</a>
+    <nav class="nav-links" id="nav-links" aria-label="網站">
+      <ul>
+        <li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-product">產品<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="dd-panel" id="dd-product"><ul>
+            <li><a href="#examples"><b>範例</b><span>真實的編輯，修改前與修改後</span></a></li>
+            <li><a href="#features"><b>功能</b><span>編輯、塗抹、合成、擴圖、放大</span></a></li>
+            <li><a href="#devices"><b>在手機上使用 <span class="new">新功能</span></b><span>從任何裝置使用你的顯示卡</span></a></li>
+            <li><a href="/mcp-image-generation/"><b>給 AI 代理</b><span>MCP 伺服器與 HTTP API</span></a></li>
+            <li><a href="#requirements"><b>系統需求</b><span>顯示卡、Mac 與磁碟空間</span></a></li>
+          </ul></div></li>
+        <li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-guides">教學<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="dd-panel" id="dd-guides"><ul>
+            <li><a href="/qwen-image-2-1-local/"><b>安裝教學</b><span>安裝並執行 Qwen-Image 2.1</span></a></li>
+            <li><a href="/self-hosted/"><b>手機與伺服器</b><span>其他裝置、Linux、Docker、Tailscale</span></a></li>
+            <li><a href="/prompt-guide/"><b>提示詞指南</b><span>寫出有效的提示詞</span></a></li>
+            <li><a href="/remove-objects-from-photos-offline/"><b>移除物件</b><span>逐步說明，離線完成</span></a></li>
+            <li><a href="/image-to-layers/"><b>影像轉圖層 <span class="new">新功能</span></b><span>拆分照片，匯出 PSD</span></a></li>
+            <li><a href="/uninstall/"><b>解除安裝</b><span>移除 Kokon 及其模型</span></a></li>
+          </ul></div></li>
+        <li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-compare">比較<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="dd-panel" id="dd-compare"><ul>
+            <li><a href="/local-ai-photo-editor/"><b>本機 AI 修圖軟體</b><span>為什麼要在自己的電腦上修圖</span></a></li>
+            <li><a href="/offline-alternative-to-nano-banana/"><b>vs Nano Banana</b><span>雲端修圖的離線替代方案</span></a></li>
+            <li><a href="/comfyui-alternative/"><b>vs ComfyUI</b><span>更簡單，不用節點，不用 Python</span></a></li>
+            <li><a href="/ai-image-editing-from-your-phone/"><b>從手機使用</b><span>Kokon vs ComfyUI with --listen</span></a></li>
+          </ul></div></li>
+        <li><a class="top" href="#faq">FAQ</a></li>
+      </ul>
+      <nav class="nav-langs" aria-label="語言"><a href="/" lang="en" hreflang="en">English</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></nav>
+      <p class="nav-more"><a href="https://github.com/GabrieleLozupone/kokon" rel="noopener">GitHub</a><a href="/press/">媒體資料</a></p>
+      <a class="btn kofi-btn" href="https://ko-fi.com/gabrielelozupone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.2 8.3 3.2 4.5 6.8 4.5c2.1 0 3.5 1.1 4.3 2.5h1.8c.8-1.4 2.2-2.5 4.3-2.5 3.6 0 5.6 3.8 4.1 7.1-2 4.5-9.3 8.9-9.3 8.9z"/></svg>在 Ko-fi 上支持 Kokon</a>
+    </nav>
+    <span class="spacer"></span>
+    <label class="lang-pick" title="語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select data-lang-switch aria-label="語言"><option value="/" lang="en">English</option><option value="/it/" lang="it">Italiano</option><option value="/es/" lang="es">Español</option><option value="/fr/" lang="fr">Français</option><option value="/zh-hans/" lang="zh-Hans">简体中文</option><option value="/zh-hant/" lang="zh-Hant" selected>繁體中文</option></select></label>
+    <a class="gh" href="https://github.com/GabrieleLozupone/kokon" rel="noopener"><svg width="18" height="18" fill="currentColor"><use href="#github"/></svg>GitHub</a>
+    <a class="kofi" href="https://ko-fi.com/gabrielelozupone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.2 8.3 3.2 4.5 6.8 4.5c2.1 0 3.5 1.1 4.3 2.5h1.8c.8-1.4 2.2-2.5 4.3-2.5 3.6 0 5.6 3.8 4.1 7.1-2 4.5-9.3 8.9-9.3 8.9z"/></svg>支持</a>
+    <a class="btn primary small" href="#top" data-dl-auto>下載</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="開啟選單" data-t-open="開啟選單" data-t-close="關閉選單" data-t-close-label="關閉"><span class="bars"><span></span><span></span></span><span class="lbl">選單</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="wrap hero-top">
+      <span class="eyebrow rv"><b>Beta</b><span>Nano Banana<span class="eb-long"> 與 Generative Fill</span> 的本機替代方案</span></span>
+      <h1 class="rv d1">用一句話描述，就能修圖。</h1>
+      <div class="ctas rv d3" id="download">
+        <a class="btn primary" href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener" data-dl="windows"><svg fill="currentColor"><use href="#win"/></svg>下載 Windows 版</a>
+        <a class="btn ghost" href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener" data-dl="mac"><svg fill="currentColor"><use href="#apple"/></svg>下載 macOS 版 <span class="tag">BETA</span></a>
+        <a class="btn ghost" href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener"><svg fill="currentColor"><use href="#linux"/></svg>下載 Linux 版 <span class="tag">BETA</span></a>
+      </div>
+      <p class="fine rv d3">免費開源 · 在你自己的顯示卡上執行 · 影像僅限非商業用途</p>
+    </div>
+    <div class="wrap">
+      <div class="showreel rv" id="videos">
+        <div class="glow"></div>
+        <div class="frame">
+          <div class="slide on">
+            <video class="reel" src="/assets/usecases.mp4?v=1" poster="/assets/img/videos/usecases.webp" muted loop playsinline preload="metadata" aria-label="Kokon 能做什麼：移除亂入的路人、修正閉眼、修復舊照片並上色、加入缺席的人、試新髮型或外套、重新粉刷牆面等等。所有影像都是用 Kokon 製作的範例。"></video>
+            <button class="sound" type="button" aria-label="從頭開始有聲觀看影片">🔊 開聲音觀看</button>
+          </div>
+          <div class="slide">
+            <video class="reel" src="/assets/kokon.mp4?v=3" poster="/assets/kokon-poster.jpg?v=3" muted loop playsinline preload="none" aria-label="Kokon 實際使用：Prompt+ 從幾個字寫出提示詞、塗抹區域移除一台機車，以及另外五個編輯"></video>
+            <button class="sound" type="button" aria-label="從頭開始有聲觀看影片">🔊 開聲音觀看</button>
+          </div>
+          <div class="slide"><button class="yt-facade" type="button" data-yt="5wqd9jus8C0" style="background-image:url(/assets/img/videos/demo.webp)" aria-label="播放影片：從安裝到第一次編輯（YouTube）"><span class="play"></span><span class="yt-note">在 YouTube 上播放</span></button></div>
+        </div>
+        <div class="vtabs" role="tablist" aria-label="影片">
+          <button class="vtab on" type="button" role="tab" aria-selected="true"><img src="/assets/img/videos/usecases.webp" alt=""><div><b>可以用它做什麼</b><span>日常修圖 · 1:25</span></div><i class="bar"></i></button>
+          <button class="vtab" type="button" role="tab" aria-selected="false"><img src="/assets/kokon-poster.jpg?v=3" alt=""><div><b>85 秒認識 Kokon</b><span>介紹影片 · 1:25</span></div><i class="bar"></i></button>
+          <button class="vtab" type="button" role="tab" aria-selected="false"><img src="/assets/img/videos/demo.webp" alt=""><div><b>從安裝到第一次編輯</b><span>即時示範 · 0:58</span></div><i class="bar"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="layers">
+    <div class="wrap center">
+      <p class="kicker rv">0.12 版新功能 · 圖層實驗室</p>
+      <h2 class="rv d1" style="margin-left:auto;margin-right:auto">任何影像，都能拆成圖層。</h2>
+      <p class="sec-lede rv d2" style="margin-left:auto;margin-right:auto">點選你要的物件。每個物件都有自己的圖層，後方的背景也會補畫好。</p>
+      <div class="layers-demo rv" data-layers-demo data-t-scene="一張可以拆分成圖層的萬聖節海報" data-t-photo="一張萬聖節海報：拿著南瓜的女孩、幽靈、蝙蝠、蜘蛛，以及 Happy Halloween 字樣" data-t-split="拆分為圖層" data-t-layers="圖層" data-t-experimental="實驗性" data-t-empty="一張影像。按下「拆分為圖層」。" data-t-export-title="匯出為 PSD" data-t-export-text="所有圖層存成一個 PSD，可用 Photoshop、GIMP 或 Photopea 開啟。" data-t-export="匯出 PSD" data-t-psd-hint="在 Kokon 中，這會儲存一個包含這六個圖層的 PSD" data-t-split-hint="每個物件都在自己的圖層上，後方的背景已補畫好" data-t-drag-hint="隨意拖曳：後方的背景已經補畫好了" data-t-background="背景" data-t-reset="回到原圖" data-t-hide="隱藏{name}" data-t-show="顯示{name}" data-t-names="文字, 蝙蝠, 幽靈, 蜘蛛, 女孩"></div>
+      <div class="layers-ctas rv">
+        <a class="btn yt" href="https://youtu.be/eGr9yYe7NVc" rel="noopener"><svg><use href="#youtube"/></svg>觀看 0.12 版影片</a>
+        <a class="btn ghost" href="/image-to-layers/">如何將影像拆分為圖層</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec devices-top" id="devices">
+    <div class="wrap center">
+      <p class="kicker rv">0.11 版新功能 · 其他裝置</p>
+      <h2 class="rv d1">顯示卡在家裡，Kokon 在你手機上。</h2>
+      <p class="sec-lede rv d2">在手機、平板或筆電的瀏覽器中開啟 Kokon。影像仍由裝有顯示卡的電腦產生並存在它的圖庫中，完全不經過雲端。</p>
+      <div class="scene-box rv" id="scene-box">
+        <div class="scene" aria-label="一台裝有顯示卡的電腦執行 Kokon；MacBook 和 iPhone 透過家中網路在瀏覽器裡使用它">
+          <svg class="links only-wide" viewBox="0 0 1160 650" aria-hidden="true">
+            <path class="halo" d="M240 330 C 290 330, 300 362, 352 362"/><path d="M240 330 C 290 330, 300 362, 352 362"/>
+            <path class="halo" d="M130 150 C 230 0, 760 10, 884 150"/><path d="M130 150 C 230 0, 760 10, 884 150"/>
+          </svg>
+          <svg class="links only-narrow" viewBox="0 0 720 720" aria-hidden="true">
+            <path class="halo" d="M260 400 C 310 400, 330 380, 372 380"/><path d="M260 400 C 310 400, 330 380, 372 380"/>
+            <path class="halo" d="M150 190 C 190 40, 300 20, 380 100"/><path d="M150 190 C 190 40, 300 20, 380 100"/>
+          </svg>
+          <div class="pc" aria-hidden="true" style="left:20px;top:150px" data-narrow="left:40px;top:190px">
+            <div class="glass">
+              <div class="board"><span class="fan cpu"></span></div>
+              <div class="gpu"><span class="fan"></span><span class="fan"></span><span class="fan"></span></div>
+            </div>
+            <div class="front"><svg><use href="#mark"/></svg><i></i></div>
+          </div>
+          <div class="device device-macbook-pro dv-mac only-wide" style="left:330px;top:190px">
+            <div class="device-frame">
+              <div class="device-screen">
+                <div class="bar"><i></i><i></i><i></i><span>192.168.1.20:39152</span></div>
+                <img src="/assets/img/remote-laptop.webp" width="1440" height="900" alt="在 MacBook 瀏覽器中的 Kokon 圖庫" loading="lazy">
+              </div>
+            </div>
+            <div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div>
+          </div>
+          <div class="device device-iphone-14-pro dv-phone" style="left:868px;top:40px;transform:scale(0.66);transform-origin:top left" data-narrow="left:360px;top:20px;transform:scale(0.78);transform-origin:top left">
+            <div class="device-frame">
+              <div class="device-screen">
+                <div class="status"><span>9:41</span><span class="icons">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.9 6.9 0 0 0 8 4.2c-1.8 0-3.5.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.5c-.6 0-1.1.2-1.5.6L8 11.9l1.5-1.6c-.4-.4-.9-.6-1.5-.6z"/></svg>
+                  <svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity="0.4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity="0.45"/></svg>
+                </span></div>
+                <img src="/assets/img/remote-phone.webp" width="786" height="1530" alt="iPhone 上的 Kokon 專案：一張照片被編輯成男子站在粉紅紅鶴浮板上衝浪，下方是提示詞輸入框" loading="lazy">
+              </div>
+            </div>
+            <div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div><div class="device-home"></div>
+          </div>
+          <div class="net" style="left:400px;top:22px" data-narrow="left:40px;top:650px"><b>家中 Wi-Fi</b> · 或在任何地方透過 Tailscale</div>
+        </div>
+      </div>
+      <div class="devices-captions rv">
+        <p><b>你的電腦</b>由 Kokon 和顯示卡負責運算</p>
+        <p><b>一台筆電</b>同一網路中的任何瀏覽器</p>
+        <p><b>你的手機</b>掃描 QR 碼，加入主畫面</p>
+      </div>
+      <div class="ctas rv" style="margin-top:24px"><a class="btn yt" href="https://youtu.be/XnC_7P2_cww" target="_blank" rel="noopener"><svg><use href="#youtube"/></svg>觀看 0.11 版影片</a><a class="btn ghost" href="/self-hosted/">閱讀設定教學</a></div>
+      <div class="privacy" style="text-align:left">
+        <article class="card rv"><h3>掃描、登入、編輯</h3><p>「設定 → 其他裝置」會顯示一個 QR 碼。掃描它、輸入一次密碼，就能像 App 一樣把 Kokon 加入主畫面。在手機上，Kokon 會開啟你的專案；「編輯照片」可以從手機相簿或相機選一張照片。</p></article>
+        <article class="card rv d1"><h3>開啟之前都是鎖住的</h3><p>在你設定密碼之前，網路上不會有任何服務在監聽；密碼錯 5 次，該裝置就得等待一段時間。離開家時，請使用 Tailscale 或其他 VPN，絕對不要在路由器上開放連接埠。</p></article>
+        <article class="card rv d2"><h3>或以伺服器方式執行</h3><p>不需要螢幕：在 Linux 上執行 <code>kokon-service</code>，或使用 NVIDIA 顯示卡的 Docker 映像檔。執行 <code>docker compose up -d</code>、設定密碼、開啟網址即可。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="runs">
+    <div class="wrap">
+      <p>支援平台</p>
+      <ul>
+        <li><svg><use href="#nvidia"/></svg>NVIDIA</li>
+        <li><svg><use href="#amd"/></svg>AMD</li>
+        <li><svg><use href="#intel"/></svg>Intel Arc</li>
+        <li><svg><use href="#apple"/></svg>Apple Silicon</li>
+        <li><svg><use href="#win"/></svg>Windows</li>
+        <li><svg><use href="#linux"/></svg>Linux</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="examples">
+    <div class="wrap center">
+      <p class="kicker rv">範例</p>
+      <h2 class="rv d1">一句話，什麼都能改。</h2>
+      <p class="sec-lede rv d2">拖曳滑桿看看。本頁所有影像都是 Kokon 在單張 RTX 5070 Ti 上一次就產生的。</p>
+      <div class="studio rv">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="cmp" id="cmp" style="--split: 50%">
+          <img class="bg-blur" id="cmp-bg" alt="">
+          <img class="after" id="cmp-after" alt="">
+          <img class="before" id="cmp-before" alt="">
+          <span class="lbl l">修改前</span><span class="lbl r">修改後</span>
+          <div class="handle"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l-6 6 6 6zM15 6l6 6-6 6z"/></svg></span></div>
+        </div>
+        <div class="promptbar">
+          <span class="mode" id="cmp-mode">編輯</span>
+          <span class="txt" id="cmp-prompt"></span>
+          <span class="send" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+        </div>
+      </div>
+      <p class="honest">RTX 5070 Ti 上的時間：原生 2K 新影像約 36 秒，1.5K 編輯約 24 秒。提示詞與種子都放在程式碼庫中。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="voices">
+    <div class="wrap center">
+      <p class="kicker rv">來自使用者</p>
+      <h2 class="rv d1">試用過的人怎麼說。</h2>
+      <p class="sec-lede rv d2">來自 Reddit 和 GitHub 的留言，以英文原文逐字引用。點選名稱可閱讀完整留言。</p>
+      <div class="voices">
+        <figure class="card rv"><blockquote>"Install really is as easy as you say, and the quality (so far) is as good as anything I've come across."</blockquote><figcaption><a href="https://www.reddit.com/r/LocalLLaMA/comments/1x5wyii/gptimagestyle_photo_editing_on_your_own_gpu_12_gb/pgu0063/" rel="noopener">seasonedcurlies</a> 於 r/LocalLLaMA</figcaption></figure>
+        <figure class="card rv d1"><blockquote>"So much better than having up 5 or 10+ workflows to sort through. The ease of use and intuitive design."</blockquote><figcaption><a href="https://www.reddit.com/r/StableDiffusion/comments/1x5tmlp/i_made_a_nosettings_photo_editor_for_qwenimage_21/phalzev/" rel="noopener">Vast_Description_206</a> 於 r/StableDiffusion</figcaption></figure>
+        <figure class="card rv d2"><blockquote>"I'm running it on a 7900 XTX under Windows, and the experience have been really good! No problems so far with vulkan."</blockquote><figcaption><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xazqxz/kokon_010_the_qwenimage_21_text_encoder_now/19rehjddcdrwj/" rel="noopener">ComfortableTomato807</a> 於 r/LocalLLaMA</figcaption></figure>
+        <figure class="card rv"><blockquote>"8GB VRAM here. It works and it's so much faster than the image editor in unsloth desktop"</blockquote><figcaption><a href="https://www.reddit.com/r/LocalLLaMA/comments/1x5wyii/gptimagestyle_photo_editing_on_your_own_gpu_12_gb/pgso7iw/" rel="noopener">jucabala457</a> 於 r/LocalLLaMA</figcaption></figure>
+        <figure class="card rv d1"><blockquote>"I've been tinkering with image models in ComfyUI a lot this year and I really like the clean interface you've made. Kokon is just really nice to boot up and use."</blockquote><figcaption><a href="https://www.reddit.com/r/StableDiffusion/comments/1x5tmlp/i_made_a_nosettings_photo_editor_for_qwenimage_21/ph54o1a/" rel="noopener">Sdesser</a> 於 r/StableDiffusion</figcaption></figure>
+        <figure class="card rv d2"><blockquote>"Thank you for Kokon, it is beautifully designed and very useful."</blockquote><figcaption><a href="https://github.com/GabrieleLozupone/kokon/issues/32" rel="noopener">electric-dragon-80000v</a> 於 GitHub</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <p class="kicker rv">功能</p>
+      <h2 class="rv d1">為人設計，不是為流程設計。</h2>
+      <p class="sec-lede rv d2">沒有節點、沒有取樣器、不用算顯示記憶體。寫下你想要的，其餘交給 Kokon。</p>
+      <div class="bento">
+        <article class="card b-wide rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></div>
+          <h3>塗抹一個區域，只改那個區域。</h3>
+          <p>在照片的某個部分塗抹，再選擇修改、移除、替換或新增。模型會精確看到你塗抹的位置，畫筆範圍外的每個像素都保持原樣。</p>
+          <div class="vis">
+            <div class="mask-demo" id="mask-demo">
+              <img src="/assets/img/street.webp" alt="一條有紅色機車的咖啡廳街道" loading="lazy">
+              <img class="after" src="/assets/img/street-removed.webp" alt="同一條街道，機車已移除" loading="lazy">
+              <svg viewBox="0 0 1000 558" preserveAspectRatio="none" aria-hidden="true"><path class="path" d="M470 290 L620 273 L665 324 L475 335 L455 391 L670 380 L680 435 L460 446 L465 502 L665 491 L620 538 L500 538" fill="none" stroke="#fff" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </article>
+        <article class="card b-small rv d1">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+          <h3>模型我們挑，照片你來選。</h3>
+          <p>Kokon 內建我們測試過最好的開放模型，並依你的顯示卡調整尺寸、記憶體與放大設定。選快速、均衡或高畫質，就這樣。</p>
+          <div class="vis chips"><span class="chip">快速</span><span class="chip">均衡</span><span class="chip on">高畫質</span></div>
+        </article>
+        <article class="card b-mid rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4M17 12h4M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/></svg></div>
+          <h3>每個版本都保留。</h3>
+          <p>每次編輯都會成為新版本。比較修改前後、復原，或從任何一步分支出去。</p>
+          <div class="vis">
+            <div class="timeline">
+              <span class="t"><img src="/assets/img/street.webp" alt="" loading="lazy"></span><span class="j"></span>
+              <span class="t"><img src="/assets/img/street-removed.webp" alt="" loading="lazy"></span><span class="j"></span>
+              <span class="t sel"><img src="/assets/img/street-cat.webp" alt="" loading="lazy"></span>
+            </div>
+          </div>
+        </article>
+        <article class="card b-mid rv d1">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>從設計上就保護隱私。</h3>
+          <p>你的照片和提示詞永遠不會離開你的電腦。開啟隱私模式後完全不留任何東西：沒有圖庫、沒有檔案、沒有紀錄。</p>
+          <div class="vis"><div class="big-num">0<small>張影像被上傳，從來沒有</small></div></div>
+        </article>
+        <article class="card b-small rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+          <h3>不用 Python，一個安裝程式。</h3>
+          <p>原生應用程式，約 140 到 170 MB。模型會在第一次執行時下載並驗證，支援續傳。</p>
+          <div class="vis"><div class="big-num">55<small>MB 安裝程式</small></div></div>
+        </article>
+        <article class="card b-wide rv d1">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+          <h3>能和你的 AI 代理一起工作。</h3>
+          <p>內建的 MCP 伺服器和本機 HTTP API，讓 Claude Code、Cursor 或任何 MCP 用戶端在你的電腦上建立和編輯影像，免費又離線。</p>
+          <div class="vis tools" style="margin-top:auto"><code>generate_image</code><code>edit_image</code><code>inpaint_image</code><code>outpaint_image</code><code>upscale_image</code></div>
+        </article>
+        <article class="card b-mid rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+          <h3>Prompt+ 幫你寫提示詞。</h3>
+          <p>用任何語言輸入幾個字，Prompt+ 會把它變成詳細的提示詞（編輯時會先看過你的照片），再產生影像。它使用 Qwen-Image 2.1 本來就會載入的 Qwen3-VL：不用再下載第二個模型。App 本身提供英文、義大利文、西班牙文、法文及中文（簡體與繁體）介面。</p>
+          <div class="vis tools" style="margin-top:auto"><code>陽光義大利街道，咖啡廳，紅色機車</code><code>A 35mm photograph of a sunny cobblestone street in a small Italian coastal town…</code></div>
+        </article>
+        <article class="card b-mid rv d1">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div>
+          <h3>你自己的 LoRA。<span class="beta">BETA</span></h3>
+          <p>在「設定」中載入一次 Qwen-Image 2.1 LoRA，之後每個專案點一下就能開啟或關閉。Kokon 會保存一份自己準備好的副本，不會更動你的原始檔案。目前已在 Windows 上測試。</p>
+          <div class="vis chips"><span class="chip">高畫質</span><span class="chip">Prompt+</span><span class="chip on">LoRA</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <p class="kicker rv">運作方式</p>
+      <h2 class="rv d1">三個步驟，在本機執行 Qwen-Image 2.1。</h2>
+      <p class="sec-lede rv d2">不用 Python 環境、不用 ComfyUI 工作流程、不用到處找模型檔案。<a href="/qwen-image-2-1-local/" style="text-decoration:underline">閱讀完整教學</a>。</p>
+      <div class="privacy">
+        <article class="card rv"><span class="step">1</span><h3>下載安裝程式</h3><p>原生應用程式，支援 Windows 10/11（約 136 MB）、Apple Silicon 的 macOS（約 162 MB）或 Linux（.deb 與 .rpm，約 170 MB）。在 Windows 上會安裝在你的使用者帳戶，不需要系統管理員權限。</p></article>
+        <article class="card rv d1"><span class="step">2</span><h3>讓它設定好模型</h3><p>Kokon 會偵測你的顯示卡（NVIDIA、AMD、Intel 或 Apple Silicon），選擇合適的設定組合並下載 Qwen-Image 2.1 Turbo，支援續傳與 SHA-256 驗證。</p></article>
+        <article class="card rv d2"><span class="step">3</span><h3>描述你要的修改</h3><p>拖入一張照片，寫下你想要的，按 Enter。或先塗抹一個區域，就只會修改那個區域。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <p class="kicker rv">比較</p>
+      <h2 class="rv d1">雲端般簡單的修圖，自己電腦上的隱私。</h2>
+      <p class="sec-lede rv d2">雲端修圖工具很簡單，但會上傳你的照片並限制使用量。節點式工具能在本機執行，但一切都得自己搭建。Kokon 既簡單<em>又</em>在本機執行：技術選擇我們來做，修圖由你決定。</p>
+      <div class="table-wrap rv">
+        <table class="cmp-table wide">
+          <thead><tr><th></th><th class="us">Kokon</th><th>ChatGPT、Gemini<br><span>（Nano Banana）</span></th><th>Photoshop<br><span>生成填色</span></th><th>節點式工具<br><span>例如 ComfyUI</span></th></tr></thead>
+          <tbody>
+            <tr><td>照片留在你的電腦裡</td><td class="us">是</td><td>否，會被上傳</td><td>否，在 Adobe 雲端產生</td><td>是</td></tr>
+            <tr><td>費用與限制</td><td class="us">免費、無限制：用的是你的顯示卡</td><td>每日次數限制，或需訂閱</td><td>訂閱加生成點數</td><td>免費</td></tr>
+            <tr><td>可離線使用</td><td class="us">是，設定完成後</td><td>否</td><td>否</td><td>是</td></tr>
+            <tr><td>安裝設定</td><td class="us">一個安裝程式，模型自動下載</td><td>一個帳號</td><td>Creative Cloud</td><td>Python、自訂節點、模型檔案、工作流程</td></tr>
+            <tr><td>誰來選模型和設定</td><td class="us">Kokon：經過測試的模型，依你的顯示卡調校</td><td>服務本身</td><td>Adobe</td><td>你自己</td></tr>
+            <tr><td>一句話就能編輯</td><td class="us">是</td><td>是</td><td>對選取範圍下簡短提示</td><td>搭好工作流程之後</td></tr>
+            <tr><td>塗抹區域，只改那裡</td><td class="us">內建</td><td>部分支援</td><td>是</td><td>需要局部重繪工作流程</td></tr>
+            <tr><td>給 AI 代理的本機 MCP 伺服器</td><td class="us">內建，不需 API 金鑰</td><td>付費 API</td><td>否</td><td>第三方</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="honest rv">老實說：雲端模型在資料中心的 GPU 上執行，所以某些編輯可能更快、更強。Kokon 使用在開放權重影像編輯排行榜上領先的 Qwen-Image 2.1，並在你現有的電腦上執行。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="agents">
+    <div class="wrap split">
+      <div>
+        <p class="kicker rv">AI 代理</p>
+        <h2 class="rv d1">你的 AI 代理現在也能產生影像。</h2>
+        <p class="sec-lede rv d2">註冊 Kokon 一次，之後就能請代理做主視覺圖、整理過的螢幕截圖或商品照，它會在你的顯示卡上完成。App 甚至不需要開著。</p>
+        <div class="copy rv d3"><code id="mcp-cmd">claude mcp add --scope user kokon -- "$env:LOCALAPPDATA\Kokon\kokon-mcp.exe"</code><button type="button" id="copy-btn">複製</button></div>
+        <p class="fine rv d3" style="text-align:left">此為 Windows 指令。Mac 和其他用戶端：<a href="/mcp-image-generation/" style="text-decoration:underline">MCP 設定教學</a>。</p>
+      </div>
+      <div class="term rv d1" aria-label="AI 代理呼叫 Kokon">
+        <div class="term-head"><i></i><i></i><i></i><span style="margin-left:8px">my-website</span></div>
+        <div class="term-body">
+          <div class="w"><span class="c">&gt;</span> 幫我的到達網頁做一張主視覺圖：一隻藍色大閃蝶停在蠶繭上，16:9</div>
+          <div style="margin-top:10px"><span class="w">● kokon</span> <span class="d">· generate_image</span></div>
+          <div class="d" style="padding-left:20px">aspect_ratio: "16:9" · quality: "quality"</div>
+          <div style="padding-left:20px"><span class="c">⎿</span> Saved public/hero.png · 2752×1536 · 39 s</div>
+          <img src="/assets/img/hero.webp" alt="一隻藍色大閃蝶停在蠶繭上，由 Kokon 製作" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="requirements">
+    <div class="wrap">
+      <p class="kicker rv">系統需求</p>
+      <h2 class="rv d1">你現有的電腦就能跑。</h2>
+      <div class="req">
+        <article class="card rv">
+          <h3><svg><use href="#win"/></svg>Windows</h3>
+          <div class="rows">
+            <div class="row"><span>系統</span><span>Windows 10 或 11，64 位元</span></div>
+            <div class="row"><span>NVIDIA</span><span>12 GB 顯示記憶體以上（RTX 3060 12 GB、4070、5070…）；8 GB<span class="beta">BETA</span></span></div>
+            <div class="row"><span>AMD、Intel Arc</span><span>12 GB 以上，透過 Vulkan<span class="beta">BETA</span></span></div>
+            <div class="row"><span>磁碟</span><span>模型約需 15 GB</span></div>
+          </div>
+        </article>
+        <article class="card rv d1">
+          <h3><svg><use href="#apple"/></svg>macOS<span class="beta">BETA</span></h3>
+          <div class="rows">
+            <div class="row"><span>系統</span><span>macOS 15 Sequoia 或更新版本</span></div>
+            <div class="row"><span>晶片</span><span>Apple M1 或更新（建議 Pro、Max 或 Ultra）</span></div>
+            <div class="row"><span>記憶體</span><span>建議 32 GB · 16 GB 可用，但較慢</span></div>
+            <div class="row"><span>磁碟</span><span>模型約需 15 GB</span></div>
+          </div>
+        </article>
+        <article class="card rv d2">
+          <h3><svg><use href="#linux"/></svg>Linux<span class="beta">BETA</span></h3>
+          <div class="rows">
+            <div class="row"><span>系統</span><span>x86-64：Ubuntu 22.04、Debian 12、Mint 21、Fedora 40 或更新版本</span></div>
+            <div class="row"><span>NVIDIA</span><span>12 GB 顯示記憶體以上，需專有驅動程式；8 GB<span class="beta">BETA</span></span></div>
+            <div class="row"><span>AMD、Intel Arc</span><span>12 GB 以上，透過 Vulkan（Mesa）</span></div>
+            <div class="row"><span>磁碟</span><span>模型約需 15 GB</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="privacy">
+    <div class="wrap center">
+      <p class="kicker rv">隱私</p>
+      <h2 class="rv d1">所有資料都不會離開你的電腦。</h2>
+      <p class="sec-lede rv d2">建立、編輯、圖庫、MCP 伺服器和 API 都只連線到 127.0.0.1。Kokon 只會為了兩件事連上網路，你也可以自己確認。</p>
+      <div class="privacy" style="text-align:left">
+        <article class="card rv"><h3>安裝設定</h3><p>從 github.com 下載引擎、從 huggingface.co 下載模型，並以固定的 SHA-256 雜湊值驗證。</p></article>
+        <article class="card rv d1"><h3>檢查更新</h3><p>每天最多一次，下載一個寫著最新版本號的小檔案。不會傳送任何關於你的資訊，也可以關閉。</p></article>
+        <article class="card rv d2"><h3>隱私模式</h3><p>按一下就什麼都不儲存：沒有圖庫、沒有檔案、沒有專案紀錄。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <p class="kicker rv">FAQ</p>
+      <h2 class="rv d1">常見問題。</h2>
+      <div class="faq rv d2">
+        <details><summary>真的免費嗎？</summary><p>是的。Kokon 以 GNU AGPL-3.0 授權開源。不需要帳號、沒有點數、沒有訂閱、沒有每日限制。它用的是你自己的顯示卡，所以沒有任何需要付費的地方。由於模型的授權條款，產生的影像僅限非商業用途（見下方）。</p></details>
+        <details><summary>Kokon 是 Nano Banana 或 ChatGPT 影像編輯的本機替代方案嗎？</summary><p>就用一句話修圖來說，是的：「把路人移除」、「改成下雪的夜晚」、「把招牌改成…」。差別在於在哪裡執行。Kokon 在你自己的顯示卡上執行，所以照片永遠不會被上傳，也沒有限制或訂閱。雲端模型在資料中心的 GPU 上執行，某些編輯可能更快或更強；Kokon 使用在開放權重影像編輯排行榜上領先的 Qwen-Image 2.1。詳見 <a href="/offline-alternative-to-nano-banana/" style="text-decoration:underline">Kokon vs Nano Banana</a>。</p></details>
+        <details><summary>我可以選擇其他模型嗎？</summary><p>Kokon 刻意替你做了這個選擇。我們測試各種開放影像模型，把最好的那個設為預設，並依你的顯示卡調校，讓你永遠不必比較 checkpoint、取樣器或各種設定。目前是 Qwen-Image 2.1 Turbo。當更好的開放模型推出並通過我們的測試，更新就會帶來它。如果你的磁碟上已經有相同的模型檔案（例如來自 ComfyUI），設定時可以直接使用而不必重新下載，你也可以加入自己的 LoRA。</p></details>
+        <details><summary>不用 ComfyUI，要怎麼在本機執行 Qwen-Image 2.1？</summary><p>安裝 Kokon，讓它的設定程序下載模型。Kokon 透過原生引擎 stable-diffusion.cpp 執行 Qwen-Image 2.1，所以不用 Python、不用 ComfyUI，也不必搭建工作流程。逐步教學請見 kokon.app/qwen-image-2-1-local。</p></details>
+        <details><summary>它使用哪個模型？</summary><p>Qwen-Image 2.1 Turbo，Qwen 影像模型的官方 8 步版本，可以生成也能編輯影像，在開放權重影像編輯排行榜上領先。</p></details>
+        <details><summary>AMD 或 Intel 顯示卡可以用嗎？</summary><p>可以，目前為 Beta，在 Windows 上透過 Vulkan 引擎執行，需要 12 GB 以上顯示記憶體。NVIDIA 使用 CUDA；Apple Silicon Mac 使用 Metal。</p></details>
+        <details><summary>我的顯示卡只有 8 GB，能用嗎？</summary><p>可以，目前為 Beta。在 8 GB 的顯示卡上，Kokon 會產生約 1 百萬像素的影像；使用者回報在 RTX 3060 Ti 和 RTX 5050 Laptop 上都能執行（每次編輯 1 到 2 分鐘）。建議系統記憶體 16 GB。Mac 上 16 GB 統一記憶體可以執行但較慢，建議 32 GB。</p></details>
+        <details><summary>Claude Code 或 Cursor 能用它產生影像嗎？</summary><p>可以。Kokon 內建 MCP 伺服器：註冊一次後，任何 MCP 用戶端都能在你的顯示卡上建立、編輯、局部重繪、擴圖及放大影像，免費且不需要 API 金鑰。</p></details>
+        <details><summary>Kokon 能把影像拆分成圖層或做成 PSD 嗎？</summary><p>可以，從 0.12 版起，在圖層實驗室（實驗性功能）中使用。點選每個想放在獨立圖層的物件，Kokon 會把它去背，並補畫它後方的背景，所以移動後不會留下空洞。接著可以移動、縮放、隱藏或編輯每個圖層，再儲存成一張影像，或是給 Photoshop、GIMP、Photopea 使用的分層 PSD。畫面中的文字會變成影像圖層，而不是可編輯的文字。詳見<a href="/image-to-layers/" style="text-decoration:underline">將影像拆分為圖層</a>。</p></details>
+        <details><summary>它可以取代 Photoshop 生成填色嗎？</summary><p>對許多編輯來說可以：塗抹一個區域並描述那裡該有什麼，或移除、替換、新增物件。它離線執行，完全免費。從 0.12 版起也能把影像拆分成圖層並匯出 PSD，但它是 AI 修圖工具，不是像 Photoshop 那樣完整的圖層式編輯軟體。</p></details>
+        <details><summary>產生的影像可以商用嗎？</summary><p>使用預設模型時不行。App 本身是開源的（AGPL-3.0），但 Qwen-Image 2.1 採用 Qwen Research License 發布：僅限研究與評估用途，未取得 Qwen 團隊授權不得商用。預設的放大模型（Superscale-SP）允許商用；選用的 UltraSharp 放大模型則為非商業授權（CC BY-NC-SA 4.0）。</p></details>
+        <details><summary>Windows 說這個 App 無法辨識，安全嗎？</summary><p>Beta 版安裝程式還沒有程式碼簽章，所以 SmartScreen 會跳出警告。請按「其他資訊」，再按「仍要執行」。原始碼是公開的，App 的每一次下載都會用固定的雜湊值驗證。</p></details>
+        <details id="mac-open"><summary>macOS 說無法打開 Kokon，該怎麼辦？</summary><p>Beta 版還沒有經過 Apple 公證，所以 macOS 第一次會阻擋它：</p>
+          <ol class="mac-steps">
+            <li>打開 Kokon。macOS 會顯示<strong>「Kokon」未打開</strong>：按一下<strong>完成</strong>（不是<em>丟到垃圾桶</em>）。<img class="dialog" src="/assets/mac/not-opened.webp" width="534" height="550" alt="macOS 對話框「Kokon」未打開，有「丟到垃圾桶」和「完成」兩個按鈕" loading="lazy"></li>
+            <li>打開<strong>系統設定 → 隱私權與安全性</strong>，向下捲動到<strong>安全性</strong>。在「已阻擋 Kokon 以保護你的 Mac」旁邊按一下<strong>強制打開</strong>，再用密碼或 Touch ID 確認。<img class="settings" src="/assets/mac/open-anyway.webp" width="970" height="360" alt="系統設定的隱私權與安全性：已阻擋 Kokon 以保護你的 Mac，「強制打開」按鈕已標示" loading="lazy"></li>
+            <li>再次打開 Kokon，按一下<strong>打開</strong>。這只需要做一次；App 內更新不會再觸發。</li>
+          </ol>
+          <p>如果 macOS 只顯示<strong>無法打開應用程式「Kokon」</strong>，只有一個<strong>好</strong>按鈕，而且隱私權與安全性中沒有<em>強制打開</em>：請打開<strong>終端機</strong>，執行 <code>xattr -dr com.apple.quarantine /Applications/Kokon.app</code>，再照常打開 Kokon。這只會移除 Kokon 的「從網際網路下載」標記。</p>
+        </details>
+        <details><summary>怎麼為 Qwen-Image 2.1 寫出好的提示詞？</summary><p>描述整個場景，而不只是主體：誰、在做什麼、在哪裡、什麼光線。千萬不要寫「沒有 X」（反而會加上 X），要出現的文字請加上引號，編輯時要明確指出要改的東西。<a href="/prompt-guide/" style="text-decoration:underline">提示詞指南</a>把每條規則都用模糊和清楚的提示詞並排示範。</p></details>
+        <details><summary>可以在 Linux 上執行嗎？</summary><p>可以，目前為 Beta，支援 x86-64：適用 Ubuntu、Debian 和 Mint 的 .deb，以及適用 Fedora 的 .rpm，請從<a href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener" style="text-decoration:underline">最新版本</a>下載。用 <code>sudo apt install ./Kokon_&lt;version&gt;_amd64.deb</code> 或 <code>sudo dnf install ./Kokon-&lt;version&gt;-1.x86_64.rpm</code> 安裝。NVIDIA 顯示卡需要專有驅動程式；AMD 和 Intel 顯示卡使用 Vulkan。從 0.11 版起，它也能以無介面伺服器的方式執行，在瀏覽器中操作介面，還有<a href="/self-hosted/" style="text-decoration:underline">NVIDIA 顯示卡專用的 Docker 映像檔</a>。</p></details>
+        <details><summary>Prompt+ 是什麼？</summary><p>提示詞輸入框旁的選用小幫手。用任何語言寫下簡短的想法，Prompt+ 就會據此寫出詳細的英文提示詞（編輯時會先看過你的照片），再產生影像；結果會同時保留兩段提示詞。它使用 Qwen3-VL，也就是 Qwen-Image 2.1 本來就會載入的文字編碼器，在 Kokon 自己編譯的 stable-diffusion.cpp 裡執行，所以不必再下載第二個模型。在 RTX 5070 Ti 上，每張影像大約多花 2 秒。</p></details>
+        <details><summary>可以使用 LoRA 嗎？</summary><p>可以，目前為 Beta：使用你自己為 Qwen-Image 2.1 製作的 LoRA 檔案（.safetensors）。在「設定 → LoRA」中載入，再用提示詞旁的 LoRA 按鈕為每個專案開啟，一次最多 3 個。舊版 Qwen-Image 的 LoRA 無法用於 2.1。目前已在 Windows 上測試；還沒有 LoRA 目錄，因為我們測試過的熱門 LoRA，都沒有比 Turbo 搭配好提示詞的效果更好。</p></details>
+        <details><summary>可以離線使用嗎？</summary><p>可以。設定程序下載完模型後，一切都能離線執行。</p></details>
+        <details><summary>Kokon 提供哪些語言？</summary><p>Kokon 的介面提供英文、義大利文、西班牙文、法文、簡體中文和繁體中文。它會跟隨電腦的語言；要變更，請開啟「設定 → 一般 → 語言」。提示詞可以用任何語言撰寫：Prompt+ 會把它變成詳細的英文提示詞。</p></details>
+        <details><summary>可以從手機使用 Kokon 嗎？</summary><p>可以，從 0.11 版起。在裝有顯示卡的電腦上開啟「設定 → 其他裝置」，設定密碼，再用手機掃描 QR 碼。手機會在瀏覽器中使用 Kokon（或從主畫面上的圖示開啟）；影像由電腦產生並保存在它的圖庫中。離開家時，請使用 Tailscale 或其他 VPN。逐步說明：<a href="/self-hosted/" style="text-decoration:underline">從手機使用 Kokon，或以伺服器方式執行</a>。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <svg class="mark rv"><use href="#mark"/></svg>
+      <h2 class="rv d1" style="margin:0 auto">說出來，Kokon 就做出來。</h2>
+      <p class="sec-lede rv d2" style="margin-left:auto;margin-right:auto">免費、開源，由你自己執行。</p>
+      <div class="ctas rv d3">
+        <a class="btn primary" href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener" data-dl="windows"><svg fill="currentColor"><use href="#win"/></svg>下載 Windows 版</a>
+        <a class="btn ghost" href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener" data-dl="mac"><svg fill="currentColor"><use href="#apple"/></svg>下載 macOS 版 <span class="tag">BETA</span></a>
+        <a class="btn ghost" href="https://github.com/GabrieleLozupone/kokon/releases/latest" rel="noopener"><svg fill="currentColor"><use href="#linux"/></svg>下載 Linux 版 <span class="tag">BETA</span></a>
+        <a class="btn ghost" href="https://github.com/GabrieleLozupone/kokon" rel="noopener"><svg fill="currentColor"><use href="#github"/></svg>在 GitHub 上給星星</a>
+      </div>
+      <a class="maker rv d3" href="https://gabrielelozupone.github.io/" rel="author">
+        <img class="maker-photo" src="/assets/gabriele.webp?v=2" alt="Gabriele Lozupone" width="52" height="52" loading="lazy">
+        <span><b>由 Gabriele Lozupone 製作</b><small>AI 研究員。在 Claude Code 的協助下打造 Kokon。更多關於我 →</small></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg><use href="#mark"/></svg>Kokon</a>
+    <span>由 <a class="me" href="https://gabrielelozupone.github.io/" rel="author">Gabriele Lozupone</a> 設計與開發，並借助 Claude Code。</span>
+    <nav aria-label="連結">
+      <a href="https://github.com/GabrieleLozupone/kokon" rel="noopener">GitHub</a>
+      <a href="/local-ai-photo-editor/">本機 AI 修圖軟體</a>
+      <a href="/offline-alternative-to-nano-banana/">Nano Banana 離線替代方案</a>
+      <a href="/comfyui-alternative/">簡單的 ComfyUI 替代方案</a>
+      <a href="/remove-objects-from-photos-offline/">離線移除物件</a>
+      <a href="/image-to-layers/">影像轉圖層</a>
+      <a href="/qwen-image-2-1-local/">在本機執行 Qwen-Image</a>
+      <a href="/mcp-image-generation/">MCP 影像生成</a>
+      <a href="/self-hosted/">從手機使用</a>
+      <a href="/ai-image-editing-from-your-phone/">用手機 AI 修圖</a>
+      <a href="/press/">媒體資料</a>
+      <a href="/support/">支持 Kokon</a>
+      <a href="/prompt-guide/">提示詞指南</a>
+      <a href="https://github.com/GabrieleLozupone/kokon/releases" rel="noopener">版本發布</a>
+      <a href="https://github.com/GabrieleLozupone/kokon/blob/master/LICENSE" rel="noopener">授權條款</a>
+      <a href="https://github.com/GabrieleLozupone/kokon/discussions" rel="noopener">討論區</a>
+    </nav>
+    <nav class="langs" aria-label="語言"><a href="/" lang="en" hreflang="en">English</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></nav>
+    <p class="legal">Qwen-Image 是阿里巴巴 Qwen 團隊的模型。Kokon 是獨立專案，與阿里巴巴、NVIDIA、AMD、Intel、Apple 或 Microsoft 均無關聯；這些名稱和標誌僅用於表示相容性。</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const EXAMPLES = [
+    { key: "remove", label: "移除", mode: "局部重繪 · 移除", before: "street", after: "street-removed", prompt: "紅色機車" },
+    { key: "add", label: "新增", mode: "局部重繪 · 新增", before: "street-removed", after: "street-cat", prompt: "一隻橘貓坐在石板路上，看著鏡頭" },
+    { key: "relight", label: "重新打光", mode: "編輯", before: "cabin", after: "cabin-winter", prompt: "改成下雪的冬夜，小屋窗戶透出溫暖的金色燈光，天空有星星" },
+    { key: "text", label: "文字", mode: "編輯", before: "bakery", after: "bakery-text", prompt: "把金色招牌上的文字改成“KOKON CAFÉ”，保持相同的金色字體風格" },
+    { key: "restyle", label: "換風格", mode: "編輯", before: "potter", after: "potter-watercolor", prompt: "改成手繪水彩插畫，帶有柔和的墨線輪廓" },
+    { key: "replace", label: "替換", mode: "編輯", before: "room", after: "room-sofa", prompt: "把黃色扶手椅換成深綠色絲絨沙發，並在上方掛一幅裱框的抽象畫" },
+    { key: "expand", label: "擴圖", mode: "擴圖", before: "lighthouse-framed", after: "lighthouse-wide", prompt: "延伸岩石海岸線和金色夕陽下的湛藍海面" },
+    { key: "product", label: "產品", mode: "編輯", before: "sneaker", after: "sneaker-ad", prompt: "把球鞋放在濕潤的黑色石頭上，加上柔和的橘色輪廓光，廣告照風格" },
+  ];
+  const $ = (id) => document.getElementById(id);
+  const img = (n) => `/assets/img/${n}.webp`;
+  const tabs = $("tabs"), cmp = $("cmp"), before = $("cmp-before"), after = $("cmp-after"), bg = $("cmp-bg");
+
+  // Preload every pair once the section is near.
+  const preload = () => EXAMPLES.forEach((e) => [e.before, e.after].forEach((n) => { const i = new Image(); i.src = img(n); }));
+
+  let current = 0;
+  function show(i, animate) {
+    current = i;
+    const e = EXAMPLES[i];
+    [...tabs.children].forEach((t, j) => { t.classList.toggle("on", j === i); t.setAttribute("aria-selected", j === i); });
+    after.src = img(e.after);
+    before.src = img(e.before);
+    bg.src = img(e.after);
+    // An expansion: the original sits in the middle of the wider result.
+    before.style.cssText = e.expand ? "object-fit: contain; transform: scale(0.555); transform-origin: center;" : "";
+    $("cmp-mode").textContent = e.mode;
+    $("cmp-prompt").textContent = e.prompt;
+    if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) sweep();
+  }
+  EXAMPLES.forEach((e, i) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.role = "tab"; b.textContent = e.label;
+    b.addEventListener("click", () => show(i, true));
+    tabs.appendChild(b);
+  });
+
+  let raf = 0;
+  const setSplit = (v) => cmp.style.setProperty("--split", `${Math.max(0, Math.min(100, v))}%`);
+  function sweep() {
+    cancelAnimationFrame(raf);
+    const t0 = performance.now();
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const keys = [[0, 100], [900, 6], [1500, 50]];
+    const step = (now) => {
+      const t = now - t0;
+      let v = 50;
+      for (let k = 1; k < keys.length; k++) {
+        if (t <= keys[k][0]) { const [a, va] = keys[k - 1], [b, vb] = keys[k]; v = va + (vb - va) * ease((t - a) / (b - a)); break; }
+      }
+      setSplit(v);
+      if (t < keys[keys.length - 1][0]) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  const fromPointer = (ev) => { const r = cmp.getBoundingClientRect(); setSplit(((ev.clientX - r.left) / r.width) * 100); };
+  let dragging = false;
+  cmp.addEventListener("pointerdown", (ev) => { dragging = true; cancelAnimationFrame(raf); cmp.setPointerCapture(ev.pointerId); fromPointer(ev); });
+  cmp.addEventListener("pointermove", (ev) => dragging && fromPointer(ev));
+  cmp.addEventListener("pointerup", () => (dragging = false));
+  cmp.addEventListener("pointercancel", () => (dragging = false));
+  show(0, false);
+
+  // Reveal on scroll, play the reel and the brush demo when visible.
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    if (en.target.id === "cmp") { preload(); sweep(); }
+    io.unobserve(en.target);
+  }), { threshold: 0.18 });
+  document.querySelectorAll(".rv, #mask-demo, #cmp").forEach((el) => io.observe(el));
+
+  // Hero wall: before/after pairs made by Kokon (small copies in assets/img/wall), three rows
+  // scrolling in turn, each tile wiping to its edit with the request on it.
+  const PAIRS = [
+    ["street", "street-removed", "移除紅色機車"], ["uc01-before", "uc01-after", "移除遊客"],
+    ["cabin", "cabin-winter", "改成下雪的冬夜"], ["uc03-before", "uc03-after", "修復這張老照片"],
+    ["bakery", "bakery-text", "把招牌改成“KOKON CAFÉ”"], ["uc13-before", "uc13-after", "銅色鮑伯頭"],
+    ["potter", "potter-watercolor", "改成水彩畫"], ["uc10-before", "uc10-after", "把牆刷成鼠尾草綠"],
+    ["room", "room-sofa", "換成綠色絲絨沙發"], ["uc17-before", "uc17-after", "站在紅鶴浮板上衝浪"],
+    ["sneaker", "sneaker-ad", "放在濕潤的黑色石頭上，廣告照風格"], ["uc03-after", "uc03-color", "幫它上色"],
+    ["street-removed", "street-cat", "加一隻橘貓"], ["uc04-before", "uc04-after", "把這張照片裡的奶奶加進來"],
+    ["lighthouse-framed", "lighthouse-wide", "擴圖：延伸海岸線"], ["uc16-before", "uc16-after", "專業形象照"],
+    ["uc12-before", "uc12-after", "整理花園"], ["uc11-before", "uc11-after", "換成皮沙發"], ["uc05-before", "uc05-after", "整理房間"],
+  ];
+  const wall = $("wall");
+  if (wall) {
+    const w = (n) => `/assets/img/wall/${n}.webp`;
+    const tile = ([a, b, p], k) => `<div class="wall-tile" style="--d:${-((k * 3.7) % 10).toFixed(1)}s"><img src="${w(a)}" alt="" loading="lazy" decoding="async"><div class="aw"><img src="${w(b)}" alt="" loading="lazy" decoding="async"></div><span class="chip">${p}</span></div>`;
+    wall.innerHTML = `<div class="wall-plane">${[0, 1, 2].map((r) => {
+      const row = PAIRS.slice(r * 6).concat(PAIRS.slice(0, r * 6));
+      const html = row.map((p, i) => tile(p, i + r * 5)).join("");
+      return `<div class="wall-row${r % 2 ? " r" : ""}" style="animation-duration:${110 + r * 18}s">${html}${html}</div>`;
+    }).join("")}</div>`;
+  }
+
+  // Videos: the film plays here; the others are YouTube, loaded only when played.
+  const slides = [...document.querySelectorAll("#videos .slide")], vtabs = [...document.querySelectorAll("#videos .vtab")];
+  let vcur = 0;
+  const showVideo = (i) => {
+    vcur = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => {
+      s.classList.toggle("on", j === vcur);
+      if (j !== vcur) { const f = s.querySelector("iframe"); if (f) f.replaceWith(f._facade); }
+    });
+    vtabs.forEach((b, j) => { b.classList.toggle("on", j === vcur); b.setAttribute("aria-selected", j === vcur); });
+    playShown();
+  };
+  vtabs.forEach((b, j) => b.addEventListener("click", () => showVideo(j)));
+  document.querySelectorAll(".yt-facade").forEach((f) => f.addEventListener("click", () => {
+    const ifr = document.createElement("iframe");
+    ifr.src = `https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1&rel=0`;
+    ifr.title = f.getAttribute("aria-label").replace("播放影片：", "");
+    ifr.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    ifr.allowFullscreen = true;
+    ifr._facade = f;
+    f.replaceWith(ifr);
+  }));
+
+  // The local videos (use cases first, then the film) play muted while their slide is shown and the
+  // carousel is on screen; their button restarts the video with the voice-over and music.
+  let videosSeen = false;
+  const playShown = () => slides.forEach((s, j) => { const v = s.querySelector("video.reel"); if (!v) return; if (j === vcur && videosSeen) v.play().catch(() => {}); else v.pause(); });
+  new IntersectionObserver(([en]) => { videosSeen = en.isIntersecting; playShown(); }, { threshold: 0.3 }).observe(document.querySelector("#videos .frame"));
+  slides.forEach((s, j) => {
+    const vv = s.querySelector("video.reel"), bar = vtabs[j] && vtabs[j].querySelector(".bar");
+    if (vv && bar) vv.addEventListener("timeupdate", () => { bar.style.width = `${(vv.currentTime / (vv.duration || 1)) * 100}%`; });
+  });
+  slides.forEach((s) => {
+    const v = s.querySelector("video.reel"), btn = s.querySelector(".sound");
+    if (v && btn) btn.addEventListener("click", () => { v.currentTime = 0; v.muted = false; v.controls = true; v.loop = false; v.play().catch(() => {}); btn.remove(); });
+  });
+
+  // Other devices: the scene is drawn at a fixed size and scaled to the column; on a narrow
+  // screen it drops the laptop and moves the parts (data-narrow).
+  const box = $("scene-box");
+  const parts = [...box.querySelectorAll("[data-narrow]")];
+  parts.forEach((el) => (el.dataset.wide = el.getAttribute("style")));
+  const fit = () => {
+    const narrow = box.clientWidth < 640;
+    if (narrow !== box.classList.contains("narrow")) {
+      box.classList.toggle("narrow", narrow);
+      parts.forEach((el) => el.setAttribute("style", narrow ? el.dataset.narrow : el.dataset.wide));
+    }
+    const [w, h] = narrow ? [720, 720] : [1160, 650];
+    const s = Math.min(1, box.clientWidth / w);
+    box.style.setProperty("--s", s);
+    box.style.height = `${h * s}px`;
+  };
+  new ResizeObserver(fit).observe(box); fit();
+
+  const nav = $("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  $("copy-btn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("mcp-cmd").textContent); $("copy-btn").textContent = "已複製"; setTimeout(() => ($("copy-btn").textContent = "複製"), 1600); } catch { /* clipboard unavailable */ }
+  });
+})();
+</script>
+<dialog class="star-ask" id="star-ask" aria-labelledby="star-ask-title">
+  <div>
+    <svg class="mark"><use href="#mark"/></svg>
+    <h2 id="star-ask-title">已開始下載</h2>
+    <p>Kokon 是由一個人開發的免費開源軟體。如果你喜歡，在 GitHub 上給顆星星，能幫助更多人找到它，也讓專案持續下去。</p>
+    <form method="dialog" class="ctas">
+      <a class="btn primary" id="star-ask-go" href="https://github.com/GabrieleLozupone/kokon" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#github"/></svg>在 GitHub 上給星星</a>
+      <button class="btn ghost">以後再說</button>
+    </form>
+  </div>
+</dialog>
+<script src="/assets/layers-demo.js?v=2" defer></script>
+<script src="/download.js" defer></script>
+<script src="/nav.js?v=2" defer></script>
+</body>
+</html>

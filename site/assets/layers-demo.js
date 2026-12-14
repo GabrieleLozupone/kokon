@@ -5,6 +5,8 @@
 (() => {
   const root = document.querySelector("[data-layers-demo]");
   if (!root) return;
+  // Texts: English here; a translated page sets them as data-t-* attributes on the root.
+  const T = (key, en) => root.dataset["t" + key.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())] || en;
   const SRC = "/assets/img/layers/";
   // Bottom to top, as in the app's layer list.
   const LAYERS = [
@@ -14,6 +16,7 @@
     { id: "spider", name: "Spider", x: 62.88, y: 75.83, w: 46.99, h: 24.17 },
     { id: "girl", name: "Girl", x: 28.09, y: 23.49, w: 41.64, h: 69.73 },
   ];
+  T("names", "").split(",").map((n) => n.trim()).forEach((n, i) => { if (n && LAYERS[i]) LAYERS[i].name = n; });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const eye = (on) =>
     on
@@ -22,24 +25,24 @@
 
   root.innerHTML = `
     <div class="ld-stage">
-      <div class="ld-scene clip" aria-label="A Halloween poster that can be split into layers">
+      <div class="ld-scene clip" aria-label="${T("scene", "A Halloween poster that can be split into layers")}">
         <img class="ld-layer bg" src="${SRC}background.webp" alt="" style="--z:0" draggable="false">
         ${LAYERS.map((l, i) => `<img class="ld-layer" data-id="${l.id}" src="${SRC}${l.id}.webp" alt="" draggable="false" style="--z:${i + 1};left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%">`).join("")}
-        <img class="ld-photo" src="${SRC}photo.webp" alt="A Halloween poster: a girl with a pumpkin, ghosts, bats, a spider and the words Happy Halloween" draggable="false">
+        <img class="ld-photo" src="${SRC}photo.webp" alt="${T("photo", "A Halloween poster: a girl with a pumpkin, ghosts, bats, a spider and the words Happy Halloween")}" draggable="false">
       </div>
       <div class="ld-flash"></div>
       <div class="ld-hint" role="status"></div>
-      <button class="btn primary small ld-go" type="button">Split into layers</button>
+      <button class="btn primary small ld-go" type="button">${T("split", "Split into layers")}</button>
     </div>
     <div class="ld-side">
       <div class="ld-panel">
-        <h3>Layers <small>Experimental</small></h3>
-        <div class="ld-rows"><div class="ld-empty">One image. Press Split into layers.</div></div>
+        <h3>${T("layers", "Layers")} <small>${T("experimental", "Experimental")}</small></h3>
+        <div class="ld-rows"><div class="ld-empty">${T("empty", "One image. Press Split into layers.")}</div></div>
       </div>
       <div class="ld-export">
-        <h3>Export to PSD</h3>
-        <p>Every layer in a PSD for Photoshop, GIMP or Photopea.</p>
-        <button class="btn ghost small ld-psd" type="button" disabled>Export PSD</button>
+        <h3>${T("export-title", "Export to PSD")}</h3>
+        <p>${T("export-text", "Every layer in a PSD for Photoshop, GIMP or Photopea.")}</p>
+        <button class="btn ghost small ld-psd" type="button" disabled>${T("export", "Export PSD")}</button>
       </div>
     </div>`;
   const scene = root.querySelector(".ld-scene");
@@ -48,7 +51,7 @@
   const rows = root.querySelector(".ld-rows");
   const flash = root.querySelector(".ld-flash");
   const psd = root.querySelector(".ld-psd");
-  psd.addEventListener("click", () => say("In Kokon this saves a PSD with these six layers"));
+  psd.addEventListener("click", () => say(T("psd-hint", "In Kokon this saves a PSD with these six layers")));
   const el = Object.fromEntries(LAYERS.map((l) => [l.id, scene.querySelector(`[data-id="${l.id}"]`)]));
   const state = Object.fromEntries(LAYERS.map((l) => [l.id, { x: l.x, y: l.y, hidden: false }]));
   let selected = null;
@@ -90,8 +93,8 @@
 
   function drawRows() {
     rows.innerHTML =
-      [...LAYERS].reverse().map((l) => `<div class="ld-row" data-id="${l.id}"><img src="${SRC}${l.id}.webp" alt=""><span>${l.name}</span><button class="ld-eye" type="button" aria-label="Hide ${l.name}">${eye(true)}</button></div>`).join("") +
-      `<div class="ld-row"><img src="${SRC}background.webp" alt=""><span>Background</span></div><button class="btn ghost small ld-reset" type="button">Back to the photo</button>`;
+      [...LAYERS].reverse().map((l) => `<div class="ld-row" data-id="${l.id}"><img src="${SRC}${l.id}.webp" alt=""><span>${l.name}</span><button class="ld-eye" type="button" aria-label="${T("hide", "Hide {name}").replace("{name}", l.name)}">${eye(true)}</button></div>`).join("") +
+      `<div class="ld-row"><img src="${SRC}background.webp" alt=""><span>${T("background", "Background")}</span></div><button class="btn ghost small ld-reset" type="button">${T("reset", "Back to the photo")}</button>`;
     rows.querySelectorAll(".ld-row[data-id]").forEach((r) => {
       const id = r.dataset.id;
       r.addEventListener("click", () => select(id));
@@ -100,7 +103,7 @@
         state[id].hidden = !state[id].hidden;
         place(id);
         e.currentTarget.innerHTML = eye(!state[id].hidden);
-        e.currentTarget.setAttribute("aria-label", `${state[id].hidden ? "Show" : "Hide"} ${LAYERS.find((l) => l.id === id).name}`);
+        e.currentTarget.setAttribute("aria-label", T(state[id].hidden ? "show" : "hide", state[id].hidden ? "Show {name}" : "Hide {name}").replace("{name}", LAYERS.find((l) => l.id === id).name));
       });
     });
     rows.querySelector(".ld-reset").addEventListener("click", reset);
@@ -114,7 +117,7 @@
     scene.classList.add("split");
     drawRows();
     if (!reduced) {
-      say("Each object on its own layer, the background painted in behind");
+      say(T("split-hint", "Each object on its own layer, the background painted in behind"));
       // The photo fades out while the picture is still flat; only then does it open in 3D.
       await wait(550);
       scene.classList.remove("clip");
@@ -135,7 +138,7 @@
     psd.disabled = false;
     scene.classList.add("ready");
     // Show once what a move does: the spider slides in from the edge, whole (completed with Expand).
-    say("Drag anything: the street behind it is already there");
+    say(T("drag-hint", "Drag anything: the background behind it is already painted in"));
     select("spider");
     const from = state.spider.x, to = 26, t0 = performance.now(), dur = reduced ? 1 : 1400;
     await new Promise((done) => {
@@ -160,7 +163,7 @@
     split = false;
     psd.disabled = true;
     scene.classList.remove("split", "open");
-    rows.innerHTML = '<div class="ld-empty">One image. Press Split into layers.</div>';
+    rows.innerHTML = `<div class="ld-empty">${T("empty", "One image. Press Split into layers.")}</div>`;
     root.querySelector(".ld-stage").appendChild(go);
   }
   go.addEventListener("click", doSplit);
