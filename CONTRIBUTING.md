@@ -108,8 +108,8 @@ picked to be approachable. Also welcome:
 - **Hardware reports:** how Kokon runs on AMD and Intel cards (Vulkan) or on Macs other than
   an M2 Pro. These are still unverified.
 - **Small UI fixes:** layout glitches, keyboard shortcuts, accessibility labels.
-- **Translations:** the UI is in English, Italian, Spanish and French (`src/locales/`). Reviews by
-  native speakers are very welcome; for a new language, please open an issue first.
+- **Translations:** the UI is in English, Italian, Spanish, French, Simplified Chinese and Traditional Chinese
+  (`src/locales/`). Reviews by native speakers are very welcome; for a new language, please open an issue first.
 
 ## Licenses
 
