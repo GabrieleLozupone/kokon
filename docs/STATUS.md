@@ -18,8 +18,8 @@ Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies
 
 - **kokon.app home in the app's languages**: the home page translated into Italian, Spanish, French, Simplified and
   Traditional Chinese (kokon.app/it/, /es/, /fr/, /zh-hans/, /zh-hant/), with hreflang and a language switcher; built
-  from the English page with `scripts/site-i18n/`, waiting for a native speaker's reading before it goes live. The other
-  pages stay English.
+  from the English page with `scripts/site-i18n/`. Live since 2026-12-14; a reading by native speakers is welcome
+  (notes for reviewers in `scripts/site-i18n/<lang>.notes.md`). The other pages stay English.
 - **Edits on edits** ([#44](https://github.com/GabrieleLozupone/kokon/issues/44)): a chain of 4 edits was measured
   on 2K images; most detail goes at the first edit, and starting from the pre-upscale image does not help. No change
   yet; next to try: keeping the parts of the image an edit did not touch.
