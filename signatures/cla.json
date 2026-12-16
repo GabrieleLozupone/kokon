@@ -79,6 +79,14 @@
       "created_at": "2026-12-14T01:31:44Z",
       "repoId": 1410924984,
       "pullRequestNo": 68
+    },
+    {
+      "name": "VladislavShy26",
+      "id": 245589077,
+      "comment_id": 7782536692,
+      "created_at": "2026-12-16T19:10:53Z",
+      "repoId": 1410924984,
+      "pullRequestNo": 75
     }
   ]
 }
