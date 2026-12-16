@@ -5,13 +5,14 @@ import { renderTags } from "../components/Trans";
 const en = dictionaries.en;
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const tags = (s: string) => [...s.matchAll(/<(\w+)>/g)].map((m) => m[1]).sort();
-const pluralBase = (k: string) => k.replace(/_(one|other|many)$/, "");
+const pluralBase = (k: string) => k.replace(/_(one|few|other|many)$/, "");
 
 describe("i18n", () => {
   it("picks the system language when Kokon has it", () => {
     expect(systemLang(["it-IT", "en-US"])).toBe("it");
     expect(systemLang(["de-DE", "es-MX"])).toBe("es");
     expect(systemLang(["fr_CA"])).toBe("fr");
+    expect(systemLang(["ru-RU", "en-US"])).toBe("ru");
     expect(systemLang(["ja-JP"])).toBe("en");
     expect(systemLang([])).toBe("en");
   });
@@ -54,6 +55,18 @@ describe("i18n", () => {
       expect(fill(message(key, { count }, "zh-Hans"), { count })).toBe(`${count} 个图层`);
       expect(fill(message(key, { count }, "zh-Hant"), { count })).toBe(`${count} 個圖層`);
     }
+  });
+
+  it("picks the Russian plural form by count", () => {
+    const key = "layerDoc.layersCount";
+    expect(fill(message(key, { count: 1 }, "ru"), { count: 1 })).toBe("1 слой");
+    expect(fill(message(key, { count: 2 }, "ru"), { count: 2 })).toBe("2 слоя");
+    expect(fill(message(key, { count: 5 }, "ru"), { count: 5 })).toBe("5 слоёв");
+    expect(fill(message(key, { count: 11 }, "ru"), { count: 11 })).toBe("11 слоёв");
+    expect(fill(message(key, { count: 21 }, "ru"), { count: 21 })).toBe("21 слой");
+    expect(fill(message(key, { count: 22 }, "ru"), { count: 22 })).toBe("22 слоя");
+    expect(fill(message(key, { count: 25 }, "ru"), { count: 25 })).toBe("25 слоёв");
+    expect(fill(message(key, { count: 111 }, "ru"), { count: 111 })).toBe("111 слоёв");
   });
 
   it("falls back to English, then to the key", () => {
