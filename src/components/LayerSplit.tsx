@@ -12,6 +12,7 @@ import { addTo, area, dilate, fileSafe, fromLogits, maskOrder, refineEdges, remo
 import { formatNumber, t } from "../lib/i18n";
 import { shortcut } from "../lib/platform";
 import { cancelSamDownload, Segmenter, type SamResult } from "../lib/sam";
+import { freeCanvas } from "../lib/freeCanvas";
 import type { DocLayer, LayerDoc } from "../lib/layerDoc";
 import { addVersions, setState, toastError, toastInfo, useStore } from "../lib/store";
 import type { InputRecord } from "../lib/types";
@@ -177,7 +178,7 @@ export function LayerSplit({ onSplit, onBack }: { onSplit: (doc: LayerDoc) => vo
         if (!s) return setSam("missing");
         setSam("encoding");
         await s.encode(await full.current!, mw, mh);
-        if (gone) return;
+        if (gone) return s.dispose();
         segmenter.current = s;
         setSam("ready");
       } catch (e) {
@@ -187,6 +188,9 @@ export function LayerSplit({ onSplit, onBack }: { onSplit: (doc: LayerDoc) => vo
     })();
     return () => {
       gone = true;
+      segmenter.current?.dispose();
+      segmenter.current = null;
+      last.current = null;
     };
   }, [src, mw, mh]);
 
@@ -464,7 +468,9 @@ export function LayerSplit({ onSplit, onBack }: { onSplit: (doc: LayerDoc) => vo
         ctx.clearRect(0, 0, W, H);
         ctx.drawImage(img, 0, 0);
         ctx.globalCompositeOperation = op;
-        ctx.drawImage(maskCanvas(m, mw, mh), 0, 0, W, H);
+        const mc = maskCanvas(m, mw, mh);
+        ctx.drawImage(mc, 0, 0, W, H);
+        freeCanvas(mc);
         ctx.globalCompositeOperation = "source-over";
       };
 
@@ -476,6 +482,7 @@ export function LayerSplit({ onSplit, onBack }: { onSplit: (doc: LayerDoc) => vo
       const gctx = g.getContext("2d")!;
       gctx.drawImage(img, 0, 0, mw, mh);
       const gpx = gctx.getImageData(0, 0, mw, mh).data;
+      freeCanvas(g);
       const gray = new Float32Array(mw * mh);
       for (let i = 0; i < gray.length; i++) gray[i] = (0.2126 * gpx[i * 4] + 0.7152 * gpx[i * 4 + 1] + 0.0722 * gpx[i * 4 + 2]) / 255;
       const band = Math.max(2, Math.round(Math.max(mw, mh) * 0.004));
@@ -503,8 +510,10 @@ export function LayerSplit({ onSplit, onBack }: { onSplit: (doc: LayerDoc) => vo
           gc.fillRect(0, 0, W, H);
           gc.drawImage(out, 0, 0);
           await save(g, `${name} (grey).png`);
+          freeCanvas(g);
         }
       }
+      freeCanvas(out);
       const bg = `input:${base.id}`;
       docLayers.push({ id: "background", name: t("layerSplit.background"), source: bg, history: [bg], hidden: false, base: true, dx: 0, dy: 0, s: 1 });
       addVersions(made, 0);

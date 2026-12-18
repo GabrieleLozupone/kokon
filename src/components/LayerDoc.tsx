@@ -130,6 +130,8 @@ export function drawSource(ctx: CanvasRenderingContext2D, info: SourceInfo) {
 const ALPHA_SIDE = 512;
 export const toPng = (c: HTMLCanvasElement) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error(t("layerDoc.exportFailed")))), "image/png"));
 const cache = new Map<string, Promise<SourceInfo>>();
+/** Versions kept decoded: a document's layers and their recent versions. */
+const SOURCE_CACHE = 48;
 
 export function sourceInfo(src: string, W: number, H: number): Promise<SourceInfo> {
   const ext = extents.get(src) ?? { x: 0, y: 0, w: W, h: H };
@@ -182,6 +184,15 @@ export function sourceInfo(src: string, W: number, H: number): Promise<SourceInf
     });
     cache.set(key, p);
     p.catch(() => cache.delete(key));
+    // The least recently used go: every version of every layer kept its full-size image for the
+    // whole session (#72).
+    for (const k of cache.keys()) {
+      if (cache.size <= SOURCE_CACHE) break;
+      cache.delete(k);
+    }
+  } else {
+    cache.delete(key);
+    cache.set(key, p);
   }
   return p;
 }
@@ -1427,10 +1438,17 @@ export function LayerDoc({ projectId, doc, onChange, onNewSplit }: { projectId: 
     drag.current = { mode, ids: ls.map((l) => l.id), x0: p.x, y0: p.y, l0: Object.fromEntries(ls.map((l) => [l.id, l])), c: centre(box) };
   };
 
-  // The pencil: marks in frame px, kept per document until they are sent with New objects.
+  // The pencil: marks in frame px, kept per document until they are sent with New objects. Redrawn
+  // only when the marks, the frame or the canvas change: on every render it cleared and redrew the
+  // full-size canvas, several times a second while objects were being made (#72). A stroke in
+  // progress is drawn on the canvas as it goes (onMove).
+  const marksDrawn = useRef<{ c: HTMLCanvasElement; marks: unknown; W: number; H: number } | null>(null);
   useEffect(() => {
     const c = marksRef.current;
     if (!c) return;
+    const was = marksDrawn.current;
+    if (was && was.c === c && was.marks === sketch.marks && was.W === W && was.H === H) return;
+    marksDrawn.current = { c, marks: sketch.marks, W, H };
     const ctx = c.getContext("2d")!;
     ctx.clearRect(0, 0, W, H);
     for (const m of [...sketch.marks, ...(drawing.current ? [drawing.current] : [])]) drawMark(ctx, m);

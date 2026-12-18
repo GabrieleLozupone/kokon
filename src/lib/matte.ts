@@ -60,9 +60,13 @@ export async function modelMatte(rgba: Uint8ClampedArray, w: number, h: number, 
   checkStop(ctl);
   ctl?.phase("matting");
   const m = await createImageBitmap(await api.matte(`input:${rec.id}`, ctl?.run, ctl?.signal));
-  checkStop(ctl);
-  ctx.clearRect(0, 0, w, h);
-  ctx.drawImage(m, 0, 0, w, h);
+  try {
+    checkStop(ctl);
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(m, 0, 0, w, h);
+  } finally {
+    m.close();
+  }
   const px = ctx.getImageData(0, 0, w, h).data;
   const out = new Float32Array(w * h);
   for (let i = 0; i < out.length; i++) out[i] = px[i * 4] / 255;

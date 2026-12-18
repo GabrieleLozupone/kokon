@@ -5,6 +5,7 @@ import { area, dilate, fromLogits, maskOrder, samSelection } from "../lib/layers
 import { withActionVerb } from "../lib/logic";
 import { inBrowser, shortcut } from "../lib/platform";
 import { Segmenter, type SamResult } from "../lib/sam";
+import { freeCanvas } from "../lib/freeCanvas";
 import { MARK_COLOURS, marksPrompt, type MarkColour } from "../lib/sceneEdit";
 import { closeEditor, focusPrompt, getState, toastError, toastInfo, updateComposer, useStore } from "../lib/store";
 import { IconButton } from "./ui";
@@ -194,6 +195,8 @@ export function InpaintEditor() {
     open.current = true;
     return () => {
       open.current = false;
+      segmenter.current?.dispose();
+      segmenter.current = null;
     };
   }, []);
   useEffect(() => {
@@ -749,11 +752,18 @@ function coloursOn(c: HTMLCanvasElement | null, w: number, h: number): { used: M
   return { used: MARK_COLOURS.map((m) => m.name).filter((n) => seen.has(n)), where };
 }
 
-/** A selection as a canvas in its colour (made once per selection). */
-const blobCanvas = new WeakMap<Uint8Array, HTMLCanvasElement>();
+/** A selection as a canvas in its colour, kept for the last few selections only: one per click
+ * (4 MB at 1024²) piled up for as long as the editor stayed open (#72). Older ones are made again
+ * when a redraw needs them. */
+const blobCanvas = new Map<Uint8Array, HTMLCanvasElement>();
+const BLOB_CANVASES = 8;
 function blobOf(op: Extract<Op, { kind: "blob" }>): HTMLCanvasElement {
   let c = blobCanvas.get(op.mask);
-  if (c) return c;
+  if (c) {
+    blobCanvas.delete(op.mask);
+    blobCanvas.set(op.mask, c);
+    return c;
+  }
   c = document.createElement("canvas");
   c.width = op.w;
   c.height = op.h;
@@ -769,6 +779,11 @@ function blobOf(op: Extract<Op, { kind: "blob" }>): HTMLCanvasElement {
   }
   ctx.putImageData(img, 0, 0);
   blobCanvas.set(op.mask, c);
+  for (const [k, old] of blobCanvas) {
+    if (blobCanvas.size <= BLOB_CANVASES) break;
+    blobCanvas.delete(k);
+    freeCanvas(old);
+  }
   return c;
 }
 

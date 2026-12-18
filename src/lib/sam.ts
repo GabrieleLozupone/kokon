@@ -10,6 +10,7 @@
 import type * as Ort from "onnxruntime-web";
 import { api, urls } from "./api";
 import { downloadIsFor } from "./logic";
+import { freeCanvas } from "./freeCanvas";
 
 const DEV_DIR = "/lab-models/mobilesam/";
 const ENCODER = "mobile_sam_image_encoder.onnx";
@@ -78,6 +79,43 @@ export interface SamResult {
   iou: number[];
 }
 
+interface Sessions {
+  o: typeof Ort;
+  enc: Ort.InferenceSession;
+  dec: Ort.InferenceSession;
+  device: string;
+}
+let sessions: Promise<Sessions | null> | null = null;
+
+async function openSessions(webgpu: boolean): Promise<Sessions | null> {
+  const at = await modelUrls();
+  if (!at) return null;
+  const o = await loadOrt();
+  o.env.logLevel = "error";
+  // WebGPU when the webview has it, else WASM (one thread: the page is not cross-origin isolated).
+  let enc: Ort.InferenceSession | null = null;
+  let device = "wasm";
+  if (webgpu && "gpu" in navigator) {
+    try {
+      enc = await o.InferenceSession.create(at(ENCODER), { executionProviders: ["webgpu"] });
+      device = "webgpu";
+    } catch {
+      enc = null;
+    }
+  }
+  enc ??= await o.InferenceSession.create(at(ENCODER), { executionProviders: ["wasm"] });
+  const dec = await o.InferenceSession.create(at(DECODER), { executionProviders: ["wasm"] });
+  return { o, enc, dec, device };
+}
+
+/** One run at a time on the shared sessions (the split, the scene and the editor may ask at once). */
+let queue: Promise<unknown> = Promise.resolve();
+function serial<T>(f: () => Promise<T>): Promise<T> {
+  const p = queue.then(f);
+  queue = p.catch(() => {});
+  return p;
+}
+
 export class Segmenter {
   private emb: Ort.Tensor | null = null;
   private scale = 1;
@@ -90,26 +128,29 @@ export class Segmenter {
     readonly device: string,
   ) {}
 
-  /** Null when the model files could not be had (no service copy, the download failed). */
+  /** Null when the model files could not be had (no service copy, the download failed). Every
+   * Segmenter shares one pair of sessions: before, each split screen and editor opened its own and
+   * none was ever freed (#72: the page reached 19 GB on Linux). */
   static async load(webgpu = true, onProgress?: (pct: number) => void): Promise<Segmenter | null> {
-    const at = await modelUrls(onProgress);
-    if (!at) return null;
-    const o = await loadOrt();
-    o.env.logLevel = "error";
-    // WebGPU when the webview has it, else WASM (one thread: the page is not cross-origin isolated).
-    let enc: Ort.InferenceSession | null = null;
-    let device = "wasm";
-    if (webgpu && "gpu" in navigator) {
-      try {
-        enc = await o.InferenceSession.create(at(ENCODER), { executionProviders: ["webgpu"] });
-        device = "webgpu";
-      } catch {
-        enc = null;
-      }
+    // Progress of the one download, whoever started it.
+    if (onProgress) progressListeners.add(onProgress);
+    try {
+      const s = await (sessions ??= openSessions(webgpu).then(
+        (v) => (v ? v : ((sessions = null), null)),
+        (e) => {
+          sessions = null;
+          throw e;
+        },
+      ));
+      return s && new Segmenter(s.o, s.enc, s.dec, s.device);
+    } finally {
+      if (onProgress) progressListeners.delete(onProgress);
     }
-    enc ??= await o.InferenceSession.create(at(ENCODER), { executionProviders: ["wasm"] });
-    const dec = await o.InferenceSession.create(at(DECODER), { executionProviders: ["wasm"] });
-    return new Segmenter(o, enc, dec, device);
+  }
+
+  /** Drops this image's embeddings (the shared sessions stay for the next one). */
+  dispose() {
+    this.emb = null;
   }
 
   /** Encodes `img` (any size); clicks are then in the coordinates of a `w`×`h` mask of it. */
@@ -124,13 +165,15 @@ export class Segmenter {
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, rw, rh);
     const px = ctx.getImageData(0, 0, rw, rh).data;
+    freeCanvas(c);
     const x = new Float32Array(rw * rh * 3);
     for (let i = 0, j = 0; i < px.length; i += 4, j += 3) {
       x[j] = px[i];
       x[j + 1] = px[i + 1];
       x[j + 2] = px[i + 2];
     }
-    const out = await this.enc.run({ input_image: new this.o.Tensor("float32", x, [rh, rw, 3]) });
+    const input = new this.o.Tensor("float32", x, [rh, rw, 3]);
+    const out = await serial(() => this.enc.run({ input_image: input }));
     this.emb = out.image_embeddings;
   }
 
@@ -150,14 +193,17 @@ export class Segmenter {
     });
     if (!box) labels[n - 1] = -1; // padding point: no box
     const T = this.o.Tensor;
-    const out = await this.dec.run({
-      image_embeddings: this.emb,
-      point_coords: new T("float32", coords, [1, n, 2]),
-      point_labels: new T("float32", labels, [1, n]),
-      mask_input: new T("float32", new Float32Array(256 * 256), [1, 1, 256, 256]),
-      has_mask_input: new T("float32", new Float32Array([0]), [1]),
-      orig_im_size: new T("float32", new Float32Array([h, w]), [2]),
-    });
+    const emb = this.emb;
+    const out = await serial(() =>
+      this.dec.run({
+        image_embeddings: emb,
+        point_coords: new T("float32", coords, [1, n, 2]),
+        point_labels: new T("float32", labels, [1, n]),
+        mask_input: new T("float32", new Float32Array(256 * 256), [1, 1, 256, 256]),
+        has_mask_input: new T("float32", new Float32Array([0]), [1]),
+        orig_im_size: new T("float32", new Float32Array([h, w]), [2]),
+      }),
+    );
     const m = out.masks;
     const [, k, mh, mw] = m.dims as number[];
     if (mw !== w || mh !== h) throw new Error(`mask size ${mw}x${mh}, expected ${w}x${h}`);
