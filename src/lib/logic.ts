@@ -755,9 +755,9 @@ export function formatBytes(n: number): string {
 
 /** Whether What's new shows at start: once per release `version` after an update (not on a new install, which gets the
  * welcome screen), and again while a needed engine update was not postponed. */
-export function whatsNewDue(ui: Record<string, unknown>, engine: { release: string; update_needed: boolean } | undefined, version: string): boolean {
+export function whatsNewDue(ui: Record<string, unknown>, engine: { release: string; update_needed: boolean; required?: boolean } | undefined, version: string): boolean {
   if (!ui.welcomeSeen) return false;
-  return ui.whatsNewSeen !== version || (!!engine?.update_needed && ui.engineUpdateSkipped !== engine.release);
+  return ui.whatsNewSeen !== version || (!!engine?.update_needed && (!!engine.required || ui.engineUpdateSkipped !== engine.release));
 }
 
 /** The image-model step of What's new (the Q4_K_M, 0.11.1): offered to the official files still on the Q4_K and, as a

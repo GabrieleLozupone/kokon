@@ -28,7 +28,15 @@ pub enum FileKind {
 /// Release of the engine builds below. Written into [`ENGINE_MARKER`] after extraction, so an
 /// engine of another release (files present, marker missing or different) is updated. A newer
 /// release published in the engine manifest replaces these at runtime ([`engine_tag`]).
-pub const ENGINE_TAG: &str = "kokon-1013-1814814";
+///
+/// Kokon 0.14 changed the engine API: its engines are a release family of their own (`kokon014-<n>-<commit>`, branch
+/// kokon-014 of the fork), installed in their own folders ([`ENGINE_DIRS`]) next to the 0.10-0.13 engine, which stays
+/// untouched for those apps. The size and SHA-256 pins below are filled in from the published release.
+pub const ENGINE_TAG: &str = "kokon014-1267-03a6efc";
+/// Tag prefix, file prefix and `engine.json` key of this app's engine family.
+pub const ENGINE_FAMILY: &str = "kokon014";
+/// Folders of this family's engines in the stable-diffusion.cpp folder (CUDA, Vulkan, Metal).
+pub const ENGINE_DIRS: [&str; 3] = ["engine-014", "engine-014-vulkan", "engine-014-metal"];
 /// File in an engine's folder naming the release it was extracted from.
 pub const ENGINE_MARKER: &str = "kokon-engine.txt";
 
@@ -118,7 +126,7 @@ impl Download {
 /// graphs (ggml from Kokon's fork). Linux builds on Ubuntu 22.04 (smoke-tested on Ubuntu
 /// 22.04/24.04, Debian 12, Fedora 40/42); macOS for 15.0 (upstream's Mac zip needs macOS 26).
 /// Sizes and SHA-256 from GitHub's asset digests.
-const KOKON_RELEASE: &str = "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon-1013-1814814";
+const KOKON_RELEASE: &str = "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon014-1267-03a6efc";
 /// Upstream release the Windows CUDA runtime comes from (CUDA 12.8.1, the version the engines
 /// are built with).
 #[cfg(not(target_os = "linux"))]
@@ -133,13 +141,13 @@ pub const ENGINE_CUDA: Download = Download {
     id: "engine_cuda",
     label: "stable-diffusion.cpp (CUDA 12)",
     kind: FileKind::Engine,
-    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-1013-1814814/sd-kokon-1814814-bin-win-cuda12-x64.zip",
+    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1267-03a6efc/sd-kokon014-03a6efc-bin-win-cuda12-x64.zip",
     fallback_urls: &[],
     page: KOKON_RELEASE,
     size: WIN_CUDA_SIZE,
     sha256: WIN_CUDA_SHA256,
-    dest: "sd-kokon-1814814-bin-win-cuda12-x64.zip",
-    provides: &["sd-server.exe", "stable-diffusion.dll", "ggml-cuda.dll"],
+    dest: "engine-014/sd-kokon014-03a6efc-bin-win-cuda12-x64.zip",
+    provides: &["engine-014/sd-server.exe", "engine-014/stable-diffusion.dll", "engine-014/ggml-cuda.dll"],
     engine_tag: Some(ENGINE_TAG),
 };
 
@@ -154,8 +162,8 @@ pub const CUDA_RUNTIME: Download = Download {
     page: SDCPP_UPSTREAM_RELEASE,
     size: 563_452_046,
     sha256: "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d",
-    dest: "cudart-sd-bin-win-cu12-x64.zip",
-    provides: &["cudart64_12.dll", "cublas64_12.dll", "cublasLt64_12.dll"],
+    dest: "engine-014/cudart-sd-bin-win-cu12-x64.zip",
+    provides: &["engine-014/cudart64_12.dll", "engine-014/cublas64_12.dll", "engine-014/cublasLt64_12.dll"],
     engine_tag: None,
 };
 
@@ -167,13 +175,13 @@ pub const ENGINE_VULKAN: Download = Download {
     id: "engine_vulkan",
     label: "stable-diffusion.cpp (Vulkan)",
     kind: FileKind::Engine,
-    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-1013-1814814/sd-kokon-1814814-bin-win-vulkan-x64.zip",
+    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1267-03a6efc/sd-kokon014-03a6efc-bin-win-vulkan-x64.zip",
     fallback_urls: &[],
     page: KOKON_RELEASE,
     size: WIN_VULKAN_SIZE,
     sha256: WIN_VULKAN_SHA256,
-    dest: "engine-vulkan/sd-kokon-1814814-bin-win-vulkan-x64.zip",
-    provides: &["engine-vulkan/sd-server.exe", "engine-vulkan/stable-diffusion.dll", "engine-vulkan/ggml-vulkan.dll"],
+    dest: "engine-014-vulkan/sd-kokon014-03a6efc-bin-win-vulkan-x64.zip",
+    provides: &["engine-014-vulkan/sd-server.exe", "engine-014-vulkan/stable-diffusion.dll", "engine-014-vulkan/ggml-vulkan.dll"],
     engine_tag: Some(ENGINE_TAG),
 };
 
@@ -184,13 +192,13 @@ pub const ENGINE_CUDA: Download = Download {
     id: "engine_cuda",
     label: "stable-diffusion.cpp (CUDA 12)",
     kind: FileKind::Engine,
-    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-1013-1814814/sd-kokon-1814814-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip",
+    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1267-03a6efc/sd-kokon014-03a6efc-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip",
     fallback_urls: &[],
     page: KOKON_RELEASE,
     size: LINUX_CUDA_SIZE,
     sha256: LINUX_CUDA_SHA256,
-    dest: "sd-kokon-1814814-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip",
-    provides: &["sd-server", "libstable-diffusion.so", "libggml-cuda.so"],
+    dest: "engine-014/sd-kokon014-03a6efc-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip",
+    provides: &["engine-014/sd-server", "engine-014/libstable-diffusion.so", "engine-014/libggml-cuda.so"],
     engine_tag: Some(ENGINE_TAG),
 };
 
@@ -206,8 +214,8 @@ pub const CUDA_RUNTIME: Download = Download {
     page: KOKON_LINUX_RELEASE,
     size: 593_744_419,
     sha256: "5b05f377ed203691ad22b471697efccd5c304ee0c6cc6f06c1acabcaa121f097",
-    dest: "cudart-sd-bin-linux-cu12-x64.zip",
-    provides: &["libcudart.so.12", "libcublas.so.12", "libcublasLt.so.12"],
+    dest: "engine-014/cudart-sd-bin-linux-cu12-x64.zip",
+    provides: &["engine-014/libcudart.so.12", "engine-014/libcublas.so.12", "engine-014/libcublasLt.so.12"],
     engine_tag: None,
 };
 
@@ -216,13 +224,13 @@ pub const ENGINE_VULKAN: Download = Download {
     id: "engine_vulkan",
     label: "stable-diffusion.cpp (Vulkan)",
     kind: FileKind::Engine,
-    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-1013-1814814/sd-kokon-1814814-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip",
+    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1267-03a6efc/sd-kokon014-03a6efc-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip",
     fallback_urls: &[],
     page: KOKON_RELEASE,
     size: LINUX_VULKAN_SIZE,
     sha256: LINUX_VULKAN_SHA256,
-    dest: "engine-vulkan/sd-kokon-1814814-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip",
-    provides: &["engine-vulkan/sd-server", "engine-vulkan/libstable-diffusion.so", "engine-vulkan/libggml-vulkan.so"],
+    dest: "engine-014-vulkan/sd-kokon014-03a6efc-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip",
+    provides: &["engine-014-vulkan/sd-server", "engine-014-vulkan/libstable-diffusion.so", "engine-014-vulkan/libggml-vulkan.so"],
     engine_tag: Some(ENGINE_TAG),
 };
 
@@ -232,17 +240,18 @@ pub const ENGINE_METAL: Download = Download {
     id: "engine_metal",
     label: "stable-diffusion.cpp (Metal)",
     kind: FileKind::Engine,
-    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-1013-1814814/sd-kokon-1814814-bin-Darwin-macOS-15.0-universal.zip",
+    url: "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1267-03a6efc/sd-kokon014-03a6efc-bin-Darwin-macOS-15.0-universal.zip",
     fallback_urls: &[],
     page: KOKON_RELEASE,
     size: MACOS_METAL_SIZE,
     sha256: MACOS_METAL_SHA256,
-    dest: "engine-metal/sd-kokon-1814814-bin-Darwin-macOS-15.0-universal.zip",
-    provides: &["engine-metal/sd-server", "engine-metal/libstable-diffusion.dylib"],
+    dest: "engine-014-metal/sd-kokon014-03a6efc-bin-Darwin-macOS-15.0-universal.zip",
+    provides: &["engine-014-metal/sd-server", "engine-014-metal/libstable-diffusion.dylib"],
     engine_tag: Some(ENGINE_TAG),
 };
 
-// From the kokon-1013-1814814 release (GitHub asset digests, run 39850202406).
+// TODO(0.14 release): the kokon-1013-1814814 values; replace them with the kokon014 release's (GitHub asset digests)
+// when it is published. Until then a download of this engine fails its SHA-256 check and installs nothing.
 #[cfg(not(target_os = "linux"))]
 const WIN_CUDA_SIZE: u64 = 343_854_810;
 #[cfg(not(target_os = "linux"))]
@@ -301,7 +310,7 @@ pub struct ManifestAsset {
     pub sha256: String,
 }
 
-/// A release of Kokon's engines (`kokon-<n>-<commit>` in Kokon's stable-diffusion.cpp fork).
+/// A release of Kokon's engines (`kokon014-<n>-<commit>` in Kokon's stable-diffusion.cpp fork).
 #[derive(Debug, Clone, PartialEq, serde::Deserialize, Serialize)]
 pub struct KokonEngines {
     pub tag: String,
@@ -315,17 +324,18 @@ pub struct KokonEngines {
 }
 
 /// `engine.json` in the Kokon repository: the newest engine release tested with Kokon. Lets a
-/// tested engine reach users without an app release. Apps from 0.10 read only the `kokon` entry;
-/// the file's other keys (an upstream release) serve apps up to 0.9.4, which ignore this one.
+/// tested engine reach users without an app release. Apps from 0.14 read only the `kokon014` entry; apps 0.10-0.13
+/// read `kokon` (their engine API), and the file's other keys (an upstream release) serve apps up to 0.9.4.
 #[derive(Debug, Clone, Default, PartialEq, serde::Deserialize, Serialize)]
 pub struct EngineManifest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub kokon: Option<KokonEngines>,
+    pub kokon014: Option<KokonEngines>,
 }
 
-/// Build number of a Kokon engine release tag (`kokon-1013-1814814` -> 1013).
+/// Build number of a release tag of this app's engine family (`kokon014-1267-03a6efc` -> 1267). None for any other
+/// tag, the 0.10-0.13 engines' `kokon-<n>-<commit>` included.
 pub fn release_number(tag: &str) -> Option<u32> {
-    tag.strip_prefix("kokon-")?.split('-').next()?.parse().ok()
+    tag.strip_prefix(ENGINE_FAMILY)?.strip_prefix('-')?.split('-').next()?.parse().ok()
 }
 
 fn version_tuple(v: &str) -> Option<(u32, u32, u32)> {
@@ -337,7 +347,7 @@ fn version_tuple(v: &str) -> Option<(u32, u32, u32)> {
 /// `app_version`, and newer than the built-in pins (an app update that pins a newer engine is
 /// never downgraded by an old manifest). Returns whether it is now in use.
 pub fn apply_engine_release(m: &EngineManifest, app_version: &str) -> Result<bool, String> {
-    let Some(k) = &m.kokon else {
+    let Some(k) = &m.kokon014 else {
         *ENGINE_OVERRIDE.write().unwrap() = None;
         return Ok(false);
     };
@@ -356,7 +366,7 @@ pub fn apply_engine_release(m: &EngineManifest, app_version: &str) -> Result<boo
     let commit = k.tag.rsplit('-').next().unwrap_or_default();
     let release = format!("https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/{}/", k.tag);
     let page = leak(format!("https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/{}", k.tag));
-    let prefix = format!("sd-kokon-{commit}-bin-");
+    let prefix = format!("sd-{ENGINE_FAMILY}-{commit}-bin-");
     let build = |a: &ManifestAsset, base: Download, folder: &str| -> Result<Download, String> {
         let file = a
             .url
@@ -369,9 +379,10 @@ pub fn apply_engine_release(m: &EngineManifest, app_version: &str) -> Result<boo
         Ok(Download { url: leak(a.url.clone()), page, size: a.size, sha256: leak(a.sha256.clone()), dest: leak(format!("{folder}{file}")), engine_tag: Some(tag), ..base })
     };
     // Every build is checked, whatever the platform: a manifest is good or ignored as a whole.
-    let win = (build(&k.win_cuda, ENGINE_CUDA, "")?, build(&k.win_vulkan, ENGINE_VULKAN, "engine-vulkan/")?);
-    let linux = (build(&k.linux_cuda, ENGINE_CUDA, "")?, build(&k.linux_vulkan, ENGINE_VULKAN, "engine-vulkan/")?);
-    let metal = build(&k.macos, ENGINE_METAL, "engine-metal/")?;
+    let [cuda_dir, vulkan_dir, metal_dir] = ENGINE_DIRS.map(|d| format!("{d}/"));
+    let win = (build(&k.win_cuda, ENGINE_CUDA, &cuda_dir)?, build(&k.win_vulkan, ENGINE_VULKAN, &vulkan_dir)?);
+    let linux = (build(&k.linux_cuda, ENGINE_CUDA, &cuda_dir)?, build(&k.linux_vulkan, ENGINE_VULKAN, &vulkan_dir)?);
+    let metal = build(&k.macos, ENGINE_METAL, &metal_dir)?;
     let (cuda, vulkan) = if cfg!(target_os = "linux") { linux } else { win };
     *ENGINE_OVERRIDE.write().unwrap() = Some(EngineRelease { tag, cuda, vulkan, metal });
     Ok(true)
@@ -903,14 +914,14 @@ mod tests {
 
     fn manifest(n: u32) -> EngineManifest {
         let asset = |f: &str| ManifestAsset {
-            url: format!("https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-{n}-abcdef0/sd-kokon-abcdef0-bin-{f}.zip"),
+            url: format!("https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-{n}-abcdef0/sd-kokon014-abcdef0-bin-{f}.zip"),
             size: 1,
             sha256: "0".repeat(64),
         };
         EngineManifest {
-            kokon: Some(KokonEngines {
-                tag: format!("kokon-{n}-abcdef0"),
-                min_app: "0.10.0".into(),
+            kokon014: Some(KokonEngines {
+                tag: format!("kokon014-{n}-abcdef0"),
+                min_app: "0.14.0".into(),
                 win_cuda: asset("win-cuda12-x64"),
                 win_vulkan: asset("win-vulkan-x64"),
                 linux_cuda: asset("Linux-Ubuntu-22.04-x86_64-cuda12"),
@@ -922,48 +933,54 @@ mod tests {
 
     fn edit(n: u32, f: impl FnOnce(&mut KokonEngines)) -> EngineManifest {
         let mut m = manifest(n);
-        f(m.kokon.as_mut().unwrap());
+        f(m.kokon014.as_mut().unwrap());
         m
     }
 
     #[test]
     fn engine_manifest_overrides_only_newer_releases() {
         let _guard = ENGINE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        assert_eq!(release_number(ENGINE_TAG), Some(1013));
-        assert_eq!(apply_engine_release(&manifest(1013), "0.10.0"), Ok(false), "same as built in");
+        assert_eq!(release_number(ENGINE_TAG), Some(1267));
+        assert_eq!(release_number("kokon-1013-1814814"), None, "the 0.10-0.13 engines are another family");
+        assert_eq!(apply_engine_release(&manifest(1267), "0.14.0"), Ok(false), "same as built in");
         assert_eq!(engine_tag(), ENGINE_TAG);
-        assert_eq!(apply_engine_release(&manifest(1100), "0.9.4"), Ok(false), "too old an app");
-        assert_eq!(apply_engine_release(&manifest(1100), "0.10.0"), Ok(true));
-        assert_eq!(engine_tag(), "kokon-1100-abcdef0");
+        assert_eq!(apply_engine_release(&manifest(1300), "0.13.2"), Ok(false), "min_app 0.14.0: never for a 0.13 app");
+        assert_eq!(engine_tag(), ENGINE_TAG);
+        assert_eq!(apply_engine_release(&manifest(1300), "0.14.0"), Ok(true));
+        assert_eq!(engine_tag(), "kokon014-1300-abcdef0");
         let cuda = &engine_downloads(GpuBackend::Cuda);
-        assert_eq!(cuda[0].engine_tag, Some("kokon-1100-abcdef0"));
+        assert_eq!(cuda[0].engine_tag, Some("kokon014-1300-abcdef0"));
         assert_eq!(cuda[0].provides, ENGINE_CUDA.provides);
-        assert!(cuda[0].page.ends_with("/kokon-1100-abcdef0"));
+        assert!(cuda[0].page.ends_with("/kokon014-1300-abcdef0"));
         assert_eq!(cuda[1].id, "cuda_runtime");
         let vulkan = engine_downloads(GpuBackend::Vulkan)[0];
         if cfg!(target_os = "linux") {
-            assert_eq!(cuda[0].dest, "sd-kokon-abcdef0-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip");
-            assert_eq!(vulkan.dest, "engine-vulkan/sd-kokon-abcdef0-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip");
+            assert_eq!(cuda[0].dest, "engine-014/sd-kokon014-abcdef0-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip");
+            assert_eq!(vulkan.dest, "engine-014-vulkan/sd-kokon014-abcdef0-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip");
         } else {
-            assert_eq!(cuda[0].dest, "sd-kokon-abcdef0-bin-win-cuda12-x64.zip");
-            assert_eq!(vulkan.dest, "engine-vulkan/sd-kokon-abcdef0-bin-win-vulkan-x64.zip");
+            assert_eq!(cuda[0].dest, "engine-014/sd-kokon014-abcdef0-bin-win-cuda12-x64.zip");
+            assert_eq!(vulkan.dest, "engine-014-vulkan/sd-kokon014-abcdef0-bin-win-vulkan-x64.zip");
         }
-        assert_eq!(engine_downloads(GpuBackend::Metal)[0].dest, "engine-metal/sd-kokon-abcdef0-bin-Darwin-macOS-15.0-universal.zip");
+        assert_eq!(engine_downloads(GpuBackend::Metal)[0].dest, "engine-014-metal/sd-kokon014-abcdef0-bin-Darwin-macOS-15.0-universal.zip");
         // Only that release's downloads in the fork, with a real hash; any bad build rejects it all.
-        assert!(apply_engine_release(&edit(1101, |k| k.win_cuda.url = "https://example.com/sd.zip".into()), "0.10.0").is_err());
-        assert!(apply_engine_release(&edit(1101, |k| k.macos.sha256 = "xyz".into()), "0.10.0").is_err());
-        let other_commit = "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon-1101-abcdef0/sd-kokon-1234567-bin-win-vulkan-x64.zip";
-        assert!(apply_engine_release(&edit(1101, |k| k.linux_vulkan.url = other_commit.into()), "0.10.0").is_err(), "another commit's build");
-        assert!(apply_engine_release(&edit(1101, |k| k.tag = "master-1101-abcdef0".into()), "0.10.0").is_err());
-        assert_eq!(engine_tag(), "kokon-1100-abcdef0", "a bad manifest keeps the last good release");
+        assert!(apply_engine_release(&edit(1301, |k| k.win_cuda.url = "https://example.com/sd.zip".into()), "0.14.0").is_err());
+        assert!(apply_engine_release(&edit(1301, |k| k.macos.sha256 = "xyz".into()), "0.14.0").is_err());
+        let other_commit = "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1301-abcdef0/sd-kokon014-1234567-bin-win-vulkan-x64.zip";
+        assert!(apply_engine_release(&edit(1301, |k| k.linux_vulkan.url = other_commit.into()), "0.14.0").is_err(), "another commit's build");
+        assert!(apply_engine_release(&edit(1301, |k| k.tag = "kokon-1301-abcdef0".into()), "0.14.0").is_err(), "a 0.13 engine tag");
+        assert_eq!(engine_tag(), "kokon014-1300-abcdef0", "a bad manifest keeps the last good release");
         // An app that pins a newer engine drops an older manifest release.
-        assert_eq!(apply_engine_release(&manifest(980), "0.10.0"), Ok(false));
+        assert_eq!(apply_engine_release(&manifest(1200), "0.14.0"), Ok(false));
+        assert_eq!(engine_tag(), ENGINE_TAG);
+        // The 0.10-0.13 apps' key is not read: its engine speaks another API.
+        let old: EngineManifest = serde_json::from_str(r#"{"kokon":{"tag":"kokon-1100-abcdef0"}}"#).unwrap();
+        assert_eq!(apply_engine_release(&old, "0.14.0"), Ok(false));
         assert_eq!(engine_tag(), ENGINE_TAG);
         // engine.json as published: the upstream keys for apps up to 0.9.4 next to Kokon's.
         let json = include_str!("../../../engine.json");
         let m: EngineManifest = serde_json::from_str(json).unwrap();
-        assert!(apply_engine_release(&m, "0.10.0").is_ok());
-        assert_eq!(apply_engine_release(&EngineManifest::default(), "0.10.0"), Ok(false));
+        assert!(apply_engine_release(&m, "0.14.0").is_ok());
+        assert_eq!(apply_engine_release(&EngineManifest::default(), "0.14.0"), Ok(false));
         assert_eq!(engine_tag(), ENGINE_TAG);
     }
 
@@ -972,7 +989,8 @@ mod tests {
         // engine.json on master and the app's pins name the same release and the same files, so a
         // release never ships pins its own manifest disagrees with.
         let m: EngineManifest = serde_json::from_str(include_str!("../../../engine.json")).unwrap();
-        let k = m.kokon.expect("engine.json has a kokon entry");
+        // The kokon014 entry is added only at the 0.14 release (until then engine.json serves the older apps alone).
+        let Some(k) = m.kokon014 else { return };
         assert_eq!(k.tag, ENGINE_TAG);
         assert!(version_tuple(env!("CARGO_PKG_VERSION")) >= version_tuple(&k.min_app), "min_app {} above this app", k.min_app);
         assert_eq!((k.macos.size, k.macos.sha256.as_str()), (MACOS_METAL_SIZE, MACOS_METAL_SHA256));
@@ -992,24 +1010,25 @@ mod tests {
     #[test]
     fn engines_of_another_release_need_updating() {
         let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(dir.path().join(ENGINE_DIRS[0])).unwrap();
         for f in ENGINE_CUDA.provides.iter().chain(CUDA_RUNTIME.provides) {
             std::fs::write(join_rel(dir.path(), f), b"x").unwrap();
         }
         assert!(!ENGINE_CUDA.is_present(dir.path()), "an engine without the marker is from an older release");
         assert!(CUDA_RUNTIME.is_present(dir.path()), "the runtime needs no marker");
-        std::fs::write(dir.path().join(ENGINE_MARKER), "kokon-old").unwrap();
+        std::fs::write(dir.path().join(ENGINE_DIRS[0]).join(ENGINE_MARKER), "kokon-1013-1814814").unwrap();
         assert!(!ENGINE_CUDA.is_present(dir.path()));
         ENGINE_CUDA.write_tag(dir.path()).unwrap();
         assert_eq!(ENGINE_CUDA.installed_tag(dir.path()).as_deref(), Some(ENGINE_TAG));
         assert!(ENGINE_CUDA.is_present(dir.path()));
         // Each build has its own marker: the CUDA one does not count for Vulkan.
-        std::fs::create_dir_all(dir.path().join("engine-vulkan")).unwrap();
+        std::fs::create_dir_all(dir.path().join(ENGINE_DIRS[1])).unwrap();
         for f in ENGINE_VULKAN.provides {
             std::fs::write(join_rel(dir.path(), f), b"x").unwrap();
         }
         assert!(!ENGINE_VULKAN.is_present(dir.path()));
         ENGINE_VULKAN.write_tag(dir.path()).unwrap();
-        assert!(dir.path().join("engine-vulkan").join(ENGINE_MARKER).is_file());
+        assert!(dir.path().join(ENGINE_DIRS[1]).join(ENGINE_MARKER).is_file());
         assert!(ENGINE_VULKAN.is_present(dir.path()));
     }
 
@@ -1153,8 +1172,9 @@ mod tests {
         std::fs::create_dir_all(join_rel(dir.path(), MODEL_SUBDIR)).unwrap();
         std::fs::write(VAE.path(dir.path()), b"short").unwrap();
         assert!(!VAE.is_present(dir.path()), "a partial file is not installed");
+        std::fs::create_dir_all(dir.path().join(ENGINE_DIRS[0])).unwrap();
         for f in ENGINE_CUDA.provides {
-            std::fs::write(dir.path().join(f), b"x").unwrap();
+            std::fs::write(join_rel(dir.path(), f), b"x").unwrap();
         }
         ENGINE_CUDA.write_tag(dir.path()).unwrap();
         assert!(ENGINE_CUDA.is_present(dir.path()));
@@ -1162,7 +1182,7 @@ mod tests {
         assert!(hint.contains("extract it into") && hint.contains(ISSUES_URL));
         // The Vulkan build lives in its own folder: the CUDA files don't count for it.
         assert!(!ENGINE_VULKAN.is_present(dir.path()));
-        std::fs::create_dir_all(dir.path().join("engine-vulkan")).unwrap();
+        std::fs::create_dir_all(dir.path().join(ENGINE_DIRS[1])).unwrap();
         for f in ENGINE_VULKAN.provides {
             std::fs::write(join_rel(dir.path(), f), b"x").unwrap();
         }
@@ -1179,6 +1199,6 @@ mod tests {
         if !cfg!(windows) {
             assert_eq!(cfg.server_exe(), join_rel(dir.path(), ENGINE_METAL.provides[0]));
         }
-        assert!(manual_download_hint(&ENGINE_VULKAN, dir.path()).contains("engine-vulkan"));
+        assert!(manual_download_hint(&ENGINE_VULKAN, dir.path()).contains(ENGINE_DIRS[1]));
     }
 }

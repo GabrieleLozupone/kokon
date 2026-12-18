@@ -291,7 +291,6 @@ pub fn prepare(plan: &Plan, prompt: &str, seed: i64, images: &[LoadedImage], mas
         init_image: None,
         mask_image: None,
         ref_images: Vec::new(),
-        image_preprocess: Vec::new(),
         ref_image_args: None,
         sample_params: SampleParams {
             sample_method: Some(plan.sampler.clone()),
@@ -337,7 +336,6 @@ pub fn prepare(plan: &Plan, prompt: &str, seed: i64, images: &[LoadedImage], mas
                 let img = &images[r.index].pixels;
                 req.ref_images.push(png_b64(&to_canvas(img, &r.canvas))?);
             }
-            req.image_preprocess.push("target=ref,mode=none".into());
             // Standard detail: encode the references at their planned (≤ 1 MP) size; Full keeps
             // the server's resize to the output's area, as before.
             if plan.reference_detail == Some(ReferenceDetail::Standard) {
@@ -437,7 +435,6 @@ pub fn prepare(plan: &Plan, prompt: &str, seed: i64, images: &[LoadedImage], mas
             };
             req.mask_image = Some(gray_png_b64(&m_canvas)?);
             req.strength = plan.strength;
-            req.image_preprocess = vec!["target=init,mode=none".into(), "target=mask,mode=none,filter=nearest-exact".into(), "target=ref,mode=none".into()];
             // Regenerated but not pasted: the backend mask (back at region size) where the blend is ~0.
             let back = imaging::resize_mask(&m_work, region.width, region.height);
             let regen = GrayImage::from_fn(region.width, region.height, |x, y| Luma([if back.get_pixel(x, y)[0] > 127 && blend.get_pixel(x, y)[0] <= 8 { 255 } else { 0 }]));
@@ -457,7 +454,6 @@ pub fn prepare(plan: &Plan, prompt: &str, seed: i64, images: &[LoadedImage], mas
             req.mask_image = Some(gray_png_b64(&mask)?);
             req.ref_images.push(png_b64(&to_canvas(src, &plan.references[0].canvas))?);
             req.strength = plan.strength;
-            req.image_preprocess = vec!["target=init,mode=none".into(), "target=mask,mode=none,filter=nearest-exact".into(), "target=ref,mode=none".into()];
             let feather_final = ((op.overlap_working.left.max(op.overlap_working.right).max(op.overlap_working.top).max(op.overlap_working.bottom)) as f64
                 / op.working.scale)
                 .round() as u32;

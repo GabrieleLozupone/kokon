@@ -525,7 +525,17 @@ impl Engine {
             return false;
         }
         let managed = engines.iter().any(|d| d.engine_tag.is_some() && d.installed_tag(&cfg.sdcpp_dir).is_some());
-        managed || !self.server.capabilities().is_some_and(|c| c.has_upscaler(crate::catalog::UPSCALER_NAME, true))
+        managed || !self.server.capabilities().is_some_and(|c| c.has_upscaler(crate::catalog::UPSCALER_NAME))
+    }
+
+    /// The update cannot be skipped: no engine of this app's release family is installed (after the update from 0.13,
+    /// whose engine speaks another API), so nothing can run until it is.
+    pub fn engine_update_required(&self) -> bool {
+        let cfg = self.config();
+        let ours = crate::catalog::engine_downloads(cfg.gpu_backend)
+            .iter()
+            .any(|d| d.engine_tag.is_some() && d.installed_tag(&cfg.sdcpp_dir).and_then(|t| crate::catalog::release_number(&t)).is_some());
+        !ours && self.engine_update_needed()
     }
 
     /// The store holding generation `id`: the gallery, or the private-mode store.
@@ -1319,7 +1329,7 @@ impl Engine {
         // enlargements fall back to Lanczos. Fresh, because the server rescans the folder.
         let client = SdcppClient::new(self.server.port());
         let caps = client.capabilities(Duration::from_secs(5)).await.ok().or_else(|| self.server.capabilities()).unwrap_or_default();
-        let esrgan = plan.upscaler.clone().filter(|n| caps.has_upscaler(n, true));
+        let esrgan = plan.upscaler.clone().filter(|n| caps.has_upscaler(n));
         let needs_esrgan = plan.upscale.is_some() || plan.output.area() as f64 > plan.content.area() as f64 * 1.21;
         if needs_esrgan && plan.upscaler.is_some() && esrgan.is_none() {
             self.update(id, |j| j.view.notes.push("The inference engine cannot run the upscaler (update it in Setup); enlarged with Lanczos.".into()));
@@ -1786,6 +1796,10 @@ impl Engine {
         let input = if how.prescale { pipeline::prescale_size(size, target, 4) } else { size };
         let Some(ep) = pipeline::esrgan_plan(input, target, 4) else { return Ok(None) };
         let tile_px = how.tile;
+        let model_path = self
+            .config()
+            .upscaler_path(upscaler)
+            .ok_or_else(|| AppError::new(ErrorCode::Unsupported, "The upscaler model is missing.").detail(upscaler.to_string()))?;
         let c = content.clone();
         let input = Arc::new(blocking(move || Ok(imaging::resize(&c, ep.input.width, ep.input.height))).await?);
         let mut stitcher = pipeline::Stitcher::new(ep.input);
@@ -1797,8 +1811,9 @@ impl Engine {
             self.check_cancel(id)?;
             let (inp, t) = (input.clone(), *tile);
             let png = blocking(move || pipeline::tile_png_b64(&inp, &t)).await?;
-            let resp = client.upscale(&UpscaleRequest { image: png, upscaler: Some(upscaler.to_string()), tile_size: (tile_px > 0).then_some(tile_px), output_format: "png".into() }).await?;
-            let up = blocking(move || imaging::decode_engine_image(&crate::sdcpp::b64_decode(&resp.images[0].b64_json)?, pipeline::ESRGAN_MAX_OUTPUT_SIDE)).await?;
+            let req = UpscaleRequest { image: png, model_path: model_path.clone(), tile_size: (tile_px > 0).then_some(tile_px) };
+            let resp = client.upscale(&req, || self.check_cancel(id).is_err()).await?;
+            let up = blocking(move || imaging::decode_engine_image(&crate::sdcpp::b64_decode(&resp.image)?, pipeline::ESRGAN_MAX_OUTPUT_SIDE)).await?;
             stitcher.add(tile, &up)?;
             let done = k as u32 + 1;
             let per_tile = started.elapsed().as_secs_f32() / done as f32;
@@ -2272,32 +2287,44 @@ mod tests {
     }
 
     /// An upscale endpoint that answers every request with its tile enlarged x2 (nearest).
+    /// An sd-server that runs upscale DGL jobs: it answers each job with the tile at twice its size.
     async fn fake_upscaler() -> u16 {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
+        let done: Arc<Mutex<HashMap<String, String>>> = Arc::default();
         tokio::spawn(async move {
             while let Ok((mut sock, _)) = listener.accept().await {
                 let mut req = Vec::new();
                 let mut buf = [0u8; 65536];
-                let body = loop {
+                let (line, body) = loop {
                     let n = sock.read(&mut buf).await.unwrap();
                     req.extend_from_slice(&buf[..n]);
                     let text = String::from_utf8_lossy(&req).to_string();
                     if let Some(end) = text.find("\r\n\r\n") {
                         let len = text.lines().find_map(|l| l.to_ascii_lowercase().strip_prefix("content-length:").map(|v| v.trim().parse::<usize>().unwrap())).unwrap_or(0);
                         if req.len() >= end + 4 + len {
-                            break req[end + 4..end + 4 + len].to_vec();
+                            break (text.lines().next().unwrap_or_default().to_string(), req[end + 4..end + 4 + len].to_vec());
                         }
                     }
                 };
-                let v: serde_json::Value = serde_json::from_slice(&body).unwrap();
-                let tile = image::load_from_memory(&crate::sdcpp::b64_decode(v["image"].as_str().unwrap()).unwrap()).unwrap();
-                let up = tile.resize_exact(tile.width() * 2, tile.height() * 2, image::imageops::FilterType::Nearest);
-                let mut png = std::io::Cursor::new(Vec::new());
-                up.write_to(&mut png, image::ImageFormat::Png).unwrap();
-                let out = serde_json::json!({ "images": [{ "index": 0, "b64_json": crate::sdcpp::b64(png.get_ref()) }] }).to_string();
-                let head = format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", out.len());
+                let (code, out) = if line.starts_with("POST /sdcpp/v1/dgl/jobs") {
+                    let v: serde_json::Value = serde_json::from_slice(&body).unwrap();
+                    assert!(v["source"].as_str().unwrap().contains("load_upscaler(model_path"));
+                    let tile = image::load_from_memory(&crate::sdcpp::b64_decode(v["inputs"]["input_image"]["value"].as_str().unwrap()).unwrap()).unwrap();
+                    let up = tile.resize_exact(tile.width() * 2, tile.height() * 2, image::imageops::FilterType::Nearest);
+                    let mut png = std::io::Cursor::new(Vec::new());
+                    up.write_to(&mut png, image::ImageFormat::Png).unwrap();
+                    let mut done = done.lock().unwrap();
+                    let id = format!("job_{}", done.len());
+                    done.insert(id.clone(), crate::sdcpp::b64(png.get_ref()));
+                    ("202 Accepted", serde_json::json!({ "id": id }).to_string())
+                } else {
+                    let id = line.split_whitespace().nth(1).unwrap_or_default().rsplit('/').next().unwrap_or_default().to_string();
+                    let b64 = done.lock().unwrap().get(&id).cloned().unwrap_or_default();
+                    ("200 OK", serde_json::json!({ "id": id, "status": "completed", "result": { "media": [{ "b64_json": b64 }] } }).to_string())
+                };
+                let head = format!("HTTP/1.1 {code}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", out.len());
                 let _ = sock.write_all(head.as_bytes()).await;
                 let _ = sock.write_all(out.as_bytes()).await;
             }
@@ -2318,6 +2345,8 @@ mod tests {
             std::fs::create_dir_all(p.parent().unwrap()).unwrap();
             std::fs::write(p, b"").unwrap();
         }
+        std::fs::create_dir_all(cfg.upscalers_dir()).unwrap();
+        std::fs::write(cfg.upscalers_dir().join("4x.pth"), b"").unwrap();
         let e = Engine::new(cfg, dir.path()).unwrap();
         let id = e.submit(GenerationRequest { prompt: "a long strip".into(), ..Default::default() }, None).unwrap().id;
         let mut events = e.events.subscribe();

@@ -258,7 +258,8 @@ async fn status(State(s): St) -> Json<Value> {
     let queued = jobs.iter().filter(|j| j.status == qls_core::engine::JobStatus::Queued).count();
     let cfg = s.engine.config();
     let e = s.engine.clone();
-    let engine_update = tokio::task::spawn_blocking(move || e.engine_update_needed()).await.unwrap_or(false);
+    let (engine_update, engine_required) =
+        tokio::task::spawn_blocking(move || (e.engine_update_needed(), e.engine_update_required())).await.unwrap_or((false, false));
     Json(json!({
         "service": { "version": APP_VERSION, "pid": std::process::id(), "uptime_s": s.started.elapsed().as_secs() },
         "server": {
@@ -268,11 +269,11 @@ async fn status(State(s): St) -> Json<Value> {
             "cancel_generating": srv.capabilities.as_ref().map(|c| c.img_feature("cancel_generating")),
             "samplers": srv.capabilities.as_ref().map(|c| c.samplers.clone()).unwrap_or_default(),
             "schedulers": srv.capabilities.as_ref().map(|c| c.schedulers.clone()).unwrap_or_default(),
-            "upscale": srv.capabilities.as_ref().map(|c| c.upscale),
+            "upscale": srv.capabilities.as_ref().map(|c| c.upscalers.iter().any(|u| u.model)),
             "text_generation": srv.capabilities.as_ref().map(|c| c.text_generation),
         },
         "upscaler": { "model": cfg.upscaler().map(|u| u.0).unwrap_or_else(|| cfg.upscaler_model.clone()), "available": cfg.upscaler_file().is_some() },
-        "engine": { "release": catalog::engine_tag(), "update_needed": engine_update },
+        "engine": { "release": catalog::engine_tag(), "update_needed": engine_update, "required": engine_required },
         "profile": { "id": cfg.profile().id, "display_name": cfg.profile().display_name, "source": cfg.profile().source },
         "gpu": gpu,
         "active_job": s.engine.active_job(),
@@ -732,7 +733,7 @@ async fn diagnostics_json(State(s): St) -> ApiResult<Json<Value>> {
             let _ = writeln!(text, "Model: {} ({})", c.model.name, c.model.path);
             let _ = writeln!(text, "Modes: {:?}; limits {}..{} px; features {}", c.supported_modes, c.limits.min_width, c.limits.max_width, c.features_by_mode);
             let models: Vec<&str> = c.upscalers.iter().filter(|u| u.model).map(|u| u.name.as_str()).collect();
-            let _ = writeln!(text, "Upscalers: {} (image upscale: {})", if models.is_empty() { "none".into() } else { models.join(", ") }, c.upscale);
+            let _ = writeln!(text, "Upscalers: {}; engine API {}", if models.is_empty() { "none".into() } else { models.join(", ") }, c.kokon_api);
         }
         let _ = writeln!(text, "\n[Configuration]");
         let _ = writeln!(text, "sdcpp dir: {}", cfg.sdcpp_dir.display());

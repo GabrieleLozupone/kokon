@@ -270,7 +270,8 @@ export interface StatusResponse {
   queue: { queued: number; jobs: JobView[] };
   upscaler?: { model: string; available: boolean };
   /** The installed engine predates `release` (needed for the upscaler): Setup updates it. */
-  engine?: { release: string; update_needed: boolean };
+  /** `required`: no engine of this app's release family is installed, so the update cannot be postponed. */
+  engine?: { release: string; update_needed: boolean; required?: boolean };
   setup_complete: boolean;
   /** Kokon's Mac engine: installed (inside the app or by hand) and switched on. */
   mac_engine?: { available: boolean; on: boolean };

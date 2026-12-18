@@ -329,7 +329,7 @@ export function Setup() {
       const [cfg, st] = await Promise.all([api.config(), refreshStatus()]);
       // An engine update the user chose not to install now: don't open Setup for it again.
       const ui = { ...((cfg.ui ?? {}) as Record<string, unknown>) };
-      if (st?.engine?.update_needed) ui.engineUpdateSkipped = st.engine.release;
+      if (st?.engine?.update_needed && !st.engine.required) ui.engineUpdateSkipped = st.engine.release;
       await api.saveConfig({ ...cfg, setupComplete: true, ui });
       setState({ needsSetup: false, setupMode: null });
       // On a Mac, the Mac engine offer first; then the model loads in the background (the status indicator shows it).

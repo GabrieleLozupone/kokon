@@ -1027,6 +1027,7 @@
   "whatsNew.keepMyFile": "繼續使用我的檔案",
   "whatsNew.keepCurrent": "保留目前版本",
   "whatsNew.later": "稍後",
+  "whatsNew.engineRequired": "此版本的 Kokon 需要新的引擎：安裝完成後即可繼續生成圖像。",
   "whatsNew.updateLaterHint": "日後可以在「設定 → 模型」中更新。",
   "ownModels.roleImageModel": "影像模型",
   "ownModels.roleVae": "VAE",

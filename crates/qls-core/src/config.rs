@@ -108,9 +108,9 @@ impl GpuBackend {
     /// itself, where the CUDA build has always been).
     pub fn engine_subdir(self) -> &'static str {
         match self {
-            GpuBackend::Cuda => "",
-            GpuBackend::Vulkan => "engine-vulkan",
-            GpuBackend::Metal => "engine-metal",
+            GpuBackend::Cuda => crate::catalog::ENGINE_DIRS[0],
+            GpuBackend::Vulkan => crate::catalog::ENGINE_DIRS[1],
+            GpuBackend::Metal => crate::catalog::ENGINE_DIRS[2],
         }
     }
 
@@ -908,6 +908,15 @@ impl AppConfig {
         d.is_present(&self.sdcpp_dir).then(|| (crate::catalog::UPSCALER_NAME.to_string(), d.path(&self.sdcpp_dir)))
     }
 
+    /// The file of the upscaler `name` in the upscalers folder (the bundled MoSR included).
+    pub fn upscaler_path(&self, name: &str) -> Option<PathBuf> {
+        let dir = self.upscalers_dir();
+        UPSCALER_EXTENSIONS.iter().map(|e| dir.join(format!("{name}.{e}"))).find(|p| p.is_file()).or_else(|| {
+            let d = crate::catalog::UPSCALER;
+            (name == crate::catalog::UPSCALER_NAME && d.is_present(&self.sdcpp_dir)).then(|| d.path(&self.sdcpp_dir))
+        })
+    }
+
     /// The file of [`Self::upscaler`].
     pub fn upscaler_file(&self) -> Option<PathBuf> {
         self.upscaler().map(|(_, p)| p)
@@ -1159,7 +1168,7 @@ mod tests {
     fn engine_choice_sets_folder_device_and_flags() {
         let mut c = AppConfig::default();
         c.gpu_backend = GpuBackend::Cuda;
-        assert_eq!(c.engine_dir(), c.sdcpp_dir);
+        assert_eq!(c.engine_dir(), c.sdcpp_dir.join("engine-014"), "0.14 engines next to the older apps' one");
         assert_eq!(c.effective_device(), "cuda0");
         assert!(c.uses_sage_attention());
         c.sage_unsupported = true;
@@ -1168,8 +1177,8 @@ mod tests {
         assert!(!saved.sage_unsupported, "detected per run, not read back");
         c.sage_unsupported = false;
         c.gpu_backend = GpuBackend::Vulkan;
-        assert_eq!(c.engine_dir(), c.sdcpp_dir.join("engine-vulkan"));
-        assert!(c.server_exe().starts_with(c.sdcpp_dir.join("engine-vulkan")));
+        assert_eq!(c.engine_dir(), c.sdcpp_dir.join("engine-014-vulkan"));
+        assert!(c.server_exe().starts_with(c.sdcpp_dir.join("engine-014-vulkan")));
         assert_eq!(c.effective_device(), "vulkan0", "a CUDA device name maps to the first Vulkan GPU");
         c.device = "Vulkan1".into();
         assert_eq!(c.effective_device(), "vulkan1");
@@ -1186,7 +1195,7 @@ mod tests {
         c.gpu_backend = GpuBackend::Metal;
         c.device = "cuda0".into();
         assert_eq!(c.effective_device(), "mtl0", "matches MTL0 in --list-devices");
-        assert_eq!(c.engine_dir(), c.sdcpp_dir.join("engine-metal"));
+        assert_eq!(c.engine_dir(), c.sdcpp_dir.join("engine-014-metal"));
         assert!(!c.uses_sage_attention());
         // Configs written before the field existed keep this platform's engine.
         let old: AppConfig = serde_json::from_str("{}").unwrap();

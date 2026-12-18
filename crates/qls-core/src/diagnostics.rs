@@ -584,6 +584,7 @@ mod tests {
         let _guard = crate::catalog::ENGINE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let e = engine_release_check(&cfg);
         assert!(!e.ok && e.detail.contains(crate::catalog::ENGINE_TAG));
+        std::fs::create_dir_all(dir.path().join(crate::catalog::ENGINE_DIRS[0])).unwrap();
         crate::catalog::ENGINE_CUDA.write_tag(dir.path()).unwrap();
         assert!(engine_release_check(&cfg).ok);
     }

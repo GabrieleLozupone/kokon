@@ -34,7 +34,7 @@ async function markSeen(engineSkipped: string | null, model: Record<string, unkn
 }
 
 /** Whether to show the notes at start (see `logic.whatsNewDue`). */
-export function whatsNewDue(ui: Record<string, unknown>, engine: { release: string; update_needed: boolean } | undefined): boolean {
+export function whatsNewDue(ui: Record<string, unknown>, engine: { release: string; update_needed: boolean; required?: boolean } | undefined): boolean {
   return due(ui, engine, WHATS_NEW_VERSION);
 }
 
@@ -49,6 +49,8 @@ const withSize = (label: string, bytes: number) => (bytes ? t("whatsNew.withSize
 export function WhatsNew() {
   const engine = useStore((s) => s.status?.engine);
   const needsEngine = !!engine?.update_needed;
+  // The engine of an older app cannot run this one: no leaving it out, no postponing it.
+  const engineRequired = needsEngine && !!engine?.required;
   const [missing, setMissing] = useState<InstallItem[] | null>(null);
   const [target, setTarget] = useState<{ preset: string; backend: GpuBackend } | null>(null);
   const [ms, setMs] = useState<ModelsStatus | null>(null);
@@ -126,7 +128,7 @@ export function WhatsNew() {
   const prog = installProgress(items);
   // Smallest first; the image model last.
   const steps: Step[] = [
-    ...(needsEngine && wantEngine ? ["engine" as const] : []),
+    ...(needsEngine && (wantEngine || engineRequired) ? ["engine" as const] : []),
     ...(offerVae && wantVae ? ["vae" as const] : []),
     ...(offerModel && wantModel ? ["model" as const] : []),
   ];
@@ -217,7 +219,7 @@ export function WhatsNew() {
             )}
             {needsEngine && (
               <div className="setup-note update-offer">
-                {several && <input type="checkbox" checked={wantEngine} onChange={(e) => setWantEngine(e.target.checked)} aria-label={t("whatsNew.includeEngine")} />}
+                {several && !engineRequired && <input type="checkbox" checked={wantEngine} onChange={(e) => setWantEngine(e.target.checked)} aria-label={t("whatsNew.includeEngine")} />}
                 <div>
                   <strong>{withSize(t("whatsNew.engineTitle"), engineBytes)}</strong>
                   <span>
@@ -266,11 +268,13 @@ export function WhatsNew() {
                     ? t("whatsNew.updating")
                     : withSize(modelOnly ? (ownModel ? t("whatsNew.downloadQ4KM") : t("whatsNew.updateRemoveOld")) : t("whatsNew.updateNow"), size)}
               </button>
-              <button className="btn big" onClick={() => close(true, modelOnly && ownModel)}>
-                {modelOnly && ownModel ? t("whatsNew.keepMyFile") : offerVae && !needsEngine && !offerModel ? t("whatsNew.keepCurrent") : t("whatsNew.later")}
-              </button>
+              {!engineRequired && (
+                <button className="btn big" onClick={() => close(true, modelOnly && ownModel)}>
+                  {modelOnly && ownModel ? t("whatsNew.keepMyFile") : offerVae && !needsEngine && !offerModel ? t("whatsNew.keepCurrent") : t("whatsNew.later")}
+                </button>
+              )}
             </div>
-            <span className="muted welcome-foot">{t("whatsNew.updateLaterHint")}</span>
+            <span className="muted welcome-foot">{engineRequired ? t("whatsNew.engineRequired") : t("whatsNew.updateLaterHint")}</span>
           </div>
         )}
       </div>

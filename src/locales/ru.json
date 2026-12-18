@@ -1066,6 +1066,7 @@
   "whatsNew.keepMyFile": "Продолжить использовать свой файл",
   "whatsNew.keepCurrent": "Оставить текущий",
   "whatsNew.later": "Позже",
+  "whatsNew.engineRequired": "Этой версии Kokon нужен новый движок: создавать изображения можно будет сразу после его установки.",
   "whatsNew.updateLaterHint": "Обновиться можно позже из «Настройки» → «Модели».",
   "ownModels.roleImageModel": "Модель изображений",
   "ownModels.roleVae": "VAE",

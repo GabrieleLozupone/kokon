@@ -479,7 +479,11 @@ impl ServerManager {
         if let Ok(caps) = client.capabilities(Duration::from_secs(3)).await {
             let rec = rec.filter(|r| r.port == port);
             // The right kind of server too: switching Kokon's Mac engine on or off restarts ours.
-            if caps.model_matches(&profile.diffusion_model) && caps.supports_img_gen() && caps.is_mac_engine() == cfg.uses_mac_engine() {
+            if caps.model_matches(&profile.diffusion_model)
+                && caps.supports_img_gen()
+                && caps.is_mac_engine() == cfg.uses_mac_engine()
+                && caps.api_compatible()
+            {
                 let owned = rec.is_some();
                 if let Some(r) = &rec
                     && self.inner.lock().unwrap().tail_stop.is_none()
@@ -606,6 +610,11 @@ impl ServerManager {
                 return Err(fail(translate_startup_failure(&format!("{tail}\n(exit status {status})"))));
             }
             if let Ok(caps) = client.capabilities(Duration::from_secs(2)).await {
+                if !caps.api_compatible() {
+                    // An engine of another release family (e.g. 0.13's in the 0.14 folder): never used with this app.
+                    kill_pid(pid);
+                    return Err(fail(engine_api_error(caps.kokon_api)));
+                }
                 self.set_state(|g| {
                     g.state = ServerState::Ready;
                     g.model = Some(caps.model.name.clone());
@@ -832,6 +841,13 @@ pub fn parse_device_list(text: &str) -> Vec<(String, String)> {
             (!n.is_empty() && !n.contains(' ') && n.chars().all(|c| c.is_ascii_alphanumeric())).then(|| (n.to_string(), d.trim().to_string()))
         })
         .collect()
+}
+
+/// The engine answers with another engine API than this app's ([`crate::sdcpp::KOKON_API`]).
+fn engine_api_error(found: u32) -> AppError {
+    AppError::new(ErrorCode::ServerUnavailable, "The installed engine does not match this version of Kokon.")
+        .detail(format!("engine API {found}, this app needs {}", crate::sdcpp::KOKON_API))
+        .suggest("Open Setup and install the engine update.")
 }
 
 #[cfg(test)]

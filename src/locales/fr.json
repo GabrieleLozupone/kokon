@@ -1041,6 +1041,7 @@
   "whatsNew.keepMyFile": "Continuer avec mon fichier",
   "whatsNew.keepCurrent": "Garder l'actuel",
   "whatsNew.later": "Plus tard",
+  "whatsNew.engineRequired": "Cette version de Kokon a besoin de son nouveau moteur : vous pourrez de nouveau créer des images dès qu'il sera installé.",
   "whatsNew.updateLaterHint": "Vous pourrez mettre à jour plus tard depuis Paramètres → Modèles.",
   "ownModels.roleImageModel": "Modèle d'image",
   "ownModels.roleVae": "VAE",
