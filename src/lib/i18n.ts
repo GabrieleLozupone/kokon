@@ -2,8 +2,8 @@
 // (en.json) is the source and the fallback for any key a language doesn't have yet.
 //
 // Keys are flat, "<area>.<name>" (e.g. "settings.appearance"). Variables are written {name} and
-// filled from t()'s second argument. Plurals: keys "<key>_one" / "<key>_other" (and "_many" where a
-// language needs it), called as t("<key>", { count }). Text with markup inside (bold, a link) uses
+// filled from t()'s second argument. Plurals: keys "<key>_one" / "<key>_other" (and "_few" / "_many"
+// where a language needs them), called as t("<key>", { count }). Text with markup inside (bold, a link) uses
 // <Trans> from components/Trans.tsx with tags like <b>…</b> in the string.
 //
 // The choice is kept in localStorage (like the theme); without one, Kokon follows the system
@@ -15,6 +15,7 @@ import es from "../locales/es.json";
 import fr from "../locales/fr.json";
 import zhHans from "../locales/zh-Hans.json";
 import zhHant from "../locales/zh-Hant.json";
+import ru from "../locales/ru.json";
 
 type Dict = Record<string, string>;
 type EnKey = keyof typeof en;
@@ -30,11 +31,12 @@ export const LANGUAGES = [
   { code: "fr", name: "Français" },
   { code: "zh-Hans", name: "简体中文" },
   { code: "zh-Hant", name: "繁體中文" },
+  { code: "ru", name: "Русский" },
 ] as const;
 export type Lang = (typeof LANGUAGES)[number]["code"];
 export type LangChoice = Lang | "system";
 
-const DICTS: Record<Lang, Dict> = { en, it, es, fr, "zh-Hans": zhHans, "zh-Hant": zhHant };
+const DICTS: Record<Lang, Dict> = { en, it, es, fr, "zh-Hans": zhHans, "zh-Hant": zhHant, ru };
 const KEY = "qls.lang.v1";
 
 const isLang = (v: unknown): v is Lang => LANGUAGES.some((l) => l.code === v);
