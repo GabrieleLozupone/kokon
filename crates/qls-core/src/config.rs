@@ -122,6 +122,17 @@ impl GpuBackend {
             _ => GpuBackend::Vulkan,
         }
     }
+
+    /// Engine the setup recommends. With no GPU detected, Vulkan rather than CUDA outside the Mac:
+    /// the NVIDIA cards are always detected (nvidia-smi ships with the driver, and Windows lists
+    /// every card), so an undetected GPU is never one CUDA can run on (#62).
+    pub fn recommended(vendor: Option<&str>) -> Self {
+        match vendor {
+            Some(v) => Self::for_vendor(v),
+            None if cfg!(target_os = "macos") => GpuBackend::Metal,
+            None => GpuBackend::Vulkan,
+        }
+    }
 }
 
 /// Effort of the refine pass of older versions (two-pass generation, removed 2026-10-06;
@@ -1168,6 +1179,10 @@ mod tests {
         assert_eq!(GpuBackend::for_vendor("nvidia"), GpuBackend::Cuda);
         assert_eq!(GpuBackend::for_vendor("amd"), GpuBackend::Vulkan);
         assert_eq!(GpuBackend::for_vendor("apple"), GpuBackend::Metal);
+        assert_eq!(GpuBackend::recommended(Some("intel")), GpuBackend::Vulkan);
+        assert_eq!(GpuBackend::recommended(Some("nvidia")), GpuBackend::Cuda);
+        let none = if cfg!(target_os = "macos") { GpuBackend::Metal } else { GpuBackend::Vulkan };
+        assert_eq!(GpuBackend::recommended(None), none, "no GPU detected: never CUDA (#62)");
         c.gpu_backend = GpuBackend::Metal;
         c.device = "cuda0".into();
         assert_eq!(c.effective_device(), "mtl0", "matches MTL0 in --list-devices");

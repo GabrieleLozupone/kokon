@@ -160,6 +160,14 @@ pub fn translate_generation_failure(backend_message: &str, log_tail: &str, size:
 /// Translates sd-server startup output (process exited before becoming ready).
 pub fn translate_startup_failure(log_tail: &str) -> AppError {
     let lc = log_tail.to_ascii_lowercase();
+    // The CUDA engine on a computer without the NVIDIA driver (#62: an Intel Arc laptop on Linux
+    // got "libcuda.so.1: cannot open shared object file"). Before the missing-file check below,
+    // which would blame the model files.
+    if lc.contains("libcuda.so") || lc.contains("nvcuda.dll") {
+        return AppError::new(ErrorCode::ServerStartFailed, "The NVIDIA engine cannot run here: no NVIDIA driver was found.")
+            .suggest("If this computer has no NVIDIA card, use Models → Set up models… and pick the Vulkan engine.")
+            .detail(log_tail.to_string());
+    }
     if lc.contains("failed to open") || lc.contains("no such file") || lc.contains("does not exist") || lc.contains("file not found") {
         return AppError::new(ErrorCode::MissingModel, "A model file could not be opened.")
             .suggest("Check the model paths in Settings.")
@@ -193,6 +201,14 @@ pub fn translate_startup_failure(log_tail: &str) -> AppError {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missing_nvidia_driver_is_not_a_missing_model() {
+        let tail = "/home/u/.local/share/KokonData/sdcpp/sd-server: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory\n(exit status: 127)";
+        let e = translate_startup_failure(tail);
+        assert_eq!(e.code, ErrorCode::ServerStartFailed);
+        assert!(e.message.contains("NVIDIA driver"), "{}", e.message);
+    }
 
     #[test]
     fn oom_is_translated_with_suggestion() {

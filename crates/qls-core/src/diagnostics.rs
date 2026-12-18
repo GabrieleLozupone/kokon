@@ -265,7 +265,7 @@ fn query_drm() -> Option<Vec<GpuInfo>> {
         }
         let dev = entry.path().join("device");
         let (Some(vendor), Some(device)) = (hex(read(&dev.join("vendor"))), hex(read(&dev.join("device")))) else { continue };
-        let Some(total) = read(&dev.join("mem_info_vram_total")).and_then(|s| s.parse::<u64>().ok()) else { continue };
+        let Some(total) = drm_vram_bytes(vendor, read(&dev.join("mem_info_vram_total")).and_then(|s| s.parse::<u64>().ok())) else { continue };
         let used = read(&dev.join("mem_info_vram_used")).and_then(|s| s.parse::<u64>().ok()).unwrap_or(0);
         let (total, used) = (total / (1024 * 1024), used / (1024 * 1024));
         gpus.push(GpuInfo {
@@ -286,6 +286,16 @@ fn query_drm() -> Option<Vec<GpuInfo>> {
 #[cfg(not(target_os = "linux"))]
 fn query_drm() -> Option<Vec<GpuInfo>> {
     None
+}
+
+/// VRAM of a Linux card from its sysfs `mem_info_vram_total`, or None to leave the card out.
+/// Intel's drivers (i915, xe) don't report it, yet the card runs the Vulkan engine (#62: an Arc
+/// iGPU was not seen, so setup fell back to CUDA): kept with 0 MiB, like the small reserved
+/// figure Windows gives an integrated GPU, so it gets the smallest preset's warning. Other cards
+/// without the file are left out (NVIDIA is covered by nvidia-smi).
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+fn drm_vram_bytes(vendor: u32, reported: Option<u64>) -> Option<u64> {
+    reported.or_else(|| (vendor_name(vendor) == "intel").then_some(0))
 }
 
 /// Marketing name of a PCI device from the system's pci.ids, as the engine's Vulkan device

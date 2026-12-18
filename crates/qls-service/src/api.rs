@@ -321,7 +321,7 @@ async fn setup_hardware(State(s): St, Query(q): Query<HardwareQ>) -> ApiResult<J
         sys.refresh_memory();
         let dir = cfg.sdcpp_dir.clone();
         let vendor = gpu.as_ref().map(|g| g.vendor.clone());
-        let recommended_backend = vendor.as_deref().map(GpuBackend::for_vendor).unwrap_or_default();
+        let recommended_backend = GpuBackend::recommended(vendor.as_deref());
         let backend = q.backend.unwrap_or(if cfg.setup_complete { cfg.gpu_backend } else { recommended_backend });
         let unified = gpu.as_ref().is_some_and(|g| g.unified);
         let presets: Vec<Value> = catalog::PRESETS
