@@ -37,7 +37,7 @@ AMD RX 6000 (RDNA2) cards: turn flash attention off in Settings → Performance 
 
 | File | SHA-256 |
 |---|---|
-| `Kokon_0.14.0_x64-setup.exe` (Windows) | `TBD` |
-| `Kokon_0.14.0_aarch64.dmg` (Mac, macOS 15+) | `TBD` |
-| `Kokon_0.14.0_amd64.deb` (Ubuntu, Debian, Mint) | `TBD` |
-| `Kokon-0.14.0-1.x86_64.rpm` (Fedora) | `TBD` |
+| `Kokon_0.14.0_x64-setup.exe` (Windows) | `2b54fdbd9a084e4f5d25755ffa538a66cafa4ceb00689a018f6096f443fda62d` |
+| `Kokon_0.14.0_aarch64.dmg` (Mac, macOS 15+) | `8995de1b9b550f56de88fda717874c4052f47f78a3135ff7095f4d148cd89227` |
+| `Kokon_0.14.0_amd64.deb` (Ubuntu, Debian, Mint) | `14da0591df0278cd7530b71ce82d9f73b2c62b76aba0bb99def8359bddf7895d` |
+| `Kokon-0.14.0-1.x86_64.rpm` (Fedora) | `0d23431ca23b2ca97b23a5e4ce872d92f3a41da14a7dc1a53ab25636473cc8b7` |
