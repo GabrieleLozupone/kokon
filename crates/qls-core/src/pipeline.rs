@@ -553,11 +553,13 @@ pub fn finish(content: RgbaImage, post: &PostProcess) -> AppResult<RgbaImage> {
 }
 
 // ---------------------------------------------------------------------------------------
-// ESRGAN enlargement (POST /sdcpp/v1/upscale)
+// ESRGAN enlargement (one DGL upscale job per tile)
 // ---------------------------------------------------------------------------------------
 
-/// Results per side of one `/sdcpp/v1/upscale` call (server limit, routes_sdcpp.cpp).
-pub const ESRGAN_MAX_OUTPUT_SIDE: u32 = 8192;
+/// Result pixels per side of one upscale job. The server returns at most 64 MiB of media inline
+/// (`describe_dgl_media`, async_jobs.cpp); beyond that the job "completes" without its image. 3840 px
+/// keeps even an RGBA PNG under it (3840² × 4 B = 56 MiB, PNG stays within ~0.1 % of raw).
+pub const ESRGAN_MAX_OUTPUT_SIDE: u32 = 3840;
 /// Context shared by neighbouring tiles; ESRGAN's receptive field is far smaller.
 pub const ESRGAN_TILE_OVERLAP: u32 = 32;
 /// Cap on the intermediate x4 image (~400 MB RGBA); larger inputs are shrunk first.
@@ -891,9 +893,13 @@ mod tests {
         assert!(esrgan_plan(c, Size::new(1500, 837), 4).is_none(), "1.09x: Lanczos");
         assert!(esrgan_plan(c, Size::new(1376, 768), 4).is_none());
         assert!(esrgan_plan(c, Size::new(1000, 558), 4).is_none(), "shrinking: Lanczos");
+        let small = Size::new(960, 540);
+        let ep = esrgan_plan(small, Size::new(3840, 2160), 4).unwrap();
+        assert_eq!(ep.input, small);
+        assert_eq!(ep.tiles, vec![Tile { rect: Rect::new(0, 0, 960, 540), core: Rect::new(0, 0, 960, 540) }]);
         let ep = esrgan_plan(c, Size::new(5120, 2880), 4).unwrap();
         assert_eq!(ep.input, c);
-        assert_eq!(ep.tiles, vec![Tile { rect: Rect::new(0, 0, 1376, 768), core: Rect::new(0, 0, 1376, 768) }]);
+        assert_eq!(ep.tiles.len(), 2, "1376 px wide: two jobs of at most 960 px");
         assert!(esrgan_plan(c, Size::new(5120, 2880), 1).is_none(), "not an enlarging model");
     }
 
@@ -901,9 +907,10 @@ mod tests {
     fn large_inputs_are_tiled_and_capped() {
         let ep = esrgan_plan(Size::new(3000, 1700), Size::new(6000, 3400), 4).unwrap();
         assert_eq!(ep.input, Size::new(3000, 1700), "an 82 MP intermediate is under the cap");
-        assert_eq!(ep.tiles.len(), 2);
+        let side = ESRGAN_MAX_OUTPUT_SIDE / 4;
+        assert_eq!(ep.tiles.len(), 4 * 2);
         for t in &ep.tiles {
-            assert!(t.rect.width <= 2048 && t.rect.height <= 2048);
+            assert!(t.rect.width <= side && t.rect.height <= side);
         }
         // Cores tile the image exactly once.
         let mut hits = vec![0u8; 3000 * 1700];
@@ -920,6 +927,15 @@ mod tests {
         assert!(ep.input.area() * 16 <= ESRGAN_MAX_OUTPUT_AREA, "{:?}", ep.input);
         assert!(ep.input.width * 4 >= 8000 && ep.input.height * 4 >= 6000, "still covers the target");
         assert!(tile_grid(Size::new(5000, 300), 2048, 32).iter().all(|t| t.rect.width <= 2048));
+    }
+
+    #[test]
+    fn each_upscale_job_fits_the_inline_media_budget() {
+        // The server inlines at most 64 MiB of a DGL job's media; an x4 result of a 2048 px image did not fit.
+        let side = ESRGAN_MAX_OUTPUT_SIDE as u64;
+        assert!(side * side * 4 * 1001 / 1000 < 64 * 1024 * 1024, "RGBA PNG worst case");
+        let ep = esrgan_plan(Size::new(2048, 2048), Size::new(8192, 8192), 4).unwrap();
+        assert!(ep.tiles.iter().all(|t| t.rect.width * 4 <= ESRGAN_MAX_OUTPUT_SIDE && t.rect.height * 4 <= ESRGAN_MAX_OUTPUT_SIDE));
     }
 
     #[test]

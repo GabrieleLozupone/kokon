@@ -2350,7 +2350,7 @@ mod tests {
         let e = Engine::new(cfg, dir.path()).unwrap();
         let id = e.submit(GenerationRequest { prompt: "a long strip".into(), ..Default::default() }, None).unwrap().id;
         let mut events = e.events.subscribe();
-        // 4200 px wide: three tiles of at most 2048 px for an x4 model.
+        // 4200 px wide: five tiles of at most 960 px for an x4 model (ESRGAN_MAX_OUTPUT_SIDE / 4).
         let content = image::RgbaImage::from_pixel(4200, 40, image::Rgba([90, 120, 200, 255]));
         let how = EnlargeOptions { tile: 0, blend: 1.0, prescale: false };
         let client = SdcppClient::new(fake_upscaler().await);
@@ -2369,7 +2369,8 @@ mod tests {
         }
         assert_eq!(steps.first(), Some(&(None, false)));
         let tiles: Vec<_> = steps.iter().filter_map(|(s, timed)| s.map(|s| (s, *timed))).collect();
-        assert_eq!(tiles, vec![((0, 3), false), ((1, 3), true), ((2, 3), true), ((3, 3), true)], "{steps:?}");
+        let expected: Vec<_> = (0..=5).map(|k| ((k, 5), k > 0)).collect();
+        assert_eq!(tiles, expected, "{steps:?}");
     }
 
     #[tokio::test]
