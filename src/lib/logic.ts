@@ -1,6 +1,6 @@
 // Pure UI logic (unit-tested in logic.test.ts).
 
-import { formatDate, formatNumber, t } from "./i18n";
+import { formatDate, formatNumber, t, type MsgKey } from "./i18n";
 import type { Advanced, GenerationRecord, GenerationRequest, InpaintAction, InputRecord, InstallItem, InstallStatus, JobView, LoraItem, LutInfo, MacBenchState, Mode, ModelsStatus, StatusResponse, OutpaintSpec, Plan, Quality, ResolutionMode, Size } from "./types";
 
 export interface Ref {
@@ -342,9 +342,23 @@ export const MODE_LABEL: Record<Mode | "lut" | "layers", string> = {
   },
 };
 
-/** How a LUT is shown: a preset ("kokon:<key>") by its title, a user's LUT by its file name. */
+/** Kokon's built-in LUT presets ("kokon:<key>"), named through the locale files. */
+const LUT_PRESET_KEYS: Record<string, MsgKey> = {
+  neutral: "lut.presetNeutral",
+  warm: "lut.presetWarm",
+  cool: "lut.presetCool",
+  "teal-orange": "lut.presetTealOrange",
+  vivid: "lut.presetVivid",
+  "soft-film": "lut.presetSoftFilm",
+  matte: "lut.presetMatte",
+  "black-white": "lut.presetBlackWhite",
+};
+
+/** How a LUT is shown: a Kokon preset by its translated name (title as fallback), a user's LUT by its file name. */
 export function lutLabel(l: { name: string; title?: string | null }): string {
-  return l.name.startsWith("kokon:") ? l.title || l.name.slice(6) : l.name;
+  if (!l.name.startsWith("kokon:")) return l.name;
+  const key = LUT_PRESET_KEYS[l.name.slice(6)];
+  return key ? t(key) : l.title || l.name.slice(6);
 }
 
 /** The LUT a "lut" result was made with. */

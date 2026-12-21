@@ -1,6 +1,6 @@
 # Russian translation notes (ru.json)
 
-en.json has 1612 keys. ru.json has 1665: every plural base is expanded to the four Russian forms `_one` / `_few` / `_many` / `_other` (English only defines `_one` / `_other`), e.g. `layerDoc.layersCount` fills as «1 слой / 2 слоя / 5 слоёв / 11 слоёв»; the single exception is `composer.advancedOverridesLabel`, which keeps one `_other` form (see below). Formal «вы» throughout; buttons and menu labels use infinitives («Сгенерировать», «Открыть», «Удалить», «Отмена»). «Ёлочки» for quotes and UI names, … for ellipsis, – (en dash) for ranges.
+en.json has 1620 keys. ru.json has 1673: every plural base is expanded to the four Russian forms `_one` / `_few` / `_many` / `_other` (English only defines `_one` / `_other`), e.g. `layerDoc.layersCount` fills as «1 слой / 2 слоя / 5 слоёв / 11 слоёв»; the single exception is `composer.advancedOverridesLabel`, which keeps one `_other` form (see below). Formal «вы» throughout; buttons and menu labels use infinitives («Сгенерировать», «Открыть», «Удалить», «Отмена»). «Ёлочки» for quotes and UI names, … for ellipsis, – (en dash) for ranges.
 
 ## Glossary
 | English | Русский |
@@ -19,6 +19,7 @@ en.json has 1612 keys. ru.json has 1665: every plural base is expanded to the fo
 | Generate | Сгенерировать |
 | cut-out / Quick cut-out / Clean edges | вырезание / Быстрое вырезание / Очистить края |
 | Fill the holes | Заполнить пустоты |
+| hole margin (layers lab) | Расширение краёв (Photoshop's «Расширить») |
 | Blend into scene | Смешать со сценой |
 | Edit together | Править вместе |
 | Remove (from a list/project) / Delete (from disk) | Убрать / Удалить |
@@ -43,3 +44,5 @@ en.json has 1612 keys. ru.json has 1665: every plural base is expanded to the fo
 - **Text drawn inside example images stays English** ("NIGHT JAZZ", "24 OCTOBER", "Friday 24 October · Teatro Verdi · 21:00", 'KOKON CAFÉ'): those showcase images were generated with English text, so the picture matches the English prompt, not the Russian one. The surrounding prompt sentence is translated.
 - **gallery / phoneStage favorite** → «В избранное» (add) / «Убрать из избранного» (remove).
 - **phoneStage.holdToSave**: the iOS menu item is rendered as «Сохранить в фото» inside `<b>`.
+- **`lut.preset*`**: Kokon's built-in LUT presets are named through the locale files (`lutLabel` in `src/lib/logic.ts`; the Rust `title` stays as fallback for an unknown preset key), so all locales translate them: «Нейтральный (меньше желтизны)», «Тёплый», «Холодный», «Бирюза и оранжевый», «Насыщенный», «Плёночный», «Матовый», «Чёрно-белый».
+- **layerSplit.holeMargin** "Hole margin" → «Расширение краёв» (Photoshop's «Расширить/Сжать», mask «расширение маски»); literal «Запас дырок» rejected as unclear.

@@ -9,12 +9,13 @@ import {
   whatsNewDue,
   macBenchProgress,
   dayGroup, isGenericName, placeInCanvas, projectTitle, typedWords, withActionVerb,
-  activeLoras, activeOverrides, buildRequest, composing, editing, reviewRequest, wantsPromptReview, toggleLora, MAX_LORAS, jobPercent, compareBase, composerFromRecord, diffPixels, emptyComposer, expansionPixels, expansionPreset, jobLabel, jobSecondsLeft, lutInfo, moveRef, needsPrompt, normalizeQuality, persistentAdvanced, pipelineSummary,
+  activeLoras, activeOverrides, buildRequest, composing, editing, reviewRequest, wantsPromptReview, toggleLora, MAX_LORAS, jobPercent, compareBase, composerFromRecord, diffPixels, emptyComposer, expansionPixels, expansionPreset, jobLabel, jobSecondsLeft, lutInfo, lutLabel, moveRef, needsPrompt, normalizeQuality, persistentAdvanced, pipelineSummary,
   planPipeline, remainingSeconds, sizeForWidth, timeAgo, upscaleRequest, upscaleTargets, versionLabels, type JobClock, type Ref,
   neighbourAfterRemoval, pageOutdated, previewIndex, starPromptDue, STAR_PROMPT_AFTER, formatBytes, formatDuration, installItemShort, installItemText, installProgress, installStep, installTimeLeft, timelineLinks, undoTarget, aspectLabel, parseRatio, sizeForRatio, sizeForLongSide, expandToRatio, expandToSize, arcLayout,
   goneVersions, moreLikeThisRequest, MORE_LIKE_THIS, PREVIEW_SIDE, stageFitsPreview, viewerWantsFull,
 } from "./logic";
 import type { GenerationRecord, InstallItem, JobView, LoraItem, Plan } from "./types";
+import { langChoice, setLangChoice } from "./i18n";
 
 const ref = (n: number): Ref => ({ key: `k${n}`, source: `input:${n}`, width: 100, height: 100, name: `r${n}` });
 
@@ -819,5 +820,23 @@ describe("more like this", () => {
   it("is for text-to-image results only", () => {
     expect(moreLikeThisRequest({ ...g, mode: "edit" } as GenerationRecord)).toBeNull();
     expect(moreLikeThisRequest({ ...g, request: null } as unknown as GenerationRecord)).toBeNull();
+  });
+});
+
+describe("lutLabel", () => {
+  it("names Kokon's presets in the current language, keeping other LUTs by file name", () => {
+    const previous = langChoice();
+    try {
+      setLangChoice("en");
+      expect(lutLabel({ name: "kokon:warm", title: "Warm" })).toBe("Warm");
+      expect(lutLabel({ name: "kokon:teal-orange", title: "Teal & Orange" })).toBe("Teal & Orange");
+      setLangChoice("ru");
+      expect(lutLabel({ name: "kokon:warm", title: "Warm" })).toBe("Тёплый");
+      expect(lutLabel({ name: "kokon:teal-orange", title: "Teal & Orange" })).toBe("Бирюза и оранжевый");
+    } finally {
+      setLangChoice(previous);
+    }
+    expect(lutLabel({ name: "Warm Film", title: "Warm Film" })).toBe("Warm Film");
+    expect(lutLabel({ name: "kokon:future", title: "Future" })).toBe("Future");
   });
 });
