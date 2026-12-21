@@ -1,4 +1,4 @@
-import { CircleAlert, CirclePlay, Cpu, Languages, Layers, Timer } from "lucide-react";
+import { CircleAlert, CirclePlay, Cpu, Languages, Layers, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { formatBytes, installProgress, installStep, installTimeLeft, modelChoiceUi, modelOfferDue, whatsNewDue as due } from "../lib/logic";
@@ -9,14 +9,15 @@ import { KokonMark } from "./Welcome";
 import { t } from "../lib/i18n";
 
 /** The release these notes describe. Shown once to people updating from an earlier version. */
-export const WHATS_NEW_VERSION = "0.13.2";
+export const WHATS_NEW_VERSION = "0.14.0";
 
 /** The notes, built at render time so they follow the UI language. */
 function news(): { icon: typeof Layers; title: string; text: string; video?: string }[] {
   return [
-    { icon: Languages, title: t("whatsNew.v0_13_2_chineseTitle"), text: t("whatsNew.v0_13_2_chineseText") },
-    { icon: Cpu, title: t("whatsNew.v0_13_1_6gbTitle"), text: t("whatsNew.v0_13_1_6gbText") },
-    { icon: Timer, title: t("whatsNew.v0_13_1_progressTitle"), text: t("whatsNew.v0_13_1_progressText") },
+    { icon: Zap, title: t("whatsNew.v0_14_0_engineTitle"), text: t("whatsNew.v0_14_0_engineText") },
+    { icon: Languages, title: t("whatsNew.v0_14_0_russianTitle"), text: t("whatsNew.v0_14_0_russianText") },
+    { icon: Layers, title: t("whatsNew.v0_14_0_layersTitle"), text: t("whatsNew.v0_14_0_layersText") },
+    { icon: Cpu, title: t("whatsNew.v0_14_0_intelTitle"), text: t("whatsNew.v0_14_0_intelText") },
   ];
 }
 

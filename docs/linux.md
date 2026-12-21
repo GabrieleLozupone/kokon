@@ -36,20 +36,27 @@ Ubuntu 24.04: they need **glibc 2.38**, so they don't run on Ubuntu 22.04 or Deb
 engine on **Ubuntu 22.04** (glibc 2.35; the Vulkan build needs ≤ 2.34) with upstream's own flags and CUDA
 architectures (`61;70;75;80;86;89;90;100;120`, CUDA 12.8).
 
-**Since 0.10 (current):** one workflow builds every platform's engine.
+**Since 0.14 (current):** one workflow builds every platform's engine.
 
-- Fork: `GabrieleLozupone/stable-diffusion.cpp`, branch **`kokon`** = upstream (`UPSTREAM_BASE`, now
-  fd21ecf) + the text-generation commits for Prompt+ + workflow **`kokon.yml`**. ggml comes from Kokon's
-  ggml fork (branch `sdcpp-cuda-graphs-opt-in`, CUDA graphs only for reused graphs).
-- A push to `kokon` that passes every job of `kokon.yml` (or a manual run with `create_release`)
-  publishes **`kokon-<n>-<commit>`** (now [`kokon-1013-1814814`](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon-1013-1814814)):
-  `sd-kokon-<commit>-bin-Linux-Ubuntu-22.04-x86_64-{cuda12,vulkan,cpu,rocm-10.1.0}.zip`, the Windows and
+- Fork: `GabrieleLozupone/stable-diffusion.cpp`, branch **`kokon-014`** = upstream (`UPSTREAM_BASE`, now
+  9496c7b) + Kokon's commits (text generation for Prompt+, references kept at their size, LLM layers on the CPU
+  for small VRAM budgets, `kokon_api` in the capabilities) + workflow **`kokon.yml`**. ggml is upstream's
+  (leejet/ggml) with `GGML_CUDA_GRAPHS=ON`; CUTLASS is a submodule. Builds without OpenSSL (Kokon passes local
+  paths). Upstream changed the engine's API, so these engines only run with Kokon 0.14+.
+- A push to `kokon-014` that passes every job of `kokon.yml` (or a manual run with `create_release`)
+  publishes **`kokon014-<n>-<commit>`** (now [`kokon014-1268-aa5920d`](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon014-1268-aa5920d)):
+  `sd-kokon014-<commit>-bin-Linux-Ubuntu-22.04-x86_64-{cuda12,vulkan,cpu}.zip`, the Windows and
   macOS 15 zips, `cudart-sd-bin-{linux,win}-cu12-x64.zip` and `SHA256SUMS.txt`. A published release is
-  never replaced (rebuilds aren't byte-identical and the app pins SHA-256).
-- The app pins it in `crates/qls-core/src/catalog.rs` (`ENGINE_TAG`, Linux `ENGINE_CUDA` / `ENGINE_VULKAN`),
-  and `engine.json` lists it under the `kokon` key (`linux_cuda`, `linux_vulkan`), so Linux gets engine
-  updates without an app release. The Linux CUDA runtime (`CUDA_RUNTIME`) stays pinned to
-  `kokon-linux-1d0a58a`; it is only downloaded once.
+  never replaced (rebuilds aren't byte-identical and the app pins SHA-256). GitHub sometimes disables Actions on
+  the fork: then pushes start nothing and a dispatch answers HTTP 422 until they are enabled again on the web.
+- The app pins it in `crates/qls-core/src/catalog.rs` (`ENGINE_TAG`, Linux `ENGINE_CUDA` / `ENGINE_VULKAN`,
+  folders `engine-014*`), and `engine.json` lists it under the `kokon014` key (`min_app` 0.14.0), so Linux gets
+  engine updates without an app release. The Linux CUDA runtime (`CUDA_RUNTIME`) stays pinned to
+  `kokon-linux-1d0a58a`.
+
+**0.10-0.13 (still served, don't delete):** branch `kokon` (upstream fd21ecf + Kokon's commits, ggml from
+Kokon's ggml fork) published `kokon-<n>-<commit>`; those apps read the `kokon` key of `engine.json`
+([kokon-1013-1814814](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon-1013-1814814)).
 
 **Up to 0.9.4 (history; these releases still serve old apps, don't delete them):** branch `kokon-linux`
 (upstream commit + `kokon-linux.yml`) published `kokon-linux-<commit>`, and `kokon-macos.yml` published
@@ -63,13 +70,13 @@ workflows now only check libraries for CUDA.
 Upstream moves fast. Every platform follows the same release, so:
 
 1. `gh api repos/leejet/stable-diffusion.cpp/compare/<UPSTREAM_BASE>...master` and the upstream releases.
-2. In the fork clone: `git fetch upstream`, `git switch kokon`, rebase the Kokon commits onto the new
+2. In the fork clone: `git fetch upstream`, `git switch kokon-014`, rebase the Kokon commits onto the new
    upstream commit, set `UPSTREAM_BASE` in `kokon.yml`, push to `fork`.
-3. The push runs `kokon.yml`; when every job passes it publishes `kokon-<n>-<new commit>`. Check the glibc report
+3. The push runs `kokon.yml`; when every job passes it publishes `kokon014-<n>-<new commit>`. Check the glibc report
    in the build log.
 4. Test on Windows (CUDA + Vulkan), Linux (WSL: engine download, one image, one Prompt+ job) and a Mac.
 5. Ship it: either bump `ENGINE_TAG` and the pins in `catalog.rs` with an app release, or edit the
-   `kokon` key in `engine.json` on master (digests: `gh release view <tag> -R
+   `kokon014` key in `engine.json` on master (digests: `gh release view <tag> -R
    GabrieleLozupone/stable-diffusion.cpp --json assets`). Details in
    [engineering-notes.md](engineering-notes.md), "Engine updates".
 

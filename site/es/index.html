@@ -56,12 +56,13 @@
    "url": "https://kokon.app/",
    "downloadUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
    "installUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
-   "softwareVersion": "0.13.2",
+   "softwareVersion": "0.14.0",
    "inLanguage": [
     "en",
     "it",
     "es",
     "fr",
+    "ru",
     "zh-Hans",
     "zh-Hant"
    ],
@@ -104,7 +105,7 @@
     "Modo privado",
     "Servidor MCP y API HTTP local para agentes de IA",
     "Funciona sin conexión en NVIDIA, AMD, Intel y Apple Silicon",
-    "Interfaz en inglés, italiano, español, francés, chino simplificado y chino tradicional"
+    "Interfaz en inglés, italiano, español, francés, ruso, chino simplificado y chino tradicional"
    ],
    "author": {
     "@id": "https://gabrielelozupone.github.io/#me"
@@ -324,7 +325,7 @@
    "name": "¿En qué idiomas está Kokon?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "La interfaz de Kokon está en inglés, italiano, español, francés, chino simplificado y chino tradicional. Sigue el idioma de tu equipo; para cambiarlo, abre Configuración, General, Idioma. Los prompts se pueden escribir en cualquier idioma: Prompt+ los convierte en un prompt detallado en inglés."
+    "text": "La interfaz de Kokon está en inglés, italiano, español, francés, ruso, chino simplificado y chino tradicional. Sigue el idioma de tu equipo; para cambiarlo, abre Configuración, General, Idioma. Los prompts se pueden escribir en cualquier idioma: Prompt+ los convierte en un prompt detallado en inglés."
    }
   },
   {
@@ -636,7 +637,7 @@
         <article class="card b-mid rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
           <h3>Prompt+ escribe el prompt.</h3>
-          <p>Escribe unas pocas palabras, en cualquier idioma. Prompt+ las convierte en un prompt detallado, mirando tu foto si es una edición, y luego crea la imagen. Usa Qwen3-VL, que Qwen-Image 2.1 ya carga: no hay un segundo modelo que descargar. La app está en inglés, italiano, español, francés y chino (simplificado y tradicional).</p>
+          <p>Escribe unas pocas palabras, en cualquier idioma. Prompt+ las convierte en un prompt detallado, mirando tu foto si es una edición, y luego crea la imagen. Usa Qwen3-VL, que Qwen-Image 2.1 ya carga: no hay un segundo modelo que descargar. La app está en inglés, italiano, español, francés, ruso y chino (simplificado y tradicional).</p>
           <div class="vis tools" style="margin-top:auto"><code>calle italiana soleada, cafetería, moto roja</code><code>A 35mm photograph of a sunny cobblestone street in a small Italian coastal town…</code></div>
         </article>
         <article class="card b-mid rv d1">
@@ -787,7 +788,7 @@
         <details><summary>¿Qué es Prompt+?</summary><p>Un asistente opcional junto al cuadro del prompt. Escribe una idea breve en cualquier idioma y Prompt+ escribe a partir de ella un prompt detallado en inglés (mirando tu foto si es una edición) y luego crea la imagen; el resultado guarda los dos prompts. Funciona con Qwen3-VL, el codificador de texto que Qwen-Image 2.1 ya carga, dentro de la compilación propia de stable-diffusion.cpp de Kokon, así que no hay un segundo modelo que descargar. Añade unos 2 segundos por imagen en una RTX 5070 Ti.</p></details>
         <details><summary>¿Puedo usar LoRA?</summary><p>Sí, en beta: tus propios archivos LoRA hechos para Qwen-Image 2.1 (.safetensors). Cárgalos en Configuración &rarr; LoRA y actívalos en cada proyecto con el botón LoRA junto al prompt, hasta 3 a la vez. Los LoRA para versiones anteriores de Qwen-Image no funcionan con la 2.1. Por ahora, probado en Windows; todavía no hay catálogo de LoRA, porque los LoRA populares que probamos no mejoraban lo que Turbo hace con un buen prompt.</p></details>
         <details><summary>¿Funciona sin conexión?</summary><p>Sí. Una vez que la instalación descargó los modelos, todo funciona sin conexión.</p></details>
-        <details><summary>¿En qué idiomas está Kokon?</summary><p>La interfaz de Kokon está en inglés, italiano, español, francés, chino simplificado y chino tradicional. Sigue el idioma de tu equipo; para cambiarlo, abre Configuración &rarr; General &rarr; Idioma. Los prompts se pueden escribir en cualquier idioma: Prompt+ los convierte en un prompt detallado en inglés.</p></details>
+        <details><summary>¿En qué idiomas está Kokon?</summary><p>La interfaz de Kokon está en inglés, italiano, español, francés, ruso, chino simplificado y chino tradicional. Sigue el idioma de tu equipo; para cambiarlo, abre Configuración &rarr; General &rarr; Idioma. Los prompts se pueden escribir en cualquier idioma: Prompt+ los convierte en un prompt detallado en inglés.</p></details>
         <details><summary>¿Puedo usar Kokon desde mi celular?</summary><p>Sí, desde la 0.11. En el equipo con la tarjeta gráfica, abre Configuración &rarr; Otros dispositivos, pon una contraseña y escanea el código QR con tu celular. El celular usa Kokon en su navegador (o desde un ícono en la pantalla de inicio); el equipo crea las imágenes y las guarda en su galería. Fuera de casa, usa Tailscale u otra VPN. Paso a paso: <a href="/self-hosted/" style="text-decoration:underline">usa Kokon desde tu celular o ejecútalo como servidor</a>.</p></details>
       </div>
     </div>

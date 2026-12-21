@@ -1,16 +1,15 @@
 # Status
 
-**Updated 2026-12-14.** What is in progress, what comes next, and where help is welcome. Kept current at the end
+**Updated 2026-12-21.** What is in progress, what comes next, and where help is welcome. Kept current at the end
 of every task (see [AGENTS.md](../AGENTS.md#keeping-docsstatusmd-current)); GitHub is the source of truth.
 
-## Current version: [0.13.2](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.13.2) (2026-12-14)
+## Current version: [0.14.0](https://github.com/GabrieleLozupone/kokon/releases/tag/v0.14.0) (2026-12-21)
 
-The app in Simplified and Traditional Chinese, with the system language detected by script and region
-([#68](https://github.com/GabrieleLozupone/kokon/pull/68)). 0.13.1 (2026-12-12) brought NVIDIA cards with 6 GB on
-the lightest preset (beta, [#66](https://github.com/GabrieleLozupone/kokon/pull/66)), one percentage per image
-([#65](https://github.com/GabrieleLozupone/kokon/pull/65)) and the Spanish text reviewed by a native speaker
-([#63](https://github.com/GabrieleLozupone/kokon/pull/63)); 0.13.0 (2026-11-27) put the app in English, Italian,
-Spanish and French.
+Kokon on the latest upstream stable-diffusion.cpp (engine [kokon014-1268-aa5920d](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon014-1268-aa5920d)). Upstream changed the
+engine's API, so 0.14 has an engine of its own: it is downloaded once at the update and cannot be skipped, and apps up
+to 0.13 keep theirs. Also: the app in Russian ([#75](https://github.com/GabrieleLozupone/kokon/pull/75)), Layers and Select no longer pile up memory
+([#72](https://github.com/GabrieleLozupone/kokon/issues/72)), Intel graphics on Linux detected and set up with Vulkan
+([#62](https://github.com/GabrieleLozupone/kokon/discussions/62), not yet tested on Intel hardware).
 
 Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies update from the app.
 
@@ -58,6 +57,8 @@ Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies
 - AMD RDNA3/RDNA4 owners who know HIP: compare a ROCm engine with Vulkan
   ([#38](https://github.com/GabrieleLozupone/kokon/issues/38)).
 - Hardware reports: AMD and Intel on Windows and Linux, Linux on NVIDIA outside WSL, Macs other than an M2 Pro.
+- 0.14's engine was tested in the app on Windows + NVIDIA only (CI smoke tests elsewhere): reports from Macs, Linux,
+  AMD/Intel (Vulkan) and 6-8 GB NVIDIA cards are welcome.
   For the Mac engine: Settings → Performance → Benchmark this Mac in a build of the `macos-optimization` branch, or
   `bash engine-mac/tools/bench.sh` there, gives a report to paste in
   [Discussion #43](https://github.com/GabrieleLozupone/kokon/discussions/43) (M1, M3, M4 and M5 Macs are the most
@@ -71,6 +72,11 @@ Windows, macOS (Apple Silicon, 15+) and Linux (`.deb`, `.rpm`). Installed copies
 - Model proposals that meet the switch rule: [Discussion #35](https://github.com/GabrieleLozupone/kokon/discussions/35).
 
 ## Recently shipped
+
+- **0.13.0-0.13.2** (2026-11-27 to 2026-12-14): the app in English, Italian, Spanish and French, then Simplified and
+  Traditional Chinese ([#68](https://github.com/GabrieleLozupone/kokon/pull/68)); NVIDIA cards with 6 GB on the lightest preset (beta,
+  [#66](https://github.com/GabrieleLozupone/kokon/pull/66)), one percentage per image ([#65](https://github.com/GabrieleLozupone/kokon/pull/65)), Spanish reviewed by a native speaker
+  ([#63](https://github.com/GabrieleLozupone/kokon/pull/63)).
 
 - **0.12.1** (2026-11-11): More like this (Subtle / Strong, [#55](https://github.com/GabrieleLozupone/kokon/issues/55)),
   Redraw at this size in the Layers lab, the GPU freed after 10 idle minutes even with a window open

@@ -102,8 +102,10 @@ Details and the reasoning are in [platforms.md](platforms.md); the short version
 - `img_gen` accepts a `hires` object (second pass: upscale with a built-in filter or an ESRGAN
   model from `--hires-upscalers-dir`, then re-sample at `denoising_strength`); reference
   latents and inpaint masks are carried into that pass. `cache_mode`/`cache_option`
-  (e.g. `easycache`, `threshold=0.2`) work per request. `POST /sdcpp/v1/upscale`
-  (`{image, upscaler, tile_size}`) runs the upscaler model synchronously, up to 8192 px per side.
+  (e.g. `easycache`, `threshold=0.2`) work per request. Since 0.14 the
+  upscaler runs as a DGL job (`POST /sdcpp/v1/dgl/jobs`, `load_upscaler` + `upscale`, result in
+  `job.result.media[0].b64_json`). The server inlines at most 64 MiB of media per job, so Kokon sends tiles of at
+  most 960 px (3840 px out, `ESRGAN_MAX_OUTPUT_SIDE`).
 - Editing an image with the seed it was generated with, at the same working size, starts from
   the noise that made it: the result is over-sharpened and often ignores the prompt (RTX 5070 Ti,
   engine kokon-992, Q4_K: 2368×1760 and 2048² sources; other seeds were clean, Fast's ~1 MP size

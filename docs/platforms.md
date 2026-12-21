@@ -1,19 +1,21 @@
 # Platforms: engines, requirements and what is verified
 
-Kokon runs Qwen-Image 2.1 through stable-diffusion.cpp. Since 0.10 every platform uses Kokon's own
-build from one release of the fork ([kokon-1013-1814814](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon-1013-1814814):
-upstream fd21ecf plus text generation for Prompt+, branch `kokon`, workflow `kokon.yml`), so model
+Kokon runs Qwen-Image 2.1 through stable-diffusion.cpp. Since 0.14 every platform uses Kokon's own
+build from one release of the fork ([kokon014-1268-aa5920d](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon014-1268-aa5920d):
+upstream 9496c7b plus text generation for Prompt+, branch `kokon-014`, workflow `kokon.yml`), so model
 behaviour is identical everywhere; only speed and memory differ. The image side is upstream's code.
-`engine.json` (key `kokon`) can move every platform to a newer release without an app update; see
-the engine section of [engineering-notes.md](engineering-notes.md). Apps up to 0.9.4 used upstream's
-releases (Windows, macOS 26) and the `kokon-linux` / `kokon-macos` builds (Linux, macOS 15).
+Upstream changed the engine's API, so 0.14's engines are a family of their own (`kokon014-<n>-<commit>`,
+folders `engine-014*`); `engine.json` (key `kokon014`, `min_app` 0.14.0) can move 0.14+ to a newer release
+without an app update; see the engine section of [engineering-notes.md](engineering-notes.md). Apps 0.10-0.13
+use [kokon-1013-1814814](https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/tag/kokon-1013-1814814)
+(branch `kokon`, key `kokon`); apps up to 0.9.4 used upstream's releases and the `kokon-linux` / `kokon-macos` builds.
 
-| Platform | Engine (kokon-1013-1814814) | Status |
+| Platform | Engine (kokon014-1268-aa5920d) | Status |
 | --- | --- | --- |
 | Windows + NVIDIA | CUDA 12.8 build with CUDA graphs (runtime DLLs from upstream's `cudart-sd-bin-win-cu12-x64.zip`) | ✅ verified (RTX 5070 Ti 16 GB, RTX 5070 12 GB) |
 | Windows + AMD / Intel | Vulkan build (29 MB, uses the driver's Vulkan runtime) | 🟡 beta: works on NVIDIA (RTX 5070 Ti, 2K/20 steps, slower than CUDA); first AMD user report: RX 9060 XT 16 GB, 16:9 1080p Balanced ~80 s on the first image (incl. model load), no errors; Intel to verify |
 | macOS + Apple Silicon | Metal build, macOS 15.0+, universal binary, shaders embedded (Macs on 26 use it too) | 🟡 beta: packaged 0.9.0 runs on an M2 Pro 16 GB (Turbo: ~1 MP in ~4 min 20 s, lightest mode) |
-| Windows + AMD via ROCm | ROCm build (published by the workflow, not used by Kokon) | ✗ not planned: open crashes (#2008), DLL conflicts (#2012), black images with k-quants (#1385) |
+| Windows + AMD via ROCm | not built (dropped from the workflow in 0.14) | ✗ not planned: open crashes (#2008), DLL conflicts (#2012), black images with k-quants (#1385) |
 | Linux x86-64 (.deb / .rpm) | CUDA 12.8 (CUDA graphs) and Vulkan builds on Ubuntu 22.04 (glibc 2.35); CUDA runtime still from `kokon-linux-1d0a58a` | 🟡 beta from 0.9.4: CUDA verified on an RTX 5070 Ti under WSL; Vulkan loads on Ubuntu 22.04/24.04, Debian 12, Fedora 40/42. Details in [linux.md](linux.md) |
 
 ## How the app sizes itself (all platforms)
@@ -31,7 +33,7 @@ budget (largest working size per quality level). Nothing is tuned per platform.
 
 ## Windows: AMD and Intel (Vulkan, beta)
 
-- Engine: `sd-kokon-1814814-bin-win-vulkan-x64.zip`, installed into `<sdcpp>\engine-vulkan`,
+- Engine: `sd-kokon014-aa5920d-bin-win-vulkan-x64.zip`, installed into `<sdcpp>\engine-014-vulkan`,
   next to the CUDA build (switching engines needs no re-download).
 - Launch: `--backend vulkan0`, flash attention, q8_0 prefix cache. No SageAttention (CUDA only).
 - Requirements: a discrete GPU with **12 GB+ VRAM** (RX 6700 XT 12 GB / 7700 XT and up,

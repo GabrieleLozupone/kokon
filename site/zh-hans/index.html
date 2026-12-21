@@ -56,12 +56,13 @@
    "url": "https://kokon.app/",
    "downloadUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
    "installUrl": "https://github.com/GabrieleLozupone/kokon/releases/latest",
-   "softwareVersion": "0.13.2",
+   "softwareVersion": "0.14.0",
    "inLanguage": [
     "en",
     "it",
     "es",
     "fr",
+    "ru",
     "zh-Hans",
     "zh-Hant"
    ],
@@ -104,7 +105,7 @@
     "隐私模式",
     "供 AI 智能体使用的 MCP 服务器和本地 HTTP API",
     "在 NVIDIA、AMD、Intel 和 Apple Silicon 上离线运行",
-    "界面支持英语、意大利语、西班牙语、法语、简体中文和繁体中文"
+    "界面支持英语、意大利语、西班牙语、法语、俄语、简体中文和繁体中文"
    ],
    "author": {
     "@id": "https://gabrielelozupone.github.io/#me"
@@ -324,7 +325,7 @@
    "name": "Kokon 支持哪些语言？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Kokon 的界面支持英语、意大利语、西班牙语、法语、简体中文和繁体中文。它默认跟随电脑的语言；要更改，请打开 设置 → 常规 → 语言。提示词可以用任何语言写：Prompt+ 会把它们变成详细的英文提示词。"
+    "text": "Kokon 的界面支持英语、意大利语、西班牙语、法语、俄语、简体中文和繁体中文。它默认跟随电脑的语言；要更改，请打开 设置 → 常规 → 语言。提示词可以用任何语言写：Prompt+ 会把它们变成详细的英文提示词。"
    }
   },
   {
@@ -636,7 +637,7 @@
         <article class="card b-mid rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
           <h3>Prompt+ 帮你写提示词。</h3>
-          <p>用任何语言输入几个词。Prompt+ 会把它们变成详细的提示词（编辑时会参考你的照片），然后生成图像。它使用 Qwen-Image 2.1 本来就会加载的 Qwen3-VL：无需再下载第二个模型。应用界面支持英语、意大利语、西班牙语、法语和中文（简体和繁体）。</p>
+          <p>用任何语言输入几个词。Prompt+ 会把它们变成详细的提示词（编辑时会参考你的照片），然后生成图像。它使用 Qwen-Image 2.1 本来就会加载的 Qwen3-VL：无需再下载第二个模型。应用界面支持英语、意大利语、西班牙语、法语、俄语和中文（简体和繁体）。</p>
           <div class="vis tools" style="margin-top:auto"><code>阳光明媚的意大利街道，咖啡馆，红色小摩托</code><code>A 35mm photograph of a sunny cobblestone street in a small Italian coastal town…</code></div>
         </article>
         <article class="card b-mid rv d1">
@@ -787,7 +788,7 @@
         <details><summary>Prompt+ 是什么？</summary><p>提示词框旁的可选助手。用任何语言写一个简短的想法，Prompt+ 会据此写出一段详细的英文提示词（编辑时会参考你的照片），然后生成图像；结果会同时保留两段提示词。它运行在 Qwen3-VL 上，也就是 Qwen-Image 2.1 本来就会加载的文本编码器，在 Kokon 自己编译的 stable-diffusion.cpp 中运行，所以无需再下载第二个模型。在 RTX 5070 Ti 上，每张图像大约多花 2 秒。</p></details>
         <details><summary>可以使用 LoRA 吗？</summary><p>可以，目前为 Beta：使用你自己为 Qwen-Image 2.1 制作的 LoRA 文件（.safetensors）。在 设置 → LoRA 中加载，然后在每个项目中用提示词旁的 LoRA 按钮开启，最多同时 3 个。旧版 Qwen-Image 的 LoRA 不能用于 2.1。目前仅在 Windows 上测试过；暂时还没有 LoRA 目录，因为我们测试过的热门 LoRA 都没能超过 Turbo 配合好提示词的效果。</p></details>
         <details><summary>可以离线使用吗？</summary><p>可以。配置程序下载完模型后，一切都离线运行。</p></details>
-        <details><summary>Kokon 支持哪些语言？</summary><p>Kokon 的界面支持英语、意大利语、西班牙语、法语、简体中文和繁体中文。它默认跟随电脑的语言；要更改，请打开 设置 → 常规 → 语言。提示词可以用任何语言写：Prompt+ 会把它们变成详细的英文提示词。</p></details>
+        <details><summary>Kokon 支持哪些语言？</summary><p>Kokon 的界面支持英语、意大利语、西班牙语、法语、俄语、简体中文和繁体中文。它默认跟随电脑的语言；要更改，请打开 设置 → 常规 → 语言。提示词可以用任何语言写：Prompt+ 会把它们变成详细的英文提示词。</p></details>
         <details><summary>可以在手机上使用 Kokon 吗？</summary><p>可以，从 0.11 起。在装有显卡的电脑上打开 设置 → 其他设备，设置密码，然后用手机扫描二维码。手机在浏览器中（或通过主屏幕上的图标）使用 Kokon；图像由电脑生成并保存在它的图库中。出门在外，请使用 Tailscale 或其他 VPN。分步说明：<a href="/self-hosted/" style="text-decoration:underline">在手机上使用 Kokon，或把它当服务器运行</a>。</p></details>
       </div>
     </div>
