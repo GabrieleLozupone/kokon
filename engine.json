@@ -49,5 +49,34 @@
       "size": 36981824,
       "sha256": "0cba039a1ce063daa977e3ea927dab0a0bf1414002e74e80902afdf0ef6bb274"
     }
+  },
+  "kokon014": {
+    "tag": "kokon014-1268-aa5920d",
+    "min_app": "0.14.0",
+    "win_cuda": {
+      "url": "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1268-aa5920d/sd-kokon014-aa5920d-bin-win-cuda12-x64.zip",
+      "size": 442827692,
+      "sha256": "d22b9b2c5302cd2dd19e6c2c4dde6f34fa3cbc75fbc057d9c588e26d53e1e676"
+    },
+    "win_vulkan": {
+      "url": "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1268-aa5920d/sd-kokon014-aa5920d-bin-win-vulkan-x64.zip",
+      "size": 31510306,
+      "sha256": "f846d42d7dd60b16636a2437fa2636cd0f5ed50a7484bad485cceae636e1b279"
+    },
+    "linux_cuda": {
+      "url": "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1268-aa5920d/sd-kokon014-aa5920d-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip",
+      "size": 454914338,
+      "sha256": "4069c858c4e9fc2ccbd86351ba13d72ee27b432feb73b65505e0b5db236c221a"
+    },
+    "linux_vulkan": {
+      "url": "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1268-aa5920d/sd-kokon014-aa5920d-bin-Linux-Ubuntu-22.04-x86_64-vulkan.zip",
+      "size": 42411277,
+      "sha256": "00ca4b1914c6690785526c228ac95fc114813ffeb4ddf8b9f06db83e41a8194f"
+    },
+    "macos": {
+      "url": "https://github.com/GabrieleLozupone/stable-diffusion.cpp/releases/download/kokon014-1268-aa5920d/sd-kokon014-aa5920d-bin-Darwin-macOS-15.0-universal.zip",
+      "size": 44316254,
+      "sha256": "6322f8e5d812c4e151aa2b464ea4a830a372282bfc9a90615334d7cd5731a0dd"
+    }
   }
 }
